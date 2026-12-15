@@ -1,0 +1,2113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#7856e8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAMB Study Hub</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #100d20;
+    color: #f5f3ff;
+    padding: 20px;
+}
+
+button, select, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 9px;
+    padding: 11px 15px;
+    background: #7856e8;
+    color: white;
+}
+
+button:hover {
+    opacity: .88;
+	
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+input, select {
+    background: #211b38;
+    color: white;
+    border: 1px solid #40365e;
+    padding: 12px;
+    border-radius: 8px;
+    width: 100%;
+    margin: 7px 0;
+}
+
+option {
+    background: #211b38;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 25px;
+    color: #b9a5ff;
+}
+
+nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+nav button {
+    background: #211b38;
+}
+
+nav button.active {
+    background: #7856e8;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.card {
+    background: #1b1630;
+    border: 1px solid #30264d;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+h2 {
+    margin-bottom: 15px;
+    color: #c9baff;
+}
+
+h3 {
+    margin: 12px 0;
+    color: #c9baff;
+}
+
+p {
+    line-height: 1.6;
+    color: #d2cce4;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+.stat {
+    font-size: 27px;
+    color: #b9a5ff;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.small {
+    font-size: 13px;
+    color: #a99fbe;
+}
+
+.question {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 15px 0;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 9px 0;
+    background: #292143;
+    color: white;
+    border: 1px solid #44365f;
+}
+
+.option.selected {
+    border: 2px solid #a78bfa;
+}
+
+.option.correct {
+    background: #176b49;
+}
+
+.option.wrong {
+    background: #8b303d;
+}
+
+.feedback {
+    padding: 13px;
+    border-radius: 8px;
+    margin-top: 12px;
+    background: #292143;
+    line-height: 1.6;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.row > * {
+    flex: 1;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #3a3150;
+    padding: 12px 0;
+}
+
+.done {
+    text-decoration: line-through;
+    color: #8d85a2;
+}
+
+.progress {
+    height: 10px;
+    background: #302747;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress div {
+    height: 100%;
+    background: #9879ff;
+}
+
+.note {
+    border-left: 3px solid #9879ff;
+    padding: 12px;
+    margin: 12px 0;
+    background: #211b38;
+    border-radius: 5px;
+}
+
+canvas {
+    width: 100%;
+    max-height: 260px;
+    background: #211b38;
+    border-radius: 10px;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: #817895;
+    margin: 30px 0;
+    font-size: 12px;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+    nav button {
+        font-size: 12px;
+        padding: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div>
+        <h1>JAMB STUDY HUB</h1>
+        <p class="small">Your personal preparation dashboard</p>
+    </div>
+
+    <div class="small" id="today"></div>
+</header>
+
+<nav>
+    <button class="active" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('practice',this)">Practice</button>
+    <button onclick="showPage('notes',this)">Notes</button>
+    <button onclick="showPage('planner',this)">Study Planner</button>
+    <button onclick="showPage('progress',this)">Progress</button>
+    <button onclick="showPage('analytics',this)">Analytics</button>
+</nav>
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+    <div class="card">
+        <h2>Welcome back! Aaliyah</h2>
+        <p>
+            Keep learning, keep practising, and keep improving.
+            Every topic you understand brings you closer to your goal.
+        </p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <p>Questions attempted</p>
+            <div class="stat" id="homeQuestions">0</div>
+        </div>
+
+        <div class="card">
+            <p>Average accuracy</p>
+            <div class="stat" id="homeAccuracy">0%</div>
+        </div>
+
+        <div class="card">
+            <p>Study sessions completed</p>
+            <div class="stat" id="homeSessions">0</div>
+        </div>
+
+        <div class="card">
+            <p>Topics completed</p>
+            <div class="stat" id="homeTopics">0</div>
+        </div>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Start practising</h3>
+            <p>Test yourself in English, Biology, Chemistry or Physics.</p>
+            <br>
+            <button onclick="showPage('practice')">Start practice</button>
+        </div>
+
+        <div class="card">
+            <h3>Read your notes</h3>
+            <p>Revise topics before attempting their questions.</p>
+            <br>
+            <button onclick="showPage('notes')">Open notes</button>
+        </div>
+
+        <div class="card">
+            <h3>Plan your study</h3>
+            <p>Organise your revision and keep track of your tasks.</p>
+            <br>
+            <button onclick="showPage('planner')">Open planner</button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRACTICE -->
+
+<section id="practice" class="page">
+
+    <div class="card" id="setup">
+
+        <h2>Practice Questions</h2>
+        <p>Choose a subject, topic, year and question count.</p>
+
+        <label>Subject</label>
+
+        <select id="subject" onchange="updateTopics()">
+            <option>English</option>
+            <option>Biology</option>
+            <option>Chemistry</option>
+            <option>Physics</option>
+        </select>
+
+        <label>Topic</label>
+        <select id="topic" onchange="updateAvailable()"></select>
+
+        <label>Question Year</label>
+
+        <select id="year" onchange="updateAvailable()">
+            <option value="all">All Years</option>
+            <option value="2015">2015 verified past questions</option>
+            <option value="practice">Original Practice Questions</option>
+        </select>
+
+        <label>Number of questions</label>
+
+        <select id="amount">
+            <option value="5">5 questions</option>
+            <option value="10">10 questions</option>
+            <option value="20">20 questions</option>
+            <option value="30">30 questions</option>
+            <option value="40">40 questions</option>
+            <option value="all">All available questions</option>
+        </select>
+
+        <br><br>
+
+        <button onclick="startPractice()">Start practice</button>
+
+        <p class="small" id="available"></p>
+
+    </div>
+
+    <!-- QUIZ AREA -->
+
+    <div class="card hidden" id="quiz">
+
+        <div class="row">
+            <p id="questionCount"></p>
+            <p id="quizSubject"></p>
+        </div>
+
+        <div class="progress">
+            <div id="quizBar" style="width:0%"></div>
+        </div>
+
+        <div class="question" id="questionText"></div>
+
+        <div id="options"></div>
+
+        <div id="feedback" class="feedback hidden"></div>
+
+        <br>
+
+        <div class="row">
+
+            <button id="prevBtn" onclick="previousQuestion()">
+                ← Previous
+            </button>
+
+            <button id="checkBtn" onclick="checkAnswer()">
+                Submit Answer
+            </button>
+
+            <button id="nextBtn" onclick="nextQuestion()">
+                Next →
+            </button>
+
+        </div>
+
+        <br>
+
+        <button
+            onclick="finishPractice()"
+            style="background:#a33b50;width:100%">
+            Submit Practice
+        </button>
+
+        <p class="small" id="quizStatus" style="margin-top:12px"></p>
+
+    </div>
+
+    <!-- RESULTS -->
+
+    <div class="card hidden" id="result">
+
+        <h2>Practice completed!</h2>
+
+        <div class="stat" id="finalScore"></div>
+
+        <p id="finalMessage"></p>
+
+        <br>
+
+        <h3>Answer Review</h3>
+
+        <div id="answerReview"></div>
+
+        <br>
+
+        <button onclick="resetPractice()">Practise again</button>
+
+    </div>
+
+</section>
+
+<!-- NOTES -->
+
+<section id="notes" class="page">
+
+    <div class="card">
+
+        <h2>Study Notes</h2>
+
+        <p>Select a subject and topic to read your revision notes.</p>
+
+        <select id="noteSubject" onchange="updateNoteTopics()">
+            <option>English</option>
+            <option>Biology</option>
+            <option>Chemistry</option>
+            <option>Physics</option>
+        </select>
+
+        <select id="noteTopic" onchange="displayNote()"></select>
+
+    </div>
+
+    <div class="card" id="noteContent"></div>
+
+</section>
+
+<!-- PLANNER -->
+
+<section id="planner" class="page">
+
+    <div class="card">
+
+        <h2>Study Planner</h2>
+        <p>Create your own study timetable.</p>
+
+        <label>Subject</label>
+
+        <select id="taskSubject">
+            <option>English</option>
+            <option>Biology</option>
+            <option>Chemistry</option>
+            <option>Physics</option>
+        </select>
+
+        <label>Topic or task</label>
+        <input id="taskName" placeholder="e.g. Organic Chemistry">
+
+        <div class="row">
+
+            <div>
+                <label>Study date</label>
+                <input type="date" id="taskDate">
+            </div>
+
+            <div>
+                <label>Duration (minutes)</label>
+                <input type="number" id="taskDuration" min="1" value="60">
+            </div>
+
+        </div>
+
+        <button onclick="addTask()">Add to planner</button>
+
+    </div>
+
+    <div class="card">
+        <h2>Your study tasks</h2>
+        <div id="taskList"></div>
+    </div>
+
+</section>
+
+<!-- PROGRESS -->
+
+<section id="progress" class="page">
+
+    <div class="card">
+        <h2>Topic Progress</h2>
+        <p>Mark a topic as completed when you have studied and understood it.</p>
+    </div>
+
+    <div id="topicProgress"></div>
+
+</section>
+
+<!-- ANALYTICS -->
+
+<section id="analytics" class="page">
+
+    <div class="grid">
+
+        <div class="card">
+            <p>Total questions attempted</p>
+            <div class="stat" id="totalQ">0</div>
+        </div>
+
+        <div class="card">
+            <p>Correct answers</p>
+            <div class="stat" id="totalCorrect">0</div>
+        </div>
+
+        <div class="card">
+            <p>Overall accuracy</p>
+            <div class="stat" id="totalAccuracy">0%</div>
+        </div>
+
+        <div class="card">
+            <p>Completed study time</p>
+            <div class="stat" id="totalTime">0 min</div>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>Subject performance</h2>
+        <div id="subjectStats"></div>
+    </div>
+
+    <div class="card">
+        <h2>Practice activity</h2>
+        <canvas id="activityChart" width="700" height="250"></canvas>
+        <p class="small">This chart uses your saved practice history.</p>
+    </div>
+
+</section>
+
+<footer>
+    JAMB Study Hub • Your progress is saved on this browser.
+</footer>
+
+</div>
+
+<script>
+
+// ==========================================
+// QUESTION BANK
+// ==========================================
+
+const BANK = {
+
+English: [
+
+{
+topic:"Grammar",
+q:"Choose the correct option: Neither of the boys _____ present.",
+o:["A. are","B. were","C. is","D. have"],
+a:2,
+e:"Neither is singular here, so it takes 'is'."
+},
+
+{
+topic:"Grammar",
+q:"Choose the correctly written sentence.",
+o:["A. She don't like rice.","B. She doesn't like rice.","C. She doesn't likes rice.","D. She not like rice."],
+a:1,
+e:"Doesn't is followed by the base form of the verb."
+},
+
+{
+topic:"Vocabulary",
+q:"The word 'reluctant' is closest in meaning to:",
+o:["A. Unwilling","B. Excited","C. Careless","D. Confident"],
+a:0,
+e:"Reluctant means unwilling or hesitant."
+},
+
+{
+topic:"Vocabulary",
+q:"Choose the opposite of 'expand'.",
+o:["A. Increase","B. Extend","C. Contract","D. Enlarge"],
+a:2,
+e:"Contract means to become smaller."
+},
+
+{
+topic:"Oral English",
+q:"Which word has a different vowel sound?",
+o:["A. Seat","B. Beat","C. Great","D. Meat"],
+a:2,
+e:"Great has a different vowel sound from the other words."
+}
+
+],
+
+Biology: [
+
+{
+topic:"Form and Functions I",
+q:"Which cell structure controls the activities of a typical eukaryotic cell?",
+o:["A. Cell wall","B. Nucleus","C. Vacuole","D. Cytoplasm"],
+a:1,
+e:"The nucleus contains genetic material and controls cell activities."
+},
+
+{
+topic:"Form and Functions I",
+q:"Which organelle is mainly responsible for aerobic respiration?",
+o:["A. Ribosome","B. Mitochondrion","C. Nucleus","D. Vacuole"],
+a:1,
+e:"Mitochondria are the main sites of aerobic respiration."
+},
+
+{
+topic:"Form and Functions I",
+q:"Movement of water through a selectively permeable membrane is called:",
+o:["A. Diffusion","B. Osmosis","C. Active transport","D. Transpiration"],
+a:1,
+e:"Osmosis is movement of water through a selectively permeable membrane."
+},
+
+{
+topic:"Form and Functions I",
+q:"Which tissue transports water and mineral salts in flowering plants?",
+o:["A. Phloem","B. Epidermis","C. Xylem","D. Cambium"],
+a:2,
+e:"Xylem transports water and mineral salts from roots."
+},
+
+{
+topic:"Form and Functions I",
+q:"The main function of red blood cells is to:",
+o:["A. Fight infection","B. Transport oxygen","C. Produce hormones","D. Digest food"],
+a:1,
+e:"Red blood cells contain haemoglobin, which transports oxygen."
+},
+
+{
+topic:"Form and Functions I",
+q:"Which part of the digestive system absorbs most digested nutrients?",
+o:["A. Stomach","B. Large intestine","C. Small intestine","D. Oesophagus"],
+a:2,
+e:"Villi in the small intestine increase the surface area for absorption."
+},
+
+{
+topic:"Form and Functions I",
+q:"The functional unit of the kidney is the:",
+o:["A. Neuron","B. Nephron","C. Alveolus","D. Villus"],
+a:1,
+e:"The nephron filters blood and helps form urine."
+},
+
+{
+topic:"Form and Functions I",
+q:"Loss of water vapour from aerial parts of plants is:",
+o:["A. Respiration","B. Translocation","C. Transpiration","D. Photosynthesis"],
+a:2,
+e:"Transpiration is the loss of water vapour from plant surfaces."
+},
+
+{
+topic:"Form and Functions II",
+q:"Which hormone helps regulate blood glucose?",
+o:["A. Insulin","B. Adrenaline","C. Thyroxine","D. Oestrogen"],
+a:0,
+e:"Insulin helps lower blood glucose."
+},
+
+{
+topic:"Form and Functions II",
+q:"The part of the brain responsible for balance is the:",
+o:["A. Cerebrum","B. Cerebellum","C. Medulla","D. Hypothalamus"],
+a:1,
+e:"The cerebellum coordinates muscular activity and balance."
+},
+
+{
+topic:"Variety of Organisms",
+q:"Organisms without a true nucleus are classified as:",
+o:["A. Eukaryotes","B. Prokaryotes","C. Fungi","D. Animals"],
+a:1,
+e:"Prokaryotic cells lack a membrane-bound nucleus."
+},
+
+{
+topic:"Variety of Organisms",
+q:"Which group commonly obtains nutrients by absorption?",
+o:["A. Fungi","B. Mammals","C. Birds","D. Reptiles"],
+a:0,
+e:"Fungi digest food externally and absorb nutrients."
+},
+
+{
+topic:"Ecology",
+q:"The place where an organism lives is its:",
+o:["A. Population","B. Habitat","C. Community","D. Niche"],
+a:1,
+e:"A habitat is the natural place where an organism lives."
+},
+
+{
+topic:"Ecology",
+q:"Green plants are producers because they:",
+o:["A. Feed on animals","B. Manufacture their own food","C. Decompose waste","D. Absorb oxygen only"],
+a:1,
+e:"Green plants manufacture food through photosynthesis."
+},
+
+{
+topic:"Ecology",
+q:"Which is an abiotic factor?",
+o:["A. Bacteria","B. Grass","C. Temperature","D. Insects"],
+a:2,
+e:"Temperature is a non-living environmental factor."
+},
+
+{
+topic:"Heredity, Variations and Evolution",
+q:"Alternative forms of a gene are called:",
+o:["A. Tissues","B. Alleles","C. Chromatids","D. Gametes"],
+a:1,
+e:"Alleles are alternative forms of the same gene."
+},
+
+{
+topic:"Heredity, Variations and Evolution",
+q:"The genetic makeup of an organism is its:",
+o:["A. Phenotype","B. Genotype","C. Habitat","D. Species"],
+a:1,
+e:"Genotype refers to the genetic constitution of an organism."
+}
+
+],
+
+Chemistry: [
+
+{
+topic:"Atomic Structure",
+q:"The atomic number of an element equals the number of:",
+o:["A. Neutrons","B. Protons","C. Shells","D. Nucleons"],
+a:1,
+e:"Atomic number is the number of protons in the nucleus."
+},
+
+{
+topic:"Atomic Structure",
+q:"An atom with 11 protons has atomic number:",
+o:["A. 10","B. 11","C. 12","D. 22"],
+a:1,
+e:"Atomic number equals proton number."
+},
+
+{
+topic:"Chemical Bonding",
+q:"A bond formed by transfer of electrons is:",
+o:["A. Covalent","B. Metallic","C. Ionic","D. Hydrogen"],
+a:2,
+e:"Ionic bonding involves electron transfer."
+},
+
+{
+topic:"Acids and Bases",
+q:"A solution with pH 2 is:",
+o:["A. Acidic","B. Neutral","C. Alkaline","D. A salt"],
+a:0,
+e:"A pH below 7 indicates an acidic solution."
+},
+
+{
+topic:"Chemical Reactions",
+q:"A substance that increases reaction rate without being used up is a:",
+o:["A. Solvent","B. Catalyst","C. Reactant","D. Product"],
+a:1,
+e:"A catalyst speeds up a reaction without being consumed."
+},
+
+{
+topic:"Organic Chemistry",
+q:"Organic chemistry is mainly the study of compounds of:",
+o:["A. Sodium","B. Carbon","C. Calcium","D. Helium"],
+a:1,
+e:"Organic chemistry mainly studies carbon compounds, especially hydrocarbons and their derivatives."
+},
+
+{
+topic:"Organic Chemistry",
+q:"Which of the following is a saturated hydrocarbon?",
+o:["A. Ethene","B. Ethyne","C. Ethane","D. Benzene"],
+a:2,
+e:"Alkanes such as ethane contain only carbon-carbon single bonds."
+},
+
+{
+topic:"Organic Chemistry",
+q:"The general formula of open-chain alkanes is:",
+o:["A. CnH2n","B. CnH2n+2","C. CnH2n-2","D. CnHn"],
+a:1,
+e:"Acyclic alkanes have the general formula CnH2n+2."
+},
+
+{
+topic:"Organic Chemistry",
+q:"The functional group of alkenes is:",
+o:["A. C–C single bond","B. C=C double bond","C. C≡C triple bond","D. –OH"],
+a:1,
+e:"Alkenes contain at least one carbon-carbon double bond."
+},
+
+{
+topic:"Organic Chemistry",
+q:"Which compound is an alkyne?",
+o:["A. Ethane","B. Ethene","C. Ethyne","D. Methane"],
+a:2,
+e:"Ethyne contains a carbon-carbon triple bond."
+},
+
+{
+topic:"Organic Chemistry",
+q:"The first member of the alkane homologous series is:",
+o:["A. Ethane","B. Methane","C. Propane","D. Butane"],
+a:1,
+e:"Methane, CH4, is the simplest alkane."
+},
+
+{
+topic:"Organic Chemistry",
+q:"Successive members of a homologous series differ by:",
+o:["A. CH3","B. CH2","C. CO2","D. H2O"],
+a:1,
+e:"Successive members differ by a –CH2– unit."
+},
+
+{
+topic:"Organic Chemistry",
+q:"Which reagent can be used to test for unsaturation in an organic compound?",
+o:["A. Limewater","B. Bromine water","C. Sodium chloride solution","D. Blue litmus"],
+a:1,
+e:"Unsaturated compounds decolourise bromine water under suitable conditions."
+},
+
+{
+topic:"Organic Chemistry",
+q:"The functional group in alcohols is:",
+o:["A. –COOH","B. –CHO","C. –OH","D. –COO–"],
+a:2,
+e:"Alcohols contain the hydroxyl functional group, –OH."
+},
+
+{
+topic:"Organic Chemistry",
+q:"Which of these is a carboxylic acid?",
+o:["A. Ethanol","B. Ethanoic acid","C. Ethene","D. Ethanal"],
+a:1,
+e:"Ethanoic acid contains the –COOH carboxyl group."
+},
+
+{
+topic:"Organic Chemistry",
+q:"The reaction in which small alkene molecules join to form a large molecule is:",
+o:["A. Neutralisation","B. Polymerisation","C. Cracking","D. Fermentation"],
+a:1,
+e:"Addition polymerisation joins many unsaturated monomers into a polymer."
+},
+
+{
+topic:"Organic Chemistry",
+q:"Crude petroleum is separated into fractions mainly by:",
+o:["A. Filtration","B. Fractional distillation","C. Crystallisation","D. Sublimation"],
+a:1,
+e:"The fractions have different boiling ranges and are separated by fractional distillation."
+},
+
+{
+topic:"Organic Chemistry",
+q:"Which of the following is a common use of ethene?",
+o:["A. Artificial ripening of fruits","B. Water purification","C. Manufacture of table salt","D. Neutralising acids"],
+a:0,
+e:"Ethene is used commercially to promote fruit ripening."
+},
+
+{
+topic:"Organic Chemistry",
+q:"Compounds with the same molecular formula but different structural arrangements are:",
+o:["A. Isotopes","B. Isomers","C. Allotropes","D. Catalysts"],
+a:1,
+e:"Isomers have the same molecular formula but different structures."
+},
+
+{
+topic:"Organic Chemistry",
+q:"Complete combustion of a hydrocarbon produces:",
+o:["A. Carbon and hydrogen","B. Carbon monoxide only","C. Carbon dioxide and water","D. Carbon and water only"],
+a:2,
+e:"With sufficient oxygen, hydrocarbons burn to form carbon dioxide and water."
+}
+
+],
+
+Physics: [
+
+{
+topic:"Motion",
+q:"The rate of change of velocity with time is:",
+o:["A. Speed","B. Acceleration","C. Distance","D. Momentum"],
+a:1,
+e:"Acceleration is the rate of change of velocity."
+},
+
+{
+topic:"Motion",
+q:"A body travels 100 m in 20 s. Its average speed is:",
+o:["A. 2 m/s","B. 4 m/s","C. 5 m/s","D. 10 m/s"],
+a:2,
+e:"Speed = distance ÷ time = 100 ÷ 20 = 5 m/s."
+},
+
+{
+topic:"Energy",
+q:"The SI unit of work is the:",
+o:["A. Watt","B. Joule","C. Newton","D. Pascal"],
+a:1,
+e:"Work is measured in joules."
+},
+
+{
+topic:"Electricity",
+q:"The SI unit of electric current is:",
+o:["A. Volt","B. Ohm","C. Ampere","D. Coulomb"],
+a:2,
+e:"Electric current is measured in amperes."
+},
+
+{
+topic:"Light",
+q:"The bouncing back of light from a surface is:",
+o:["A. Refraction","B. Reflection","C. Diffraction","D. Dispersion"],
+a:1,
+e:"Reflection is the bouncing back of light."
+}
+
+]
+
+};
+
+
+// ==========================================
+// STUDY NOTES
+// ==========================================
+
+const NOTES = {
+
+English: {
+
+"Grammar": `
+<h3>Grammar</h3>
+<p>Grammar deals with the rules that govern how words are arranged to form correct sentences.</p>
+<div class="note"><b>Parts of speech:</b> Nouns, pronouns, verbs, adjectives, adverbs, prepositions, conjunctions and interjections.</div>
+<p><b>Subject-verb agreement:</b> A singular subject usually takes a singular verb, while a plural subject takes a plural verb. Example: She writes. They write.</p>
+<p><b>JAMB focus:</b> Tenses, concord, sentence completion, pronouns and correct word usage.</p>
+`,
+
+"Vocabulary": `
+<h3>Vocabulary</h3>
+<p>Vocabulary refers to the words a person knows and understands.</p>
+<div class="note"><b>Synonyms:</b> Words with similar meanings.</div>
+<div class="note"><b>Antonyms:</b> Words with opposite meanings.</div>
+<p>Example: Begin–Start; Ancient–Modern. Pay attention to meaning in context.</p>
+`,
+
+"Oral English": `
+<h3>Oral English</h3>
+<p>Oral English focuses on the sounds of spoken English.</p>
+<p><b>Vowels:</b> Sounds produced without significant obstruction of airflow.</p>
+<p><b>Consonants:</b> Sounds produced with some obstruction of airflow.</p>
+<p>Revise vowel sounds, consonant sounds, stress patterns, syllables and rhymes.</p>
+`
+
+},
+
+Biology: {
+
+"Form and Functions I": `
+<h3>Form and Functions I</h3>
+<p>This topic covers cells, nutrition, transport, respiration and excretion.</p>
+<div class="note"><b>Cell:</b> The basic structural and functional unit of life.</div>
+<p><b>Cell membrane:</b> Controls movement into and out of the cell.</p>
+<p><b>Nucleus:</b> Contains genetic material and controls cell activities.</p>
+<p><b>Mitochondrion:</b> Main site of aerobic respiration.</p>
+<p><b>Ribosomes:</b> Protein synthesis.</p>
+<p><b>Chloroplast:</b> Site of photosynthesis.</p>
+<h3>Movement of substances</h3>
+<p><b>Diffusion:</b> Movement from higher to lower concentration.</p>
+<p><b>Osmosis:</b> Movement of water through a selectively permeable membrane.</p>
+<p><b>Active transport:</b> Movement against a concentration gradient using energy.</p>
+<h3>Nutrition and transport</h3>
+<p>Carbohydrates provide energy, proteins support growth and repair, and fats store energy.</p>
+<p>Xylem transports water and mineral salts; phloem transports manufactured food.</p>
+<h3>Respiration and excretion</h3>
+<p>Respiration releases energy from food. Kidneys remove wastes and regulate water and salts. Transpiration is loss of water vapour from aerial plant parts.</p>
+`,
+
+"Form and Functions II": `
+<h3>Form and Functions II</h3>
+<p>The nervous system coordinates responses. The cerebellum coordinates balance and movement; the medulla controls involuntary activities such as breathing and heartbeat.</p>
+<h3>Hormones</h3>
+<p>Hormones are chemical substances produced by endocrine glands.</p>
+<p>Insulin helps regulate blood glucose; adrenaline prepares the body for emergencies; thyroxine helps regulate metabolism.</p>
+<h3>Sense organs and movement</h3>
+<p>The iris controls pupil size. Tendons connect muscles to bones; ligaments connect bones to bones; cartilage reduces friction at joints.</p>
+<h3>Reproduction</h3>
+<p>Fertilisation in humans normally occurs in the oviduct. The placenta allows exchange of nutrients, gases and wastes between mother and foetus.</p>
+`,
+
+"Variety of Organisms": `
+<h3>Variety of Organisms</h3>
+<p>Classification groups organisms according to similarities and differences.</p>
+<p>Prokaryotes lack a membrane-bound nucleus. Fungi obtain nutrients by absorption. Plants generally make food by photosynthesis; animals feed on other organisms.</p>
+<p><b>Plant groups:</b> Mosses and ferns reproduce by spores; gymnosperms produce naked seeds; angiosperms are flowering plants with seeds enclosed in fruits.</p>
+<p><b>Vertebrates:</b> Fish, amphibians, reptiles, birds and mammals. Birds have feathers; mammals have mammary glands.</p>
+<p>Insects have three pairs of legs and bodies divided into head, thorax and abdomen.</p>
+`,
+
+"Ecology": `
+<h3>Ecology</h3>
+<p>Ecology is the study of relationships between organisms and their environment.</p>
+<p><b>Organism:</b> An individual living thing.</p>
+<p><b>Population:</b> Members of the same species in an area.</p>
+<p><b>Community:</b> Different populations living together.</p>
+<p><b>Ecosystem:</b> Organisms interacting with their physical environment.</p>
+<p><b>Habitat:</b> Place where an organism lives.</p>
+<p><b>Niche:</b> Its role in the environment.</p>
+<p><b>Biotic factors</b> are living components; <b>abiotic factors</b> include temperature, light, water and soil.</p>
+<p>Producers make food, consumers feed on organisms, and decomposers break down dead matter.</p>
+<p>Deforestation, pollution, erosion and overgrazing can damage ecosystems. Conservation protects natural resources and biodiversity.</p>
+`,
+
+"Heredity, Variations and Evolution": `
+<h3>Heredity, Variations and Evolution</h3>
+<p>Heredity is the transmission of characteristics from parents to offspring.</p>
+<p>A gene is a unit of heredity; alleles are alternative forms of a gene.</p>
+<p>Genotype is genetic makeup; phenotype is observable characteristics.</p>
+<p><b>Continuous variation</b> shows a range of values, such as height.</p>
+<p><b>Discontinuous variation</b> falls into distinct groups, such as ABO blood groups.</p>
+<p>Evolution is change in inherited characteristics of populations over generations.</p>
+<p>Natural selection favours inherited characteristics that improve survival and reproduction.</p>
+`
+
+},
+
+Chemistry: {
+
+"Atomic Structure": `
+<h3>Atomic Structure</h3>
+<p>An atom has a nucleus containing protons and neutrons, with electrons arranged around it.</p>
+<div class="note"><b>Atomic number (Z):</b> Number of protons.</div>
+<div class="note"><b>Mass number (A):</b> Protons + neutrons.</div>
+<p>Neutrons = mass number − atomic number.</p>
+<p>In a neutral atom, electrons equal protons.</p>
+`,
+
+"Chemical Bonding": `
+<h3>Chemical Bonding</h3>
+<p>Chemical bonding holds atoms or ions together.</p>
+<p><b>Ionic bond:</b> Electron transfer.</p>
+<p><b>Covalent bond:</b> Sharing of electrons.</p>
+<p><b>Metallic bond:</b> Attraction between positive metal ions and delocalised electrons.</p>
+`,
+
+"Acids and Bases": `
+<h3>Acids and Bases</h3>
+<p>Acids produce hydrogen ions in aqueous solution; alkalis produce hydroxide ions.</p>
+<div class="note">pH below 7 = acidic; pH 7 = neutral; pH above 7 = alkaline.</div>
+<p>Acid + base → salt + water. This is neutralisation.</p>
+`,
+
+"Chemical Reactions": `
+<h3>Chemical Reactions</h3>
+<p>A chemical reaction changes reactants into products.</p>
+<p>Combination forms one product; decomposition breaks a compound down; displacement occurs when a more reactive element replaces a less reactive one.</p>
+<p>A catalyst increases reaction rate without being used up.</p>
+`,
+
+"Organic Chemistry": `
+<h3>Organic Chemistry</h3>
+
+<p>Organic chemistry mainly studies carbon compounds, particularly hydrocarbons and their derivatives.</p>
+
+<h3>Hydrocarbons and homologous series</h3>
+
+<p><b>Alkanes:</b> Saturated hydrocarbons with single carbon-carbon bonds; general formula CnH2n+2.</p>
+
+<p><b>Alkenes:</b> Unsaturated hydrocarbons containing C=C; general formula CnH2n for open-chain compounds with one double bond.</p>
+
+<p><b>Alkynes:</b> Contain C≡C; general formula CnH2n−2 for one triple bond.</p>
+
+<p>Members of a homologous series have similar chemical properties and successive members differ by –CH2–.</p>
+
+<p>Methane is the first alkane; ethene is the first alkene; ethyne is the first alkyne.</p>
+
+<h3>Functional groups</h3>
+
+<p>Alcohols contain –OH.</p>
+<p>Carboxylic acids contain –COOH.</p>
+<p>Aldehydes contain –CHO.</p>
+<p>Ketones contain a carbonyl group within the carbon chain.</p>
+<p>Esters contain –COO–.</p>
+
+<h3>Reactions and applications</h3>
+
+<p>Unsaturated compounds can decolourise bromine water.</p>
+
+<p>Addition polymerisation joins alkene molecules to form polymers.</p>
+
+<p>Crude petroleum is separated into fractions by fractional distillation according to boiling ranges.</p>
+
+<p>Ethene is used in fruit ripening and polymer manufacture.</p>
+
+<h3>Isomerism</h3>
+
+<p>Isomers have the same molecular formula but different structural arrangements.</p>
+`
+
+},
+
+Physics: {
+
+"Motion": `
+<h3>Motion</h3>
+<p>Motion is change in position with time.</p>
+<div class="note"><b>Speed = Distance ÷ Time</b></div>
+<div class="note"><b>Acceleration = Change in velocity ÷ Time</b></div>
+<p>SI unit of speed is m/s; acceleration is m/s².</p>
+<p>Distance is scalar, displacement is vector.</p>
+`,
+
+"Energy": `
+<h3>Energy</h3>
+<p>Energy is the capacity to do work.</p>
+<div class="note"><b>Kinetic energy:</b> KE = ½mv²</div>
+<div class="note"><b>Gravitational potential energy:</b> PE = mgh</div>
+<p>Work done = force × distance moved in the direction of the force.</p>
+<p>SI unit is joule (J).</p>
+`,
+
+"Electricity": `
+<h3>Electricity</h3>
+<p>Electric current is the rate of flow of charge.</p>
+<div class="note"><b>Current:</b> I = Q/t</div>
+<div class="note"><b>Ohm's law:</b> V = IR</div>
+<p>Current is measured in amperes, potential difference in volts and resistance in ohms.</p>
+<p>In a series circuit, current is the same through each component.</p>
+`,
+
+"Light": `
+<h3>Light</h3>
+<p>Reflection is the bouncing back of light from a surface.</p>
+<p>Refraction is a change in direction as light passes between media.</p>
+<div class="note">Angle of incidence = Angle of reflection.</div>
+<p>Revise plane mirrors, curved mirrors, lenses and image formation.</p>
+`
+
+}
+
+};
+
+
+// ==========================================
+// APP DATA
+// ==========================================
+
+let data;
+
+try {
+    data = JSON.parse(localStorage.getItem("jambHubData")) || {
+        tasks: [],
+        completedTopics: [],
+        history: []
+    };
+} catch(e) {
+    data = {
+        tasks: [],
+        completedTopics: [],
+        history: []
+    };
+}
+
+data.tasks = data.tasks || [];
+data.completedTopics = data.completedTopics || [];
+data.history = data.history || [];
+
+function save() {
+    localStorage.setItem("jambHubData", JSON.stringify(data));
+    refreshDashboard();
+}
+
+
+// ==========================================
+// NAVIGATION
+// ==========================================
+
+function showPage(id, btn) {
+
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    if(btn) {
+        btn.classList.add("active");
+    }
+
+    if(id === "planner") renderTasks();
+
+    if(id === "progress") renderProgress();
+
+    if(id === "analytics") renderAnalytics();
+
+}
+
+
+// ==========================================
+// TOPIC FILTERS
+// ==========================================
+
+function allTopics(s) {
+
+    return [
+        ...new Set([
+            ...Object.keys(NOTES[s]),
+            ...BANK[s].map(q => q.topic)
+        ])
+    ];
+
+}
+
+function updateTopics() {
+
+    let s = document.getElementById("subject").value;
+
+    let t = document.getElementById("topic");
+
+    t.innerHTML = '<option value="all">All topics</option>';
+
+    allTopics(s).forEach(x => {
+        t.add(new Option(x, x));
+    });
+
+    updateAvailable();
+
+}
+
+function updateAvailable() {
+
+    let s = document.getElementById("subject").value;
+
+    let t = document.getElementById("topic").value;
+
+    let y = document.getElementById("year").value;
+
+    let n = BANK[s].filter(q =>
+        (t === "all" || q.topic === t) &&
+        (y === "all" || String(q.year || "practice") === y)
+    ).length;
+
+    document.getElementById("available").textContent =
+        n + " questions available for your selection.";
+
+}
+
+
+// ==========================================
+// NOTES
+// ==========================================
+
+function updateNoteTopics() {
+
+    let s = document.getElementById("noteSubject").value;
+
+    let t = document.getElementById("noteTopic");
+
+    t.innerHTML = "";
+
+    Object.keys(NOTES[s]).forEach(x => {
+        t.add(new Option(x, x));
+    });
+
+    displayNote();
+
+}
+
+function displayNote() {
+
+    document.getElementById("noteContent").innerHTML =
+        NOTES[
+            document.getElementById("noteSubject").value
+        ][
+            document.getElementById("noteTopic").value
+        ] || "<p>No notes available yet.</p>";
+
+}
+
+
+// ==========================================
+// QUIZ ENGINE
+// ==========================================
+
+let questions = [];
+
+let current = 0;
+
+let userAnswers = [];
+
+let submittedAnswers = [];
+
+let quizStarted = 0;
+
+let practiceFinished = false;
+
+
+function startPractice() {
+
+    let s = document.getElementById("subject").value;
+
+    let t = document.getElementById("topic").value;
+
+    let y = document.getElementById("year").value;
+
+    let a = document.getElementById("amount").value;
+
+    questions = BANK[s].filter(q =>
+        (t === "all" || q.topic === t) &&
+        (y === "all" || String(q.year || "practice") === y)
+    );
+
+    questions = [...questions].sort(() => Math.random() - .5);
+
+    if(a !== "all") {
+        questions = questions.slice(0, Number(a));
+    }
+
+    if(!questions.length) {
+        alert("No questions are available for this selection yet. Try All Years or Original Practice Questions.");
+        return;
+    }
+
+    current = 0;
+
+    userAnswers = Array(questions.length).fill(null);
+
+    submittedAnswers = Array(questions.length).fill(false);
+
+    quizStarted = Date.now();
+
+    practiceFinished = false;
+
+    document.getElementById("setup").classList.add("hidden");
+
+    document.getElementById("result").classList.add("hidden");
+
+    document.getElementById("quiz").classList.remove("hidden");
+
+    document.getElementById("quizSubject").textContent =
+        s + " • " +
+        (t === "all" ? "All Topics" : t) + " • " +
+        (y === "all" ? "All Years" : y === "practice" ? "Practice Questions" : y);
+
+    showQuestion();
+
+}
+
+
+function showQuestion() {
+
+    let q = questions[current];
+
+    let locked = submittedAnswers[current];
+
+    document.getElementById("questionCount").textContent =
+        `Question ${current + 1} of ${questions.length}`;
+
+    document.getElementById("quizBar").style.width =
+        ((current + 1) / questions.length * 100) + "%";
+
+    document.getElementById("questionText").innerHTML =
+        `<b>${q.topic}</b><br>${q.q}`;
+
+    let options = document.getElementById("options");
+
+    options.innerHTML = "";
+
+    q.o.forEach((o, i) => {
+
+        let b = document.createElement("button");
+
+        b.className = "option";
+
+        b.textContent = o;
+
+        b.onclick = () => selectOption(i);
+
+        options.appendChild(b);
+
+    });
+
+    let buttons = options.querySelectorAll(".option");
+
+    if(userAnswers[current] !== null) {
+
+        buttons[userAnswers[current]].classList.add("selected");
+
+    }
+
+    let feedback = document.getElementById("feedback");
+
+    if(locked) {
+
+        buttons.forEach((b, i) => {
+
+            b.disabled = true;
+
+            if(i === q.a) {
+                b.classList.add("correct");
+            }
+
+            if(i === userAnswers[current] && i !== q.a) {
+                b.classList.add("wrong");
+            }
+
+        });
+
+        feedback.classList.remove("hidden");
+
+        feedback.innerHTML =
+            `<b>${userAnswers[current] === q.a ? "Correct!" : "Incorrect."}</b>
+            <br>Correct answer: ${q.o[q.a]}
+            <br><br>${q.e}`;
+
+    } else {
+
+        feedback.classList.add("hidden");
+
+    }
+
+    document.getElementById("checkBtn").disabled = locked;
+
+    document.getElementById("prevBtn").disabled = current === 0;
+
+    document.getElementById("nextBtn").disabled =
+        current === questions.length - 1;
+
+    updateQuizStatus();
+
+}
+
+
+function selectOption(i) {
+
+    if(practiceFinished || submittedAnswers[current]) {
+        return;
+    }
+
+    userAnswers[current] = i;
+
+    showQuestion();
+
+}
+
+
+function checkAnswer() {
+
+    if(submittedAnswers[current]) {
+        return;
+    }
+
+    if(userAnswers[current] === null) {
+
+        alert("Choose an answer before submitting it.");
+
+        return;
+
+    }
+
+    submittedAnswers[current] = true;
+
+    showQuestion();
+
+}
+
+
+function previousQuestion() {
+
+    if(current > 0) {
+
+        current--;
+
+        showQuestion();
+
+    }
+
+}
+
+
+function nextQuestion() {
+
+    if(current < questions.length - 1) {
+
+        current++;
+
+        showQuestion();
+
+    }
+
+}
+
+
+function updateQuizStatus() {
+
+    let n = submittedAnswers.filter(Boolean).length;
+
+    let chosen = userAnswers.filter(x => x !== null).length;
+
+    document.getElementById("quizStatus").textContent =
+        `${n} submitted • ${chosen - n} selected but not submitted • ${questions.length - chosen} unanswered`;
+
+}
+
+
+// ==========================================
+// SUBMIT ENTIRE PRACTICE
+// ==========================================
+
+function finishPractice() {
+
+    if(practiceFinished) {
+        return;
+    }
+
+    if(!confirm("Submit the entire practice session now? You will not be able to return or change answers.")) {
+        return;
+    }
+
+    practiceFinished = true;
+
+    let s = document.getElementById("subject").value;
+
+    let score = 0;
+
+    questions.forEach((q, i) => {
+
+        if(submittedAnswers[i] && userAnswers[i] === q.a) {
+            score++;
+        }
+
+    });
+
+    let attempted = submittedAnswers.filter(Boolean).length;
+
+    let duration = Math.max(
+        1,
+        Math.round((Date.now() - quizStarted) / 60000)
+    );
+
+    data.history.push({
+
+        subject: s,
+
+        total: questions.length,
+
+        correct: score,
+
+        date: new Date().toISOString().slice(0, 10),
+
+        minutes: duration
+
+    });
+
+    save();
+
+    document.getElementById("quiz").classList.add("hidden");
+
+    document.getElementById("result").classList.remove("hidden");
+
+    document.getElementById("finalScore").textContent =
+        `${score} / ${questions.length}`;
+
+    document.getElementById("finalMessage").textContent =
+        `You submitted ${attempted} of ${questions.length} answers. ${questions.length - attempted} were left unsubmitted. Your score is ${Math.round(score / questions.length * 100)}%.`;
+
+    buildReview();
+
+}
+
+
+// ==========================================
+// ANSWER REVIEW
+// ==========================================
+
+function buildReview() {
+
+    let review = document.getElementById("answerReview");
+
+    review.innerHTML = "";
+
+    questions.forEach((q, i) => {
+
+        let submitted = submittedAnswers[i];
+
+        let choice = userAnswers[i];
+
+        let correct = submitted && choice === q.a;
+
+        let status = !submitted
+            ? "Not submitted"
+            : correct
+                ? "Correct"
+                : "Incorrect";
+
+        let your = choice === null
+            ? "No answer selected"
+            : q.o[choice];
+
+        let c = document.createElement("div");
+
+        c.className = "feedback";
+
+        c.innerHTML = `
+            <h3>Question ${i + 1}</h3>
+
+            <p>${q.q}</p>
+
+            <p><b>Your answer:</b> ${your}</p>
+
+            <p><b>Correct answer:</b> ${q.o[q.a]}</p>
+
+            <p><b>Status:</b> ${status}</p>
+
+            <br>
+
+            <p><b>Explanation:</b> ${q.e}</p>
+        `;
+
+        review.appendChild(c);
+
+    });
+
+}
+
+
+function resetPractice() {
+
+    document.getElementById("result").classList.add("hidden");
+
+    document.getElementById("quiz").classList.add("hidden");
+
+    document.getElementById("setup").classList.remove("hidden");
+
+    questions = [];
+
+    userAnswers = [];
+
+    submittedAnswers = [];
+
+    current = 0;
+
+    practiceFinished = false;
+
+}
+
+
+// ==========================================
+// STUDY PLANNER
+// ==========================================
+
+function addTask() {
+
+    let name = document.getElementById("taskName").value.trim();
+
+    let date = document.getElementById("taskDate").value;
+
+    let duration = Number(document.getElementById("taskDuration").value);
+
+    let s = document.getElementById("taskSubject").value;
+
+    if(!name || !date || duration < 1) {
+
+        alert("Please complete the task details.");
+
+        return;
+
+    }
+
+    data.tasks.push({
+
+        id: Date.now(),
+
+        name,
+
+        date,
+
+        duration,
+
+        subject: s,
+
+        done: false
+
+    });
+
+    document.getElementById("taskName").value = "";
+
+    save();
+
+    renderTasks();
+
+}
+
+
+function renderTasks() {
+
+    let list = document.getElementById("taskList");
+
+    list.innerHTML = "";
+
+    if(!data.tasks.length) {
+
+        list.innerHTML = "<p>No tasks yet. Add your first study task above.</p>";
+
+        return;
+
+    }
+
+    [...data.tasks]
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .forEach(t => {
+
+            let d = document.createElement("div");
+
+            d.className = "task";
+
+            let info = document.createElement("div");
+
+            let title = document.createElement("p");
+
+            let small = document.createElement("p");
+
+            title.textContent = t.subject + " — " + t.name;
+
+            if(t.done) {
+                title.className = "done";
+            }
+
+            small.className = "small";
+
+            small.textContent =
+                t.date + " • " + t.duration + " minutes";
+
+            info.append(title, small);
+
+            let actions = document.createElement("div");
+
+            actions.className = "row";
+
+            let done = document.createElement("button");
+
+            done.textContent = t.done ? "Undo" : "Complete";
+
+            done.onclick = () => {
+
+                t.done = !t.done;
+
+                save();
+
+                renderTasks();
+
+            };
+
+            let del = document.createElement("button");
+
+            del.textContent = "Delete";
+
+            del.style.background = "#8b3545";
+
+            del.onclick = () => {
+
+                data.tasks = data.tasks.filter(x => x.id !== t.id);
+
+                save();
+
+                renderTasks();
+
+            };
+
+            actions.append(done, del);
+
+            d.append(info, actions);
+
+            list.appendChild(d);
+
+        });
+
+}
+
+
+// ==========================================
+// TOPIC PROGRESS
+// ==========================================
+
+function renderProgress() {
+
+    let container = document.getElementById("topicProgress");
+
+    container.innerHTML = "";
+
+    Object.keys(NOTES).forEach(s => {
+
+        let c = document.createElement("div");
+
+        c.className = "card";
+
+        let topics = Object.keys(NOTES[s]);
+
+        let count = topics.filter(t =>
+            data.completedTopics.includes(s + "|" + t)
+        ).length;
+
+        let h = document.createElement("h2");
+
+        h.textContent = `${s} — ${count}/${topics.length} topics`;
+
+        c.appendChild(h);
+
+        let bar = document.createElement("div");
+
+        bar.className = "progress";
+
+        bar.innerHTML =
+            `<div style="width:${count / topics.length * 100}%"></div>`;
+
+        c.appendChild(bar);
+
+        topics.forEach(t => {
+
+            let label = document.createElement("label");
+
+            label.style.display = "block";
+
+            label.style.margin = "12px 0";
+
+            let cb = document.createElement("input");
+
+            cb.type = "checkbox";
+
+            cb.style.width = "auto";
+
+            cb.checked = data.completedTopics.includes(s + "|" + t);
+
+            cb.onchange = () => {
+
+                let key = s + "|" + t;
+
+                if(cb.checked && !data.completedTopics.includes(key)) {
+
+                    data.completedTopics.push(key);
+
+                } else {
+
+                    data.completedTopics =
+                        data.completedTopics.filter(x => x !== key);
+
+                }
+
+                save();
+
+                renderProgress();
+
+            };
+
+            label.append(cb, document.createTextNode(" " + t));
+
+            c.appendChild(label);
+
+        });
+
+        container.appendChild(c);
+
+    });
+
+}
+
+
+// ==========================================
+// DASHBOARD AND ANALYTICS
+// ==========================================
+
+function refreshDashboard() {
+
+    let total = data.history.reduce((a, x) => a + x.total, 0);
+
+    let correct = data.history.reduce((a, x) => a + x.correct, 0);
+
+    let sessions = data.history.length;
+
+    let accuracy = total
+        ? Math.round(correct / total * 100)
+        : 0;
+
+    let minutes = data.history.reduce((a, x) => a + x.minutes, 0);
+
+    document.getElementById("homeQuestions").textContent = total;
+
+    document.getElementById("homeAccuracy").textContent = accuracy + "%";
+
+    document.getElementById("homeSessions").textContent =
+        data.tasks.filter(t => t.done).length;
+
+    document.getElementById("homeTopics").textContent =
+        data.completedTopics.length;
+
+    document.getElementById("totalQ").textContent = total;
+
+    document.getElementById("totalCorrect").textContent = correct;
+
+    document.getElementById("totalAccuracy").textContent = accuracy + "%";
+
+    document.getElementById("totalTime").textContent = minutes + " min";
+
+}
+
+
+function renderAnalytics() {
+
+    refreshDashboard();
+
+    let stats = document.getElementById("subjectStats");
+
+    stats.innerHTML = "";
+
+    ["English", "Biology", "Chemistry", "Physics"].forEach(s => {
+
+        let list = data.history.filter(x => x.subject === s);
+
+        let total = list.reduce((a, x) => a + x.total, 0);
+
+        let correct = list.reduce((a, x) => a + x.correct, 0);
+
+        let p = total
+            ? Math.round(correct / total * 100)
+            : 0;
+
+        stats.innerHTML += `
+            <p>${s}: ${correct}/${total} correct (${p}%)</p>
+
+            <div class="progress">
+                <div style="width:${p}%"></div>
+            </div>
+        `;
+
+    });
+
+    drawChart();
+
+}
+
+
+function drawChart() {
+
+    let canvas = document.getElementById("activityChart");
+
+    let ctx = canvas.getContext("2d");
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    let days = [];
+
+    for(let i = 6; i >= 0; i--) {
+
+        let d = new Date();
+
+        d.setDate(d.getDate() - i);
+
+        days.push(d.toISOString().slice(0, 10));
+
+    }
+
+    let vals = days.map(day =>
+
+        data.history
+            .filter(x => x.date === day)
+            .reduce((a, x) => a + x.total, 0)
+
+    );
+
+    let max = Math.max(5, ...vals);
+
+    ctx.fillStyle = "#b9a5ff";
+
+    ctx.font = "13px Arial";
+
+    vals.forEach((v, i) => {
+
+        let x = 55 + i * 90;
+
+        let h = v / max * 160;
+
+        ctx.fillRect(x, 195 - h, 35, h);
+
+        ctx.fillText(String(v), x + 10, 185 - h);
+
+        ctx.fillText(days[i].slice(5), x - 5, 220);
+
+    });
+
+}
+
+
+// ==========================================
+// INITIALISE APP
+// ==========================================
+
+function initialise() {
+
+    document.getElementById("today").textContent =
+        new Date().toDateString();
+
+    document.getElementById("taskDate").value =
+        new Date().toISOString().slice(0, 10);
+
+    updateTopics();
+
+    updateNoteTopics();
+
+    refreshDashboard();
+
+}
+
+initialise();
+
+</script>
+<script>
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("JAMB Study Hub is ready for offline use!"))
+      .catch(error => console.error("Service Worker Error:", error));
+  });
+}
+</script>
+</body>
+</html>
