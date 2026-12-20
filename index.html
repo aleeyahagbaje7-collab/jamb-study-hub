@@ -86,6 +86,14 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
     flex: 1;
 }
 
+.forgot-password {
+    width: 100%;
+    margin-top: 10px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--accent2);
+}
+
 </style>
 </head>
 <body>
@@ -103,6 +111,10 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
         <button onclick="signUp()">Create Account</button>
         <button onclick="signIn()">Log In</button>
     </div>
+
+    <button class="forgot-password" onclick="forgotPassword()">
+        Forgot password?
+    </button>
 
     <button class="secondary" onclick="signOut()" style="width:100%;margin-top:10px;">
         Log Out
@@ -312,6 +324,26 @@ function signIn() {
     auth.signInWithEmailAndPassword(email, password)
         .then(() => {
             message.textContent = "Login successful!";
+        })
+        .catch(error => {
+            message.textContent = error.message;
+        });
+}
+
+function forgotPassword() {
+    const email = document.getElementById("authEmail").value.trim();
+    const message = document.getElementById("authMessage");
+
+    if (!email) {
+        message.textContent = "Please enter your email address first, then tap Forgot password.";
+        return;
+    }
+
+    auth.sendPasswordResetEmail(email)
+        .then(() => {
+            message.textContent =
+                "Password reset email sent to " + email +
+                ". Check your inbox and spam folder, then click the link to set a new password.";
         })
         .catch(error => {
             message.textContent = error.message;
