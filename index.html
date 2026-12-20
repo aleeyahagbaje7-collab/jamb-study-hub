@@ -11,30 +11,18 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:white;font-weight:700}
-button:hover{filter:brightness(1.1)}
-button:disabled{opacity:.4;cursor:not-allowed}
-.secondary{background:var(--panel2);border:1px solid var(--line)}
-.danger{background:#7b3446}
-.success{background:#187c60}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:#fff;font-weight:700}
+button:hover{filter:brightness(1.1)}button:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:var(--panel2);border:1px solid var(--line)}.danger{background:#7b3446}.success{background:#187c60}
 header{padding:22px max(18px,calc((100% - 1180px)/2));background:#17122a;border-bottom:1px solid var(--line)}
-header h1{font-size:1.5rem}
-header p{color:var(--muted);font-size:.92rem}
+header h1{font-size:1.5rem}header p{color:var(--muted);font-size:.92rem}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
 nav button{background:transparent;border:1px solid var(--line);color:var(--muted)}
-nav button.active{background:var(--accent);color:white;border-color:var(--accent)}
-#mockTimer{font-size:1.5rem;font-weight:800;color:var(--accent2)}
-.mock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px;margin-top:14px}
-.mock-grid button{padding:9px 4px;background:#302650}
-.mock-grid button.done{background:#187c60}
-.mock-grid button.current{outline:2px solid var(--accent2)}
+nav button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 main{max-width:1180px;margin:25px auto;padding:0 18px 50px}
-.page{display:none}
-.page.active{display:block}
-h2{font-size:1.45rem;margin-bottom:8px}
-h3{font-size:1.05rem;margin-bottom:8px}
-.muted{color:var(--muted)}
-.small{font-size:.86rem}
+.page{display:none}.page.active{display:block}
+h2{font-size:1.45rem;margin-bottom:8px}h3{font-size:1.05rem;margin-bottom:8px}
+.muted{color:var(--muted)}.small{font-size:.86rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:18px 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:12px 0}
 .stat{font-size:1.8rem;font-weight:800;color:var(--accent2)}
@@ -46,23 +34,20 @@ select,input,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid
 .option{display:block;width:100%;text-align:left;margin:9px 0;background:#211a37;border:1px solid var(--line);font-weight:500}
 .option.selected{border:2px solid var(--accent2);background:#34265a}
 .feedback{padding:12px;border-radius:9px;margin-top:12px}
-.correct{background:#123d32;color:#a8f2d4}
-.incorrect{background:#4b202d;color:#ffc0c5}
+.correct{background:#123d32;color:#a8f2d4}.incorrect{background:#4b202d;color:#ffc0c5}
 .progress{height:9px;background:#332b48;border-radius:20px;overflow:hidden;margin:10px 0}
 .progress span{display:block;height:100%;background:var(--accent);width:0}
-.topic-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}
-.topic-item{background:var(--panel2);padding:11px;border-radius:9px}
+#mockTimer{font-size:1.5rem;font-weight:800;color:var(--accent2)}
+.mock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px;margin-top:14px}
+.mock-grid button{padding:9px 4px;background:#302650}
+.mock-grid button.done{background:#187c60}.mock-grid button.current{outline:2px solid var(--accent2)}
+.topic-item{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--panel2);padding:11px;border-radius:9px;margin:7px 0}
 hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
-@media(max-width:600px){
-header h1{font-size:1.25rem}
-main{margin-top:17px}
-.card{padding:14px}
-}
+@media(max-width:600px){header h1{font-size:1.25rem}main{margin-top:17px}.card{padding:14px}}
 </style>
 </head>
 <body>
-
 <header>
 <h1>JAMB Study Hub</h1>
 <p>Learn by topic • Practise at your pace • Track your progress</p>
@@ -81,113 +66,79 @@ main{margin-top:17px}
 <section class="page active" id="home">
 <h2>Welcome back!</h2>
 <p class="muted">Your JAMB preparation space. Pick a topic, practise, and keep improving.</p>
-
 <div class="grid">
 <div class="card"><div class="muted">Practice sessions</div><div class="stat" id="statSessions">0</div></div>
 <div class="card"><div class="muted">Questions answered</div><div class="stat" id="statAnswered">0</div></div>
 <div class="card"><div class="muted">Average score</div><div class="stat" id="statAverage">0%</div></div>
 <div class="card"><div class="muted">Topics completed</div><div class="stat" id="statTopics">0</div></div>
 </div>
-
-<div class="card">
-<h3>Continue studying</h3>
+<div class="card"><h3>Continue studying</h3>
 <p class="muted">Choose a subject and topic to begin focused practice.</p>
-<div class="actions">
-<button onclick="showPage('practice')">Start practice</button>
-<button class="secondary" onclick="showPage('notes')">Read notes</button>
-</div>
-</div>
-
-<div class="card">
-<h3>Important note</h3>
-<p class="small muted">The practice bank contains original JAMB-style revision questions. No question is falsely labelled as a verified recent past question. Incomplete historical questions with missing diagrams, graphs, stems or options have been left out. The syllabus list is a study guide; check the current official JAMB IBASS syllabus for the final examinable wording.</p>
-</div>
+<div class="actions"><button onclick="showPage('practice')">Start practice</button>
+<button class="secondary" onclick="showPage('notes')">Read notes</button></div></div>
+<div class="card"><h3>Important note</h3>
+<p class="small muted">The practice bank contains original JAMB-style revision questions. Check the current official JAMB IBASS syllabus for the final examinable wording.</p></div>
 </section>
 
 <section class="page" id="practice">
 <h2>Practice questions</h2>
-<p class="muted">Practise a whole subject or focus on one topic. You can move between questions without checking each answer.</p>
-
-<div class="card">
-<div class="row">
+<p class="muted">Practise a whole subject or focus on one topic.</p>
+<div class="card"><div class="row">
 <div><label>Subject</label><select id="pSubject"></select></div>
-<div><label>Topic</label><select id="pTopic"></select><p id="topicQuestionCount" class="small muted" aria-live="polite"></p></div>
-<div>
-<label>Number of questions</label>
-<select id="pAmount">
-<option value="5">5</option>
-<option value="10">10</option>
-<option value="20">20</option>
-<option value="all">All available</option>
-</select>
+<div><label>Topic</label><select id="pTopic"></select><p id="topicQuestionCount" class="small muted"></p></div>
+<div><label>Number of questions</label><select id="pAmount">
+<option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="all">All available</option>
+</select></div>
+<div><label>Time (minutes)</label><input type="number" id="pTime" value="10" min="1" max="180">
+<p class="small muted">Set your own countdown time.</p></div>
 </div>
-</div>
-<div class="actions">
-<button onclick="startPractice()">Start practice</button>
-<button class="secondary" onclick="startMock()">Mixed-subject practice</button>
-</div>
-</div>
+<div class="actions"><button onclick="startPractice()">Start practice</button>
+<button class="secondary" onclick="startMixedPractice()">Mixed-subject practice</button></div></div>
 
 <div id="quizArea" class="card" hidden>
-<div class="row">
-<div class="muted" id="qCounter">Question 1</div>
-<div class="muted" id="qSubject" style="text-align:right"></div>
-</div>
+<div class="row"><div class="muted" id="qCounter"></div>
+<div style="text-align:right"><div class="muted small">TIME LEFT</div>
+<div id="practiceTimer" style="font-size:1.4rem;font-weight:800;color:var(--accent2)">--:--</div></div>
+<div class="muted" id="qSubject" style="text-align:right"></div></div>
 <div class="progress"><span id="quizProgress"></span></div>
-<h3 id="qTopic"></h3>
-<p id="qText"></p>
-<div id="qOptions"></div>
-<div id="feedback"></div>
+<h3 id="qTopic"></h3><p id="qText"></p><div id="qOptions"></div><div id="feedback"></div>
 <div class="actions">
 <button class="secondary" id="prevBtn" onclick="moveQuestion(-1)">Previous</button>
-<button class="secondary" onclick="skipQuestion()">Next</button>
+<button class="secondary" onclick="moveQuestion(1)">Next</button>
 <button onclick="checkCurrent()">Check answer</button>
 <button class="success" onclick="finishPractice()">Finish practice</button>
-</div>
-</div>
+</div></div>
 <div id="resultArea" class="card" hidden></div>
 </section>
 
 <section class="page" id="cbt">
 <h2>JAMB CBT Mock Examination</h2>
 <p class="muted">A timed exam-style session with question navigation and a final submission.</p>
-
 <div class="card" id="mockAccessCard">
 <h3 id="mockStatusTitle">Checking mock availability...</h3>
-<p id="mockStatusText" class="muted">The CBT mock opens on Tuesdays and Thursdays (Nigeria local time).</p>
-<div id="mockCountdown" class="stat" aria-live="polite">--:--:--</div>
+<p id="mockStatusText" class="muted"></p>
 <p id="mockAttemptInfo" class="small muted"></p>
-<div class="actions">
-<button id="mockStartBtn" onclick="startScheduledMock()" disabled>Start CBT mock</button>
-</div>
+<div class="actions"><button id="mockStartBtn" onclick="startScheduledMock()">Start CBT mock</button></div>
 <hr>
-<p class="small muted"><b>Exam rules:</b> one attempt on each available day (Tuesday and Thursday). The exam has a 120-minute timer. Once submitted or the timer expires, that day's attempt is used.</p>
-<p class="small muted">
-    <b>Question bank status:</b>
-    The question bank contains <span id="mockBankCount">0</span>
-    questions. Each CBT mock randomly selects 180 questions from
-    the available bank, so different attempts can contain different
-    questions.
-</p>
+<p class="small muted"><b>Exam rules:</b> one attempt per day. The timer is fixed at 120 minutes and cannot be changed. English: 60 questions. Biology, Chemistry and Physics: 40 questions each. Total: 180 questions. Once submitted or the timer expires, that day's attempt is used.</p>
+<p class="small muted"><b>Question bank status:</b> <span id="mockBankCount">0</span> questions available. Each mock selects 180 questions from the bank, grouped subject by subject.</p>
 </div>
 
 <div id="cbtExamArea" class="card" hidden>
 <div class="row">
-<div><span class="pill">CBT EXAM</span><p class="muted" id="cbtCounter">Question 1</p></div>
-<div style="text-align:right"><div class="muted small">TIME LEFT</div><div id="mockTimer">02:00:00</div></div>
+<div><span class="pill">CBT EXAM</span><p class="muted" id="cbtCounter"></p></div>
+<div style="text-align:right"><div class="muted small">TIME LEFT</div><div id="mockTimer">02:40:00</div></div>
 </div>
 <div class="progress"><span id="cbtProgress"></span></div>
-<h3 id="cbtSubject"></h3>
-<p id="cbtQuestion"></p>
-<div id="cbtOptions"></div>
+<div class="actions" id="cbtSubjectTabs" style="margin:10px 0"></div>
+<h3 id="cbtSubject"></h3><p id="cbtQuestion"></p><div id="cbtOptions"></div>
 <div class="actions">
-<button class="secondary" id="cbtPrev" onclick="cbtMove(-1)">Previous</button>
-<button class="secondary" id="cbtNext" onclick="cbtMove(1)">Next</button>
-<button class="success" onclick="submitCBT(false)">Submit exam</button>
+<button class="secondary" id="cbtPrev" onclick="moveCBTQuestion(-1)">Previous</button>
+<button class="secondary" id="cbtNext" onclick="moveCBTQuestion(1)">Next</button>
+<button class="success" onclick="finishCBTExam(false)">Submit exam</button>
 </div>
-<hr>
-<h3>Question navigator</h3>
-<p class="small muted">Green means answered. Select a number to jump to that question.</p>
+<hr><h3>Question navigator</h3>
+<p class="small muted">Green means answered. Select a number to jump to that question. Use the subject buttons above to switch between English, Biology, Chemistry and Physics.</p>
 <div class="mock-grid" id="cbtPalette"></div>
 </div>
 <div id="cbtResult" class="card" hidden></div>
@@ -195,9 +146,8 @@ main{margin-top:17px}
 
 <section class="page" id="notes">
 <h2>Study notes</h2>
-<p class="muted">Select a subject and syllabus topic. Notes are concise revision guides, not a replacement for your textbook.</p>
-<div class="card">
-<div class="row">
+<p class="muted">Select a subject and syllabus topic.</p>
+<div class="card"><div class="row">
 <div><label>Subject</label><select id="nSubject"></select></div>
 <div><label>Topic</label><select id="nTopic"></select></div>
 </div>
@@ -208,22 +158,19 @@ main{margin-top:17px}
 
 <section class="page" id="planner">
 <h2>Study planner</h2>
-<div class="card">
-<h3>Add a study task</h3>
-<label>Task</label>
-<input id="taskInput" placeholder="e.g. Revise chemical bonding">
+<div class="card"><h3>Add a study task</h3>
+<label>Task</label><input id="taskInput" placeholder="e.g. Revise chemical bonding">
 <div class="row">
 <div><label>Subject</label><select id="taskSubject"></select></div>
 <div><label>Date</label><input type="date" id="taskDate"></div>
 </div>
-<div class="actions"><button onclick="addTask()">Add task</button></div>
-</div>
+<div class="actions"><button onclick="addTask()">Add task</button></div></div>
 <div id="taskList"></div>
 </section>
 
 <section class="page" id="progress">
 <h2>Topic progress</h2>
-<p class="muted">Mark topics as completed after studying them. You can update this anytime.</p>
+<p class="muted">Mark topics as completed after studying them.</p>
 <div id="progressContent"></div>
 </section>
 
@@ -232,4104 +179,663 @@ main{margin-top:17px}
 <div id="analyticsContent"></div>
 </section>
 </main>
-
 <footer>JAMB Study Hub • Keep learning consistently.</footer>
 
 <script>
 "use strict";
-
-/* =========================================
-   JAMB STUDY HUB DATA
-========================================= */
-
-const SUBJECTS = ["English", "Biology", "Chemistry", "Physics"];
-
-const SYLLABUS = {
-English: [
-"Comprehension and Summary",
-"Lexis and Structure",
-"Oral Forms"
-],
-
-Biology: [
-"Living Organisms",
-"Evolution among Monera, Protista, Fungi, Plantae and Animalia",
-"Structural, Functional and Behavioural Adaptations",
-"Internal Structure of a Flowering Plant and a Mammal",
-"Nutrition",
-"Transport",
-"Respiration",
-"Excretion",
-"Support and Movement",
-"Reproduction",
-"Growth",
-"Coordination and Control",
-"Factors Affecting the Distribution of Organisms",
-"Symbiotic Interactions of Plants and Animals",
-"Natural Habitats",
-"Local Nigerian Biomes",
-"Ecology of Populations",
-"Soil",
-"Humans and the Environment",
-"Variation in Population",
-"Heredity",
-"Biotechnology",
-"Theories of Evolution",
-"Evidence of Evolution"
-],
-
-Chemistry: [
-"Separation of Mixtures and Purification of Chemical Substances",
-"Chemical Combination",
-"Kinetic Theory of Matter and Gas Laws",
-"Atomic Structure and Bonding",
-"Nuclear Chemistry",
-"Solubility",
-"Environmental Pollution",
-"Acids, Bases and Salts",
-"Oxidation and Reduction",
-"Electrolysis",
-"Energy Changes",
-"Rates of Chemical Reaction",
-"Chemical Equilibria",
-"Non-metals and Their Compounds",
-"Metals and Their Compounds",
-"Organic Compounds",
-"Chemistry and Industry",
-"Astronomical Chemistry"
-],
-
-Physics: [
-"Measurements and Units",
-"Scalars and Vectors",
-"Position, Distance and Displacement",
-"Motion",
-"Gravitational Field",
-"Equilibrium of Forces",
-"Friction",
-"Work, Energy and Power",
-"Simple Machines",
-"Elasticity",
-"Pressure",
-"Liquids at Rest",
-"Temperature and Its Measurement",
-"Quantity of Heat",
-"Change of State",
-"Thermal Expansion",
-"Gas Laws",
-"Vapours",
-"Structure of Matter and Kinetic Theory",
-"Heat Transfer",
-"Waves",
-"Propagation of Sound Waves",
-"Characteristics of Sound Waves",
-"Light Energy",
-"Reflection of Light",
-"Refraction of Light",
-"Optical Instruments",
-"Dispersion of Light and Colours",
-"Electromagnetic Spectrum",
-"Electrostatics",
-"Capacitors",
-"Electric Cells",
-"Current Electricity",
-"Electrical Energy and Power",
-"Magnets and Magnetic Fields",
-"Force on a Current-Carrying Conductor",
-"Electromagnetic Induction",
-"Simple A.C. Circuits",
-"Conduction of Electricity Through Liquids and Gases",
-"Elementary Modern Physics",
-"Introductory Electronics",
-"Fibre Optics and Lasers"
-]
+const SUBJECTS=["English","Biology","Chemistry","Physics"];
+const SYLLABUS={
+English:["Comprehension and Summary","Lexis and Structure","Oral Forms","Synonyms","Antonyms"],
+Biology:["Living Organisms","Evolution among Monera, Protista, Fungi, Plantae and Animalia","Structural, Functional and Behavioural Adaptations","Internal Structure of a Flowering Plant and a Mammal","Nutrition","Transport","Respiration","Excretion","Support and Movement","Reproduction","Growth","Coordination and Control","Factors Affecting the Distribution of Organisms","Symbiotic Interactions of Plants and Animals","Natural Habitats","Local Nigerian Biomes","Ecology of Populations","Soil","Humans and the Environment","Variation in Population","Heredity","Biotechnology","Theories of Evolution","Evidence of Evolution"],
+Chemistry:["Separation of Mixtures and Purification of Chemical Substances","Chemical Combination","Kinetic Theory of Matter and Gas Laws","Atomic Structure and Bonding","Nuclear Chemistry","Solubility","Environmental Pollution","Acids, Bases and Salts","Oxidation and Reduction","Electrolysis","Energy Changes","Rates of Chemical Reaction","Chemical Equilibria","Non-metals and Their Compounds","Metals and Their Compounds","Organic Compounds","Chemistry and Industry","Astronomical Chemistry"],
+Physics:["Measurements and Units","Scalars and Vectors","Position, Distance and Displacement","Motion","Gravitational Field","Equilibrium of Forces","Friction","Work, Energy and Power","Simple Machines","Elasticity","Pressure","Liquids at Rest","Temperature and Its Measurement","Quantity of Heat","Change of State","Thermal Expansion","Gas Laws","Vapours","Structure of Matter and Kinetic Theory","Heat Transfer","Waves","Propagation of Sound Waves","Characteristics of Sound Waves","Light Energy","Reflection of Light","Refraction of Light","Optical Instruments","Dispersion of Light and Colours","Electromagnetic Spectrum","Electrostatics","Capacitors","Electric Cells","Current Electricity","Electrical Energy and Power","Magnets and Magnetic Fields","Force on a Current-Carrying Conductor","Electromagnetic Induction","Simple A.C. Circuits","Conduction of Electricity Through Liquids and Gases","Elementary Modern Physics","Introductory Electronics","Fibre Optics and Lasers"]
 };
-
-/* =========================================
-   STUDY NOTES
-========================================= */
-
-const NOTES = {
-
-English: {
-
-"Comprehension and Summary": `
-<h3>Comprehension and Summary</h3>
-<p>Comprehension tests your ability to understand written passages.</p>
-<ul>
-<li>Read the passage carefully before answering.</li>
-<li>Identify the main idea of each paragraph.</li>
-<li>Understand words using their context.</li>
-<li>Distinguish facts from opinions.</li>
-<li>For summary questions, identify the main points without unnecessary examples.</li>
-<li>Avoid introducing information that is not in the passage.</li>
-</ul>
-<h4>Important skills</h4>
-<p>Inference, author's purpose, tone, vocabulary in context, main idea and supporting details.</p>
-`,
-
-"Lexis and Structure": `
-<h3>Lexis and Structure</h3>
-<p>This section tests vocabulary, grammar and correct English usage.</p>
-<ul>
-<li>Synonyms: words with similar meanings.</li>
-<li>Antonyms: words with opposite meanings.</li>
-<li>Idioms: expressions whose meanings are not always literal.</li>
-<li>Parts of speech: nouns, pronouns, verbs, adjectives, adverbs, prepositions and conjunctions.</li>
-<li>Concord: agreement between subjects and verbs.</li>
-<li>Tenses: show the time of an action.</li>
-<li>Clauses and phrases: groups of words with different grammatical functions.</li>
-</ul>
-<h4>Example</h4>
-<p>She <b>has completed</b> her assignment. This is the present perfect tense.</p>
-`,
-
-"Oral Forms": `
-<h3>Oral Forms</h3>
-<p>Oral English examines pronunciation, stress and speech sounds.</p>
-<ul>
-<li>Vowels are speech sounds produced without significant obstruction of airflow.</li>
-<li>Consonants involve some obstruction of airflow.</li>
-<li>Stress is the emphasis placed on a syllable or word.</li>
-<li>Intonation is the rise and fall of the voice.</li>
-<li>Homophones sound alike but have different meanings or spellings.</li>
-</ul>
-<h4>Remember</h4>
-<p>Practise vowel sounds, consonant sounds, word stress and sentence stress.</p>
-`
-},
-
-Biology: {
-
-"Living Organisms": `
-<h3>Living Organisms</h3>
-<p>Living organisms carry out life processes.</p>
-<ul>
-<li>Movement: ability to change position or move parts of the body.</li>
-<li>Respiration: release of energy from food.</li>
-<li>Sensitivity: ability to respond to stimuli.</li>
-<li>Growth: permanent increase in size and dry mass.</li>
-<li>Reproduction: production of offspring.</li>
-<li>Excretion: removal of metabolic waste.</li>
-<li>Nutrition: obtaining and using nutrients.</li>
-</ul>
-<p>These are commonly remembered as characteristics of living things.</p>
-`,
-
-"Evolution among Monera, Protista, Fungi, Plantae and Animalia": `
-<h3>Classification of Living Organisms</h3>
-<p>Organisms are classified into groups according to shared characteristics.</p>
-<ul>
-<li>Monera: traditionally includes bacteria.</li>
-<li>Protista: mostly simple eukaryotic organisms.</li>
-<li>Fungi: organisms such as mushrooms and moulds.</li>
-<li>Plantae: plants, generally capable of photosynthesis.</li>
-<li>Animalia: multicellular organisms that obtain food by ingestion.</li>
-</ul>
-<p>Classification helps scientists study similarities and differences among organisms.</p>
-`,
-
-"Structural, Functional and Behavioural Adaptations": `
-<h3>Adaptations</h3>
-<p>Adaptations are features that help organisms survive and reproduce in their environments.</p>
-<ul>
-<li>Structural adaptation: a physical feature, such as a thick cactus stem.</li>
-<li>Functional adaptation: an internal process that supports survival.</li>
-<li>Behavioural adaptation: an activity or pattern of behaviour that helps survival.</li>
-</ul>
-<p>Examples include camouflage, migration and water conservation.</p>
-`,
-
-"Internal Structure of a Flowering Plant and a Mammal": `
-<h3>Internal Structure</h3>
-<p>Plants and mammals have specialised tissues and organs.</p>
-<h4>Flowering plants</h4>
-<ul>
-<li>Xylem transports water and mineral salts.</li>
-<li>Phloem transports manufactured food.</li>
-<li>Root tissues absorb water and minerals.</li>
-<li>Leaves contain tissues involved in photosynthesis.</li>
-</ul>
-<h4>Mammals</h4>
-<ul>
-<li>The heart pumps blood.</li>
-<li>The lungs exchange gases.</li>
-<li>The kidneys remove waste from the blood.</li>
-<li>The digestive system breaks down food.</li>
-</ul>
-`,
-
-"Nutrition": `
-<h3>Nutrition</h3>
-<p>Nutrition is the process by which organisms obtain and use food.</p>
-<ul>
-<li>Autotrophic nutrition: organisms manufacture their own food.</li>
-<li>Heterotrophic nutrition: organisms obtain food from other organisms.</li>
-<li>Photosynthesis uses light energy to produce glucose.</li>
-<li>Digestion breaks large food molecules into smaller absorbable substances.</li>
-</ul>
-<p>Important nutrients include carbohydrates, proteins, fats, vitamins, minerals and water.</p>
-`,
-
-"Transport": `
-<h3>Transport in Organisms</h3>
-<p>Transport moves substances around living organisms.</p>
-<ul>
-<li>Blood transports oxygen, nutrients, hormones and waste products.</li>
-<li>Red blood cells contain haemoglobin.</li>
-<li>Arteries carry blood away from the heart.</li>
-<li>Veins carry blood towards the heart.</li>
-<li>Capillaries allow exchange between blood and tissues.</li>
-<li>Xylem transports water in plants.</li>
-<li>Phloem transports manufactured food in plants.</li>
-</ul>
-`,
-
-"Respiration": `
-<h3>Respiration</h3>
-<p>Respiration releases energy from food substances.</p>
-<h4>Aerobic respiration</h4>
-<p>Glucose + Oxygen → Carbon dioxide + Water + Energy</p>
-<h4>Anaerobic respiration</h4>
-<p>Occurs without oxygen. In human muscles, it can produce lactic acid.</p>
-<p>Remember that breathing and cellular respiration are not the same process.</p>
-`,
-
-"Excretion": `
-<h3>Excretion</h3>
-<p>Excretion is the removal of metabolic waste products from an organism.</p>
-<ul>
-<li>Kidneys remove urea, excess salts and water.</li>
-<li>Lungs remove carbon dioxide and water vapour.</li>
-<li>Skin removes small amounts of water, salts and urea through sweat.</li>
-<li>Plants remove some waste through leaves, bark and other processes.</li>
-</ul>
-<p>Do not confuse excretion with egestion, which is the removal of undigested food.</p>
-`,
-
-"Support and Movement": `
-<h3>Support and Movement</h3>
-<p>Support helps organisms maintain shape and position. Movement allows organisms or body parts to change position.</p>
-<ul>
-<li>Hydrostatic skeletons use fluid pressure.</li>
-<li>Exoskeletons are external supporting structures.</li>
-<li>Endoskeletons are internal supporting structures.</li>
-<li>Muscles work with bones and joints to produce movement in mammals.</li>
-</ul>
-`,
-
-"Reproduction": `
-<h3>Reproduction</h3>
-<p>Reproduction ensures the continuation of a species.</p>
-<ul>
-<li>Asexual reproduction involves one parent and usually produces genetically similar offspring.</li>
-<li>Sexual reproduction involves the fusion of male and female gametes.</li>
-<li>Pollination is the transfer of pollen from anther to stigma.</li>
-<li>Fertilisation is the fusion of male and female gametes.</li>
-</ul>
-`,
-
-"Growth": `
-<h3>Growth</h3>
-<p>Growth is a permanent increase in size and dry mass.</p>
-<ul>
-<li>Cell division increases cell number.</li>
-<li>Cell enlargement increases cell size.</li>
-<li>Plants commonly grow at meristematic regions.</li>
-<li>Growth can be influenced by genes, hormones, nutrients and environmental conditions.</li>
-</ul>
-`,
-
-"Coordination and Control": `
-<h3>Coordination and Control</h3>
-<p>Coordination enables organisms to respond appropriately to changes.</p>
-<ul>
-<li>The nervous system uses electrical impulses.</li>
-<li>Hormones are chemical messengers.</li>
-<li>Receptors detect stimuli.</li>
-<li>Effectors produce responses.</li>
-<li>Reflex actions are rapid and automatic responses.</li>
-</ul>
-`,
-
-"Factors Affecting the Distribution of Organisms": `
-<h3>Distribution of Organisms</h3>
-<p>Organisms are distributed according to environmental conditions.</p>
-<ul>
-<li>Temperature</li>
-<li>Light intensity</li>
-<li>Water availability</li>
-<li>Soil type and pH</li>
-<li>Food availability</li>
-<li>Competition and predation</li>
-</ul>
-`,
-
-"Symbiotic Interactions of Plants and Animals": `
-<h3>Symbiotic Relationships</h3>
-<ul>
-<li>Mutualism: both organisms benefit.</li>
-<li>Commensalism: one benefits while the other is neither significantly helped nor harmed.</li>
-<li>Parasitism: one organism benefits at the expense of another.</li>
-</ul>
-<p>Examples include lichens, remora fish and tapeworms.</p>
-`,
-
-"Natural Habitats": `
-<h3>Natural Habitats</h3>
-<p>A habitat is the natural place where an organism lives.</p>
-<p>Examples include forests, grasslands, freshwater habitats, marine habitats and deserts.</p>
-<p>Each habitat has characteristic environmental conditions and organisms.</p>
-`,
-
-"Local Nigerian Biomes": `
-<h3>Nigerian Biomes</h3>
-<p>Nigeria contains different ecological zones.</p>
-<ul>
-<li>Mangrove swamp forests occur along parts of the coast.</li>
-<li>Freshwater swamps occur in wetland areas.</li>
-<li>Tropical rainforests occur mainly in the southern region.</li>
-<li>Guinea savanna occurs across parts of central Nigeria.</li>
-<li>Sudan and Sahel savannas occur farther north.</li>
-</ul>
-`,
-
-"Ecology of Populations": `
-<h3>Population Ecology</h3>
-<p>A population is a group of organisms of the same species living in an area.</p>
-<ul>
-<li>Population size is the number of individuals.</li>
-<li>Population density is the number of individuals per unit area or volume.</li>
-<li>Birth rate increases population size.</li>
-<li>Death rate decreases population size.</li>
-<li>Migration can change population size.</li>
-</ul>
-`,
-
-"Soil": `
-<h3>Soil</h3>
-<p>Soil supports plant growth and contains mineral particles, organic matter, water and air.</p>
-<ul>
-<li>Sandy soil has relatively large particles and drains quickly.</li>
-<li>Clay soil has fine particles and retains more water.</li>
-<li>Loamy soil contains a mixture of particle sizes and is often suitable for farming.</li>
-<li>Soil pH affects nutrient availability.</li>
-</ul>
-`,
-
-"Humans and the Environment": `
-<h3>Humans and the Environment</h3>
-<p>Human activities can change ecosystems.</p>
-<ul>
-<li>Deforestation reduces forest cover.</li>
-<li>Pollution contaminates air, water and soil.</li>
-<li>Overfishing reduces fish populations.</li>
-<li>Conservation protects natural resources and biodiversity.</li>
-<li>Reforestation helps restore tree cover.</li>
-</ul>
-`,
-
-"Variation in Population": `
-<h3>Variation</h3>
-<p>Variation refers to differences among individuals of the same species.</p>
-<ul>
-<li>Continuous variation has a range of values, such as height.</li>
-<li>Discontinuous variation falls into distinct categories, such as some blood groups.</li>
-<li>Variation may result from genetic or environmental factors.</li>
-</ul>
-`,
-
-"Heredity": `
-<h3>Heredity</h3>
-<p>Heredity is the passing of characteristics from parents to offspring.</p>
-<ul>
-<li>Genes are units of heredity.</li>
-<li>Genes are found on chromosomes.</li>
-<li>Alleles are alternative forms of a gene.</li>
-<li>Genotype refers to genetic makeup.</li>
-<li>Phenotype refers to observable characteristics.</li>
-<li>Dominant alleles can express their effect in a heterozygous individual.</li>
-</ul>
-`,
-
-"Biotechnology": `
-<h3>Biotechnology</h3>
-<p>Biotechnology involves using living organisms or biological processes to make useful products.</p>
-<ul>
-<li>Fermentation is used in food and beverage production.</li>
-<li>Tissue culture can produce many plants from small pieces of plant tissue.</li>
-<li>Genetic engineering changes genetic material.</li>
-<li>Biotechnology has applications in medicine, agriculture and industry.</li>
-</ul>
-`,
-
-"Theories of Evolution": `
-<h3>Theories of Evolution</h3>
-<p>Evolution describes changes in inherited characteristics of populations over generations.</p>
-<ul>
-<li>Natural selection was developed by Charles Darwin and Alfred Russel Wallace.</li>
-<li>Individuals with advantageous inherited traits may leave more offspring.</li>
-<li>Evolution occurs in populations across generations.</li>
-</ul>
-`,
-
-"Evidence of Evolution": `
-<h3>Evidence of Evolution</h3>
-<ul>
-<li>Fossils provide evidence of organisms that lived in the past.</li>
-<li>Comparative anatomy reveals similarities in body structures.</li>
-<li>Embryology examines similarities in early development.</li>
-<li>Molecular evidence compares DNA and proteins.</li>
-<li>Biogeography studies the geographical distribution of organisms.</li>
-</ul>
-`
-},
-
-Chemistry: {
-
-"Separation of Mixtures and Purification of Chemical Substances": `
-<h3>Separation of Mixtures</h3>
-<p>A mixture contains two or more substances that are not chemically combined.</p>
-<ul>
-<li>Filtration separates an insoluble solid from a liquid.</li>
-<li>Distillation separates substances using differences in boiling points.</li>
-<li>Fractional distillation separates liquids with different boiling points.</li>
-<li>Chromatography separates substances based on different rates of movement.</li>
-<li>Crystallisation obtains crystals from a solution.</li>
-<li>Sublimation separates substances that change directly from solid to gas.</li>
-</ul>
-`,
-
-"Chemical Combination": `
-<h3>Chemical Combination</h3>
-<p>Elements combine chemically to form compounds.</p>
-<ul>
-<li>Law of conservation of mass: mass is conserved during a chemical reaction.</li>
-<li>Law of definite proportions: a pure compound has elements in fixed proportions by mass.</li>
-<li>Law of multiple proportions: elements can combine in different simple whole-number ratios.</li>
-<li>Empirical formula gives the simplest whole-number ratio of atoms.</li>
-<li>Molecular formula gives the actual number of atoms in a molecule.</li>
-</ul>
-`,
-
-"Kinetic Theory of Matter and Gas Laws": `
-<h3>Kinetic Theory and Gas Laws</h3>
-<p>Matter is made of particles that are in constant motion.</p>
-<ul>
-<li>Solids have particles closely packed in fixed positions.</li>
-<li>Liquids have particles that can move past one another.</li>
-<li>Gases have particles moving freely and randomly.</li>
-<li>Boyle's law: at constant temperature, pressure is inversely proportional to volume.</li>
-<li>Charles's law: at constant pressure, volume is proportional to absolute temperature.</li>
-<li>Absolute temperature is measured in kelvin.</li>
-</ul>
-<p>Boyle's law: P₁V₁ = P₂V₂.</p>
-<p>Charles's law: V₁/T₁ = V₂/T₂.</p>
-`,
-
-"Atomic Structure and Bonding": `
-<h3>Atomic Structure and Bonding</h3>
-<p>An atom contains protons, neutrons and electrons.</p>
-<ul>
-<li>Protons have a positive charge.</li>
-<li>Neutrons have no electrical charge.</li>
-<li>Electrons have a negative charge.</li>
-<li>Atomic number equals the number of protons.</li>
-<li>Mass number equals protons plus neutrons.</li>
-<li>Ionic bonding involves electron transfer.</li>
-<li>Covalent bonding involves sharing electron pairs.</li>
-<li>Metallic bonding involves positive metal ions and delocalised electrons.</li>
-</ul>
-`,
-
-"Nuclear Chemistry": `
-<h3>Nuclear Chemistry</h3>
-<p>Nuclear chemistry studies changes in atomic nuclei.</p>
-<ul>
-<li>Radioactive substances emit radiation.</li>
-<li>Alpha radiation consists of helium nuclei.</li>
-<li>Beta radiation involves high-speed particles emitted from nuclei.</li>
-<li>Gamma radiation is electromagnetic radiation.</li>
-<li>Half-life is the time taken for half the radioactive nuclei in a sample to decay.</li>
-<li>Isotopes have the same atomic number but different mass numbers.</li>
-</ul>
-`,
-
-"Solubility": `
-<h3>Solubility</h3>
-<p>Solubility is the maximum amount of solute that dissolves in a given amount of solvent at a specified temperature.</p>
-<ul>
-<li>A saturated solution contains the maximum dissolved solute at a given temperature.</li>
-<li>An unsaturated solution can dissolve more solute.</li>
-<li>A supersaturated solution contains more dissolved solute than normally expected at that temperature.</li>
-<li>Temperature affects the solubility of many solids.</li>
-<li>Pressure strongly affects the solubility of gases.</li>
-</ul>
-`,
-
-"Environmental Pollution": `
-<h3>Environmental Pollution</h3>
-<p>Pollution is the introduction of harmful substances or energy into the environment.</p>
-<ul>
-<li>Air pollution includes harmful gases and smoke.</li>
-<li>Water pollution can result from sewage, oil and industrial waste.</li>
-<li>Soil pollution can result from chemicals and improper waste disposal.</li>
-<li>Acid rain is associated with sulphur dioxide and nitrogen oxides.</li>
-<li>Greenhouse gases contribute to global warming.</li>
-</ul>
-`,
-
-"Acids, Bases and Salts": `
-<h3>Acids, Bases and Salts</h3>
-<ul>
-<li>Acids produce hydrogen ions in aqueous solution.</li>
-<li>Bases neutralise acids.</li>
-<li>Alkalis are soluble bases.</li>
-<li>Acids turn blue litmus red.</li>
-<li>Alkalis turn red litmus blue.</li>
-<li>Neutralisation produces salt and water.</li>
-<li>pH below 7 is acidic; pH 7 is neutral; pH above 7 is alkaline at ordinary conditions.</li>
-</ul>
-`,
-
-"Oxidation and Reduction": `
-<h3>Oxidation and Reduction</h3>
-<ul>
-<li>Oxidation can involve loss of electrons.</li>
-<li>Reduction can involve gain of electrons.</li>
-<li>Oxidation can also be described as gain of oxygen.</li>
-<li>Reduction can also be described as loss of oxygen.</li>
-<li>An oxidising agent causes another substance to be oxidised and is itself reduced.</li>
-<li>A reducing agent causes another substance to be reduced and is itself oxidised.</li>
-</ul>
-`,
-
-"Electrolysis": `
-<h3>Electrolysis</h3>
-<p>Electrolysis uses electrical energy to cause a chemical change.</p>
-<ul>
-<li>The cathode is the negative electrode in an electrolytic cell.</li>
-<li>The anode is the positive electrode in an electrolytic cell.</li>
-<li>Cations move towards the cathode.</li>
-<li>Anions move towards the anode.</li>
-<li>Electrolysis is used in metal extraction, electroplating and purification.</li>
-</ul>
-`,
-
-"Energy Changes": `
-<h3>Energy Changes</h3>
-<ul>
-<li>Exothermic reactions release heat to the surroundings.</li>
-<li>Endothermic reactions absorb heat from the surroundings.</li>
-<li>Enthalpy change is represented by ΔH.</li>
-<li>Exothermic reactions have negative ΔH.</li>
-<li>Endothermic reactions have positive ΔH.</li>
-<li>Bond breaking requires energy; bond formation releases energy.</li>
-</ul>
-`,
-
-"Rates of Chemical Reaction": `
-<h3>Rates of Reaction</h3>
-<p>Reaction rate measures how quickly reactants are converted into products.</p>
-Factors affecting reaction rate include:
-<ul>
-<li>Temperature</li>
-<li>Concentration</li>
-<li>Pressure for gaseous reactions</li>
-<li>Surface area</li>
-<li>Catalysts</li>
-<li>Nature of reactants</li>
-</ul>
-<p>A catalyst increases reaction rate without being permanently consumed.</p>
-`,
-
-"Chemical Equilibria": `
-<h3>Chemical Equilibrium</h3>
-<p>Dynamic equilibrium occurs in a closed system when forward and reverse reaction rates are equal.</p>
-<ul>
-<li>Concentrations remain constant at equilibrium.</li>
-<li>Changing concentration may shift the equilibrium position.</li>
-<li>Changing pressure can affect gaseous equilibria.</li>
-<li>Changing temperature can change the equilibrium position.</li>
-<li>A catalyst helps equilibrium be reached faster but does not change its position.</li>
-</ul>
-`,
-
-"Non-metals and Their Compounds": `
-<h3>Non-metals</h3>
-<p>Non-metals generally have poor electrical conductivity, although graphite is an important exception.</p>
-Examples include hydrogen, oxygen, nitrogen, sulphur, chlorine and carbon.</p>
-<p>Study their preparation, properties, reactions and important compounds.</p>
-`,
-
-"Metals and Their Compounds": `
-<h3>Metals</h3>
-<ul>
-<li>Metals generally conduct heat and electricity.</li>
-<li>Many metals are malleable and ductile.</li>
-<li>Reactivity determines how easily metals react.</li>
-<li>Some metals are extracted by electrolysis.</li>
-<li>Iron is extracted in a blast furnace.</li>
-<li>Alloys are mixtures containing a metal and one or more other elements.</li>
-<li>Corrosion is the gradual deterioration of metals through chemical reactions.</li>
-</ul>
-`,
-
-"Organic Compounds": `
-<h3>Organic Chemistry</h3>
-<p>Organic chemistry mainly studies carbon compounds.</p>
-<ul>
-<li>Alkanes contain single carbon-carbon bonds.</li>
-<li>Alkenes contain at least one carbon-carbon double bond.</li>
-<li>Alkynes contain at least one carbon-carbon triple bond.</li>
-<li>Alcohols contain the hydroxyl group, –OH.</li>
-<li>Carboxylic acids contain the –COOH group.</li>
-<li>Esters are commonly formed from alcohols and carboxylic acids.</li>
-<li>Polymers are large molecules made from repeating units.</li>
-</ul>
-`,
-
-"Chemistry and Industry": `
-<h3>Chemistry and Industry</h3>
-<p>Chemical industries manufacture useful products from raw materials.</p>
-Examples include:
-<ul>
-<li>Fertiliser production</li>
-<li>Petroleum refining</li>
-<li>Cement manufacture</li>
-<li>Soap and detergent production</li>
-<li>Glass manufacture</li>
-<li>Industrial gas production</li>
-</ul>
-`,
-
-"Astronomical Chemistry": `
-<h3>Astronomical Chemistry</h3>
-<p>Astronomical chemistry studies the chemical composition of objects in space.</p>
-<ul>
-<li>Spectroscopy helps identify elements in stars.</li>
-<li>Hydrogen and helium are major components of many stars.</li>
-<li>Elements can be identified by their characteristic spectral lines.</li>
-<li>Nuclear reactions in stars produce energy and form heavier elements.</li>
-</ul>
-`
-},
-
-Physics: {
-
-
-
-}
+const NOTES={
+English:{
+"Comprehension and Summary":"<h3>Comprehension and Summary</h3><ul><li>Read the passage carefully before answering.</li><li>Identify the main idea of each paragraph.</li><li>Understand words using their context.</li><li>Distinguish facts from opinions.</li><li>For summary, give main points without examples.</li></ul>",
+"Lexis and Structure":"<h3>Lexis and Structure</h3><ul><li>Synonyms have similar meanings; antonyms have opposite meanings.</li><li>Idioms are not always literal.</li><li>Concord is agreement between subject and verb.</li><li>Tenses show the time of an action.</li></ul><p>She <b>has completed</b> her assignment: present perfect tense.</p>",
+"Oral Forms":"<h3>Oral Forms</h3><ul><li>Vowels are produced without significant obstruction of airflow.</li><li>Stress is emphasis on a syllable or word.</li><li>Intonation is the rise and fall of the voice.</li><li>Homophones sound alike but differ in meaning or spelling.</li></ul>"},
+Biology:{
+"Living Organisms":"<h3>Living Organisms</h3><p>Movement, respiration, sensitivity, growth, reproduction, excretion and nutrition are characteristics of living things. Growth is a permanent increase in size and dry mass.</p>",
+"Nutrition":"<h3>Nutrition</h3><p>Autotrophs manufacture food; heterotrophs obtain food from other organisms. Chloroplasts carry out photosynthesis. Proteins are needed for growth and repair.</p>",
+"Transport":"<h3>Transport</h3><p>Red blood cells contain haemoglobin and transport oxygen. Arteries carry blood away from the heart, veins towards it, capillaries allow exchange. Xylem transports water; phloem transports manufactured food.</p>",
+"Respiration":"<h3>Respiration</h3><p>Aerobic: Glucose + Oxygen → Carbon dioxide + Water + Energy. Anaerobic respiration in muscles can produce lactic acid. Breathing is not the same as cellular respiration.</p>",
+"Excretion":"<h3>Excretion</h3><p>Kidneys remove urea, excess salts and water. Lungs remove carbon dioxide. Excretion is removal of metabolic waste; egestion is removal of undigested food.</p>",
+"Heredity":"<h3>Heredity</h3><p>Genes are units of heredity found on chromosomes. Alleles are alternative forms of a gene. Genotype is genetic makeup; phenotype is observable characteristics.</p>"},
+Chemistry:{
+"Atomic Structure and Bonding":"<h3>Atomic Structure and Bonding</h3><p>Protons are positive, neutrons neutral, electrons negative. Atomic number = protons. Mass number = protons + neutrons. Ionic bonding transfers electrons; covalent bonding shares electron pairs; metallic bonding involves delocalised electrons.</p>",
+"Kinetic Theory of Matter and Gas Laws":"<h3>Kinetic Theory and Gas Laws</h3><p>Boyle's law: P1V1 = P2V2 at constant temperature. Charles's law: V1/T1 = V2/T2 at constant pressure. Use kelvin for temperature.</p>",
+"Acids, Bases and Salts":"<h3>Acids, Bases and Salts</h3><p>Acids turn blue litmus red; alkalis turn red litmus blue. Neutralisation produces salt and water. pH below 7 is acidic, 7 neutral, above 7 alkaline.</p>",
+"Electrolysis":"<h3>Electrolysis</h3><p>Cations move to the negative cathode; anions move to the positive anode. Used in metal extraction, electroplating and purification.</p>",
+"Organic Compounds":"<h3>Organic Compounds</h3><p>Alkanes: single bonds, CnH2n+2. Alkenes: C=C. Alkynes: C≡C. Alcohols contain –OH. Carboxylic acids contain –COOH.</p>"},
+Physics:{
+"Motion":"<h3>Motion</h3><p>Speed = distance/time. Velocity = displacement/time. Acceleration = change in velocity/time.</p>",
+"Waves":"<h3>Waves</h3><p>Transverse waves vibrate perpendicular to travel; longitudinal waves vibrate parallel. Wave speed v = fλ. Longitudinal waves cannot be polarised.</p>",
+"Current Electricity":"<h3>Current Electricity</h3><p>I = Q/t. Ohm's law V = IR. Series current is the same throughout; parallel voltage is the same across branches.</p>",
+"Work, Energy and Power":"<h3>Work, Energy and Power</h3><p>Work = force × distance. Kinetic energy = ½mv². Potential energy = mgh. Power = work/time.</p>"}
 };
-
-
-const BANK = {
-English: [],
-Biology: [],
-Chemistry: [],
-Physics: []
-};
-
-NOTES.Physics = {
-
-"Measurements and Units": `
-<h3>Measurements and Units</h3>
-<p>Physics involves measuring physical quantities using standard units.</p>
-<ul>
-<li>Length: metre (m).</li>
-<li>Mass: kilogram (kg).</li>
-<li>Time: second (s).</li>
-<li>Temperature: kelvin (K).</li>
-<li>Electric current: ampere (A).</li>
-<li>Force: newton (N).</li>
-<li>Energy: joule (J).</li>
-</ul>
-<p>Prefixes include kilo (10³), centi (10⁻²), milli (10⁻³) and micro (10⁻⁶).</p>
-`,
-
-"Scalars and Vectors": `
-<h3>Scalars and Vectors</h3>
-<p>A scalar has magnitude only, while a vector has both magnitude and direction.</p>
-<ul>
-<li>Scalars: mass, time, distance, speed and temperature.</li>
-<li>Vectors: force, velocity, acceleration and displacement.</li>
-</ul>
-<p>Vectors can be represented using arrows. Their lengths represent magnitude and their directions show orientation.</p>
-`,
-
-"Position, Distance and Displacement": `
-<h3>Position, Distance and Displacement</h3>
-<ul>
-<li>Distance is the total length of the path travelled.</li>
-<li>Displacement is the straight-line change in position in a specified direction.</li>
-<li>Distance is a scalar.</li>
-<li>Displacement is a vector.</li>
-</ul>
-`,
-
-"Motion": `
-<h3>Motion</h3>
-<p>Motion is a change in position with time.</p>
-<ul>
-<li>Speed = Distance ÷ Time.</li>
-<li>Velocity = Displacement ÷ Time.</li>
-<li>Acceleration = Change in velocity ÷ Time.</li>
-<li>Uniform motion means constant velocity.</li>
-</ul>
-<p>Newton's laws of motion explain the relationship between forces and motion.</p>
-`,
-
-"Gravitational Field": `
-<h3>Gravitational Field</h3>
-<p>A gravitational field is a region where a mass experiences gravitational force.</p>
-<ul>
-<li>Weight = mass × gravitational acceleration.</li>
-<li>W = mg.</li>
-<li>Near Earth's surface, g is approximately 9.8 m/s².</li>
-<li>Mass is constant, but weight can vary with gravitational field strength.</li>
-</ul>
-`,
-
-"Equilibrium of Forces": `
-<h3>Equilibrium of Forces</h3>
-<p>An object is in equilibrium when the resultant force and resultant turning effect are zero.</p>
-<ul>
-<li>For translational equilibrium, total force is zero.</li>
-<li>For rotational equilibrium, total clockwise moment equals total anticlockwise moment.</li>
-<li>Moment = Force × Perpendicular distance from pivot.</li>
-</ul>
-`,
-
-"Friction": `
-<h3>Friction</h3>
-<p>Friction is a force that opposes relative motion or attempted motion between surfaces in contact.</p>
-<ul>
-<li>Friction can help us walk.</li>
-<li>It can cause wear and heat.</li>
-<li>Lubricants reduce friction.</li>
-<li>Rough surfaces generally produce greater friction than smooth surfaces.</li>
-</ul>
-`,
-
-"Work, Energy and Power": `
-<h3>Work, Energy and Power</h3>
-<ul>
-<li>Work = Force × Distance moved in the direction of the force.</li>
-<li>Kinetic energy = ½mv².</li>
-<li>Gravitational potential energy = mgh.</li>
-<li>Power = Work ÷ Time.</li>
-<li>The SI unit of work and energy is the joule.</li>
-<li>The SI unit of power is the watt.</li>
-</ul>
-`,
-
-"Simple Machines": `
-<h3>Simple Machines</h3>
-<p>Simple machines make work easier by changing the magnitude or direction of a force.</p>
-<ul>
-<li>Lever</li>
-<li>Pulley</li>
-<li>Inclined plane</li>
-<li>Wheel and axle</li>
-<li>Screw</li>
-<li>Wedge</li>
-</ul>
-<p>Mechanical advantage = Load ÷ Effort.</p>
-<p>Efficiency = (Useful output work ÷ Input work) × 100%.</p>
-`,
-
-"Elasticity": `
-<h3>Elasticity</h3>
-<p>Elasticity is the ability of a material to return to its original shape after a deforming force is removed.</p>
-<ul>
-<li>Hooke's law states that extension is proportional to applied force, provided the elastic limit is not exceeded.</li>
-<li>F = ke.</li>
-<li>k is the spring constant.</li>
-<li>e is extension.</li>
-</ul>
-`,
-
-"Pressure": `
-<h3>Pressure</h3>
-<p>Pressure is force acting normally per unit area.</p>
-<p>Pressure = Force ÷ Area.</p>
-<p>The SI unit is the pascal (Pa).</p>
-<p>For a liquid at rest, pressure increases with depth.</p>
-`,
-
-"Liquids at Rest": `
-<h3>Liquids at Rest</h3>
-<ul>
-<li>Liquid pressure increases with depth.</li>
-<li>Upthrust is the upward force exerted by a fluid.</li>
-<li>Archimedes' principle relates upthrust to the weight of fluid displaced.</li>
-<li>Relative density = Density of substance ÷ Density of water.</li>
-<li>Hydraulic machines operate using pressure transmission in fluids.</li>
-</ul>
-`,
-
-"Temperature and Its Measurement": `
-<h3>Temperature</h3>
-<p>Temperature measures how hot or cold a body is.</p>
-<ul>
-<li>Common scales include Celsius and Kelvin.</li>
-<li>K = °C + 273.15.</li>
-<li>Thermometers use measurable properties that change with temperature.</li>
-</ul>
-`,
-
-"Quantity of Heat": `
-<h3>Quantity of Heat</h3>
-<p>Heat is energy transferred because of a temperature difference.</p>
-<ul>
-<li>Q = mcΔT.</li>
-<li>m is mass.</li>
-<li>c is specific heat capacity.</li>
-<li>ΔT is temperature change.</li>
-<li>The SI unit of heat energy is the joule.</li>
-</ul>
-`,
-
-"Change of State": `
-<h3>Change of State</h3>
-<p>Matter can change between solid, liquid and gas.</p>
-<ul>
-<li>Melting: solid to liquid.</li>
-<li>Freezing: liquid to solid.</li>
-<li>Vaporisation: liquid to gas.</li>
-<li>Condensation: gas to liquid.</li>
-<li>Sublimation: solid directly to gas.</li>
-</ul>
-<p>During a change of state, latent heat is absorbed or released.</p>
-`,
-
-"Thermal Expansion": `
-<h3>Thermal Expansion</h3>
-<p>Most substances expand when heated and contract when cooled.</p>
-<ul>
-<li>Solids can expand in length, area and volume.</li>
-<li>Liquids generally expand when heated.</li>
-<li>Gases expand considerably when heated at constant pressure.</li>
-<li>Expansion joints help prevent damage to structures.</li>
-</ul>
-`,
-
-"Gas Laws": `
-<h3>Gas Laws</h3>
-<ul>
-<li>Boyle's law: PV = constant at constant temperature.</li>
-<li>Charles's law: V/T = constant at constant pressure.</li>
-<li>Pressure law: P/T = constant at constant volume.</li>
-<li>Temperatures must be converted to kelvin when using gas-law calculations.</li>
-</ul>
-`,
-
-"Vapours": `
-<h3>Vapours</h3>
-<p>A vapour is the gaseous form of a substance that is normally liquid or solid under the stated conditions.</p>
-<ul>
-<li>Evaporation occurs at the surface of a liquid.</li>
-<li>Boiling occurs throughout a liquid.</li>
-<li>Evaporation causes cooling.</li>
-<li>Humidity describes the amount of water vapour in air.</li>
-</ul>
-`,
-
-"Structure of Matter and Kinetic Theory": `
-<h3>Structure of Matter</h3>
-<p>Matter consists of tiny particles such as atoms, molecules and ions.</p>
-<ul>
-<li>Particles in solids vibrate about fixed positions.</li>
-<li>Particles in liquids move past one another.</li>
-<li>Gas particles move randomly and rapidly.</li>
-<li>Brownian motion provides evidence for the random movement of particles.</li>
-</ul>
-`,
-
-"Heat Transfer": `
-<h3>Heat Transfer</h3>
-<ul>
-<li>Conduction: transfer through a material without bulk movement of the material.</li>
-<li>Convection: transfer through the movement of fluids.</li>
-<li>Radiation: transfer by electromagnetic waves.</li>
-</ul>
-<p>Radiation does not require a material medium.</p>
-`,
-
-"Waves": `
-<h3>Waves</h3>
-<p>A wave transfers energy from one point to another without an overall transfer of matter.</p>
-<ul>
-<li>Transverse waves vibrate perpendicular to the direction of travel.</li>
-<li>Longitudinal waves vibrate parallel to the direction of travel.</li>
-<li>Wave speed = Frequency × Wavelength.</li>
-<li>v = fλ.</li>
-</ul>
-`,
-
-"Propagation of Sound Waves": `
-<h3>Propagation of Sound</h3>
-<p>Sound is produced by vibrating objects and requires a material medium for propagation.</p>
-<ul>
-<li>Sound cannot travel through a vacuum.</li>
-<li>Sound generally travels faster in solids than in gases.</li>
-<li>Sound waves in air are longitudinal.</li>
-</ul>
-`,
-
-"Characteristics of Sound Waves": `
-<h3>Characteristics of Sound</h3>
-<ul>
-<li>Frequency determines pitch.</li>
-<li>Amplitude is related to loudness.</li>
-<li>Quality or timbre helps distinguish sounds from different sources.</li>
-<li>Echo is reflected sound.</li>
-<li>Ultrasound has a frequency above 20,000 Hz.</li>
-</ul>
-`,
-
-"Light Energy": `
-<h3>Light Energy</h3>
-<p>Light is electromagnetic radiation that can travel through a vacuum.</p>
-<ul>
-<li>Light travels in straight lines in a uniform medium.</li>
-<li>It can be reflected and refracted.</li>
-<li>Its speed in a vacuum is approximately 3 × 10⁸ m/s.</li>
-</ul>
-`,
-
-"Reflection of Light": `
-<h3>Reflection of Light</h3>
-<p>Reflection occurs when light bounces off a surface.</p>
-<ul>
-<li>Angle of incidence equals angle of reflection.</li>
-<li>The incident ray, reflected ray and normal lie in the same plane.</li>
-<li>Plane mirrors form virtual, upright images of the same size as the object.</li>
-<li>Curved mirrors can form different types of images.</li>
-</ul>
-`,
-
-"Refraction of Light": `
-<h3>Refraction of Light</h3>
-<p>Refraction is the change in direction of light as it passes between media where its speed differs.</p>
-<ul>
-<li>Light bends towards the normal when entering a more optically dense medium at an angle.</li>
-<li>Light bends away from the normal when entering a less optically dense medium.</li>
-<li>Refractive index = Speed of light in vacuum ÷ Speed in medium.</li>
-</ul>
-`,
-
-"Optical Instruments": `
-<h3>Optical Instruments</h3>
-<p>Optical instruments use lenses or mirrors to form images.</p>
-Examples include:
-<ul>
-<li>Microscope</li>
-<li>Telescope</li>
-<li>Camera</li>
-<li>Magnifying glass</li>
-<li>Human eye</li>
-</ul>
-`,
-
-"Dispersion of Light and Colours": `
-<h3>Dispersion of Light</h3>
-<p>Dispersion occurs when white light separates into its component colours.</p>
-<p>The visible spectrum is commonly remembered as red, orange, yellow, green, blue, indigo and violet.</p>
-<p>Different colours are refracted by different amounts.</p>
-`,
-
-"Electromagnetic Spectrum": `
-<h3>Electromagnetic Spectrum</h3>
-<p>Electromagnetic waves do not require a material medium.</p>
-<p>From lower frequency to higher frequency:</p>
-<ul>
-<li>Radio waves</li>
-<li>Microwaves</li>
-<li>Infrared</li>
-<li>Visible light</li>
-<li>Ultraviolet</li>
-<li>X-rays</li>
-<li>Gamma rays</li>
-</ul>
-`,
-
-"Electrostatics": `
-<h3>Electrostatics</h3>
-<p>Electrostatics studies electric charges at rest.</p>
-<ul>
-<li>Like charges repel.</li>
-<li>Unlike charges attract.</li>
-<li>Electrons carry negative charge.</li>
-<li>Protons carry positive charge.</li>
-<li>Electric charge is measured in coulombs.</li>
-</ul>
-`,
-
-"Capacitors": `
-<h3>Capacitors</h3>
-<p>A capacitor stores electric charge and electrical energy.</p>
-<ul>
-<li>Capacitance = Charge ÷ Potential difference.</li>
-<li>C = Q/V.</li>
-<li>The SI unit is the farad (F).</li>
-<li>Capacitance depends on plate area, separation and dielectric material.</li>
-</ul>
-`,
-
-"Electric Cells": `
-<h3>Electric Cells</h3>
-<p>An electric cell converts chemical energy into electrical energy.</p>
-<ul>
-<li>Primary cells are generally not rechargeable.</li>
-<li>Secondary cells can be recharged.</li>
-<li>Electromotive force is the energy supplied per unit charge.</li>
-<li>EMF is measured in volts.</li>
-</ul>
-`,
-
-"Current Electricity": `
-<h3>Current Electricity</h3>
-<ul>
-<li>Current = Charge ÷ Time.</li>
-<li>I = Q/t.</li>
-<li>Ohm's law: V = IR, provided temperature and other physical conditions remain constant.</li>
-<li>Resistance is measured in ohms.</li>
-<li>In series circuits, current is the same through each component.</li>
-<li>In parallel circuits, potential difference is the same across branches.</li>
-</ul>
-`,
-
-"Electrical Energy and Power": `
-<h3>Electrical Energy and Power</h3>
-<ul>
-<li>Electrical power = VI.</li>
-<li>Power can also be calculated using I²R or V²/R.</li>
-<li>Electrical energy = Power × Time.</li>
-<li>The commercial unit of electrical energy is the kilowatt-hour (kWh).</li>
-</ul>
-`,
-
-"Magnets and Magnetic Fields": `
-<h3>Magnets and Magnetic Fields</h3>
-<ul>
-<li>Like magnetic poles repel.</li>
-<li>Unlike magnetic poles attract.</li>
-<li>Magnetic field lines outside a magnet go from north to south.</li>
-<li>A compass needle aligns with the magnetic field.</li>
-<li>Earth has a magnetic field.</li>
-</ul>
-`,
-
-"Force on a Current-Carrying Conductor": `
-<h3>Force on a Current-Carrying Conductor</h3>
-<p>A current-carrying conductor in a magnetic field can experience a force.</p>
-<p>The direction of the force depends on the directions of current and magnetic field.</p>
-<p>This principle is used in electric motors.</p>
-`,
-
-"Electromagnetic Induction": `
-<h3>Electromagnetic Induction</h3>
-<p>Electromagnetic induction occurs when a changing magnetic flux through a conductor or coil induces an electromotive force.</p>
-<ul>
-<li>Generators use electromagnetic induction.</li>
-<li>Transformers operate using mutual induction.</li>
-<li>Inductance is the property associated with induced EMF due to changing current.</li>
-</ul>
-`,
-
-"Simple A.C. Circuits": `
-<h3>Simple A.C. Circuits</h3>
-<p>Alternating current changes direction periodically.</p>
-<ul>
-<li>Direct current flows in one direction.</li>
-<li>Frequency is the number of cycles per second.</li>
-<li>The SI unit of frequency is hertz.</li>
-<li>Transformers can increase or decrease alternating voltage.</li>
-</ul>
-`,
-
-"Conduction of Electricity Through Liquids and Gases": `
-<h3>Electrical Conduction</h3>
-<ul>
-<li>Electrolytes conduct electricity through the movement of ions.</li>
-<li>Metals conduct electricity through mobile electrons.</li>
-<li>Some gases conduct electricity when ionised.</li>
-<li>Electrolysis involves chemical changes caused by electric current.</li>
-</ul>
-`,
-
-"Elementary Modern Physics": `
-<h3>Modern Physics</h3>
-<p>Modern physics includes atomic, nuclear and quantum concepts.</p>
-<ul>
-<li>The photoelectric effect involves electrons being emitted from a material when suitable light falls on it.</li>
-<li>Radioactivity involves spontaneous nuclear changes.</li>
-<li>Nuclear fission splits a heavy nucleus.</li>
-<li>Nuclear fusion combines light nuclei.</li>
-</ul>
-`,
-
-"Introductory Electronics": `
-<h3>Introductory Electronics</h3>
-<ul>
-<li>Semiconductors have electrical properties between conductors and insulators.</li>
-<li>Diodes allow current mainly in one direction.</li>
-<li>Transistors can be used for switching and amplification.</li>
-<li>Logic gates perform basic logical operations.</li>
-</ul>
-`,
-
-"Fibre Optics and Lasers": `
-<h3>Fibre Optics and Lasers</h3>
-<ul>
-<li>Optical fibres transmit light using total internal reflection.</li>
-<li>They are used in communication and medical instruments.</li>
-<li>LASER means Light Amplification by Stimulated Emission of Radiation.</li>
-<li>Laser light is highly directional and coherent.</li>
-</ul>
-`
-};
-
-/* =========================================
-   QUESTION BANK
-========================================= */
-
-/* ENGLISH QUESTIONS */
-
-BANK.English.push(
-{
-topic:"Lexis and Structure",
-q:"Choose the word nearest in meaning to 'diligent'.",
-o:["Careless","Hardworking","Impatient","Stubborn"],
-a:1,
-e:"Diligent means showing care and consistent effort in one's work."
-},
-{
-topic:"Lexis and Structure",
-q:"Choose the word opposite in meaning to 'scarce'.",
-o:["Rare","Limited","Abundant","Insufficient"],
-a:2,
-e:"Scarce means insufficient or difficult to find. Abundant means plentiful."
-},
-{
-topic:"Lexis and Structure",
-q:"Choose the correct option: Neither the teacher nor the students _____ absent.",
-o:["was","is","were","has"],
-a:2,
-e:"With neither...nor, the verb generally agrees with the nearer subject. Students is plural, so were is correct."
-},
-{
-topic:"Lexis and Structure",
-q:"Choose the correct sentence.",
-o:[
-"She have completed her work.",
-"She has completed her work.",
-"She having completed her work.",
-"She were completed her work."
-],
-a:1,
-e:"She is singular, so the correct present perfect form is has completed."
-},
-{
-topic:"Comprehension and Summary",
-q:"The main idea of a passage is best described as:",
-o:[
-"The meaning of its most difficult word",
-"The central point the passage communicates",
-"The final sentence only",
-"The number of paragraphs"
-],
-a:1,
-e:"The main idea is the central message or point of a passage."
-},
-{
-topic:"Oral Forms",
-q:"The rise and fall of the voice during speech is called:",
-o:["Stress","Intonation","Rhythm","Articulation"],
-a:1,
-e:"Intonation refers to changes in the pitch of the voice during speech."
-}
-);
-
-/* BIOLOGY QUESTIONS */
-
-BANK.Biology.push(
-{
-topic:"Living Organisms",
-q:"Which of the following is a characteristic of all living organisms?",
-o:["Photosynthesis","Locomotion","Respiration","Having a backbone"],
-a:2,
-e:"All living organisms carry out respiration to release energy."
-},
-{
-topic:"Living Organisms",
-q:"The permanent increase in size and dry mass of an organism is called:",
-o:["Nutrition","Growth","Excretion","Sensitivity"],
-a:1,
-e:"Growth is a permanent increase in size and dry mass."
-},
-{
-topic:"Nutrition",
-q:"Which organelle is mainly responsible for photosynthesis in green plants?",
-o:["Mitochondrion","Nucleus","Chloroplast","Ribosome"],
-a:2,
-e:"Chloroplasts contain chlorophyll, which absorbs light energy for photosynthesis."
-},
-{
-topic:"Nutrition",
-q:"Which nutrient is mainly required for growth and repair of body tissues?",
-o:["Protein","Water","Vitamin C","Carbohydrate"],
-a:0,
-e:"Proteins supply amino acids used in growth and tissue repair."
-},
-{
-topic:"Transport",
-q:"Which blood component is mainly responsible for transporting oxygen?",
-o:["Platelets","Red blood cells","White blood cells","Plasma proteins"],
-a:1,
-e:"Red blood cells contain haemoglobin, which binds and transports oxygen."
-},
-{
-topic:"Transport",
-q:"The tissue responsible for transporting water in flowering plants is:",
-o:["Phloem","Xylem","Epidermis","Cortex"],
-a:1,
-e:"Xylem transports water and mineral salts from the roots."
-},
-{
-topic:"Respiration",
-q:"The main purpose of cellular respiration is to:",
-o:["Produce chlorophyll","Release energy","Absorb sunlight","Produce soil minerals"],
-a:1,
-e:"Cellular respiration releases usable energy from food molecules."
-},
-{
-topic:"Excretion",
-q:"Which organ removes urea from the blood?",
-o:["Heart","Lungs","Kidneys","Stomach"],
-a:2,
-e:"The kidneys filter blood and remove urea in urine."
-},
-{
-topic:"Reproduction",
-q:"The transfer of pollen grains from anther to stigma is called:",
-o:["Fertilisation","Germination","Pollination","Transpiration"],
-a:2,
-e:"Pollination is the transfer of pollen from anther to stigma."
-},
-{
-topic:"Heredity",
-q:"The basic unit of heredity is the:",
-o:["Tissue","Gene","Organ","Cell membrane"],
-a:1,
-e:"A gene is a unit of hereditary information."
-},
-{
-topic:"Ecology of Populations",
-q:"The number of individuals of a species per unit area is known as:",
-o:["Population density","Birth rate","Community size","Biomass"],
-a:0,
-e:"Population density is the number of individuals per unit area or volume."
-},
-{
-topic:"Variation in Population",
-q:"Which of the following is an example of continuous variation?",
-o:["Blood group","Ability to roll the tongue","Human height","Attached or free earlobes"],
-a:2,
-e:"Height varies across a continuous range."
-}
-);
-
-/* CHEMISTRY QUESTIONS */
-
-BANK.Chemistry.push(
-{
-topic:"Atomic Structure and Bonding",
-q:"Which of the following particles has a negative electrical charge?",
-o:["Proton","Neutron","Electron","Nucleus"],
-a:2,
-e:"An electron carries a negative electrical charge."
-},
-{
-topic:"Atomic Structure and Bonding",
-q:"An atom has 11 protons and 12 neutrons. What is its mass number?",
-o:["11","12","23","24"],
-a:2,
-e:"Mass number = number of protons + number of neutrons = 11 + 12 = 23."
-},
-{
-topic:"Atomic Structure and Bonding",
-q:"An ionic bond is formed mainly through:",
-o:["Sharing of electron pairs","Transfer of electrons","Sharing of protons","Transfer of neutrons"],
-a:1,
-e:"Ionic bonding involves electron transfer, producing oppositely charged ions."
-},
-{
-topic:"Separation of Mixtures and Purification of Chemical Substances",
-q:"Which method is most suitable for separating an insoluble solid from a liquid?",
-o:["Filtration","Fractional distillation","Chromatography","Sublimation"],
-a:0,
-e:"Filtration separates an insoluble solid from a liquid using a filter."
-},
-{
-topic:"Separation of Mixtures and Purification of Chemical Substances",
-q:"The separation of two miscible liquids with different boiling points is commonly carried out by:",
-o:["Filtration","Distillation","Decantation","Magnetic separation"],
-a:1,
-e:"Distillation separates liquids using differences in boiling points."
-},
-{
-topic:"Chemical Combination",
-q:"The empirical formula of a compound represents:",
-o:[
-"The actual number of atoms in one molecule",
-"The simplest whole-number ratio of atoms",
-"The total mass of the compound",
-"The number of ions in a solution"
-],
-a:1,
-e:"An empirical formula gives the simplest whole-number ratio of atoms in a compound."
-},
-{
-topic:"Kinetic Theory of Matter and Gas Laws",
-q:"According to Boyle's law, for a fixed mass of gas at constant temperature, pressure is:",
-o:[
-"Directly proportional to volume",
-"Inversely proportional to volume",
-"Equal to volume",
-"Independent of volume"
-],
-a:1,
-e:"Boyle's law states that pressure is inversely proportional to volume at constant temperature."
-},
-{
-topic:"Kinetic Theory of Matter and Gas Laws",
-q:"A gas occupies 200 cm³ at a pressure of 100 kPa. What volume will it occupy at 200 kPa if temperature remains constant?",
-o:["50 cm³","100 cm³","200 cm³","400 cm³"],
-a:1,
-e:"P₁V₁ = P₂V₂. V₂ = (100 × 200) / 200 = 100 cm³."
-},
-{
-topic:"Solubility",
-q:"A solution that contains the maximum amount of solute that can dissolve at a given temperature is:",
-o:["Dilute","Unsaturated","Saturated","Colloidal"],
-a:2,
-e:"A saturated solution contains the maximum dissolved solute at the stated temperature."
-},
-{
-topic:"Acids, Bases and Salts",
-q:"What colour does blue litmus paper turn in an acidic solution?",
-o:["Blue","Red","Green","Yellow"],
-a:1,
-e:"Acids turn blue litmus paper red."
-},
-{
-topic:"Acids, Bases and Salts",
-q:"The reaction between an acid and a base is called:",
-o:["Combustion","Neutralisation","Polymerisation","Cracking"],
-a:1,
-e:"Neutralisation occurs when an acid reacts with a base to form salt and water."
-},
-{
-topic:"Oxidation and Reduction",
-q:"Oxidation can be defined as:",
-o:["Gain of electrons","Loss of electrons","Gain of neutrons","Loss of protons"],
-a:1,
-e:"Oxidation is the loss of electrons."
-},
-{
-topic:"Electrolysis",
-q:"During electrolysis, positively charged ions move towards the:",
-o:["Anode","Cathode","Electrolyte surface","Salt bridge"],
-a:1,
-e:"Positive ions, called cations, move towards the negative cathode."
-},
-{
-topic:"Energy Changes",
-q:"A reaction that releases heat to its surroundings is described as:",
-o:["Endothermic","Exothermic","Reversible","Neutral"],
-a:1,
-e:"An exothermic reaction releases heat to its surroundings."
-},
-{
-topic:"Rates of Chemical Reaction",
-q:"Which factor generally increases the rate of reaction between two solid reactants?",
-o:[
-"Reducing their surface area",
-"Increasing their surface area",
-"Reducing their temperature",
-"Removing all contact between them"
-],
-a:1,
-e:"Increasing surface area exposes more particles for effective collisions."
-},
-{
-topic:"Chemical Equilibria",
-q:"A catalyst added to a reversible reaction at equilibrium:",
-o:[
-"Changes the equilibrium constant",
-"Shifts equilibrium to the right",
-"Shifts equilibrium to the left",
-"Does not change the equilibrium position"
-],
-a:3,
-e:"A catalyst speeds up forward and reverse reactions equally and does not change the equilibrium position."
-},
-{
-topic:"Organic Compounds",
-q:"Which homologous series contains a carbon-carbon triple bond?",
-o:["Alkanes","Alkenes","Alkynes","Alcohols"],
-a:2,
-e:"Alkynes contain at least one carbon-carbon triple bond."
-},
-{
-topic:"Organic Compounds",
-q:"The functional group of alcohols is:",
-o:["–COOH","–OH","–CHO","–COO–"],
-a:1,
-e:"Alcohols contain the hydroxyl functional group, –OH."
-},
-{
-topic:"Metals and Their Compounds",
-q:"An alloy is best described as:",
-o:[
-"A pure non-metal",
-"A mixture containing a metal and other element or elements",
-"A single type of atom only",
-"A mixture of gases"
-],
-a:1,
-e:"An alloy is a mixture containing a metal and one or more other elements."
-},
-{
-topic:"Environmental Pollution",
-q:"Acid rain is mainly associated with atmospheric emissions of:",
-o:[
-"Oxygen and hydrogen",
-"Sulphur dioxide and nitrogen oxides",
-"Helium and neon",
-"Argon and nitrogen"
-],
-a:1,
-e:"Sulphur dioxide and nitrogen oxides can react in the atmosphere to form acids."
-}
-);
-
-
-
-BANK.Chemistry.push(
-{
-topic:"Atomic Structure and Bonding",
-q:"Which of the following elements belongs to the p-block of the periodic table?",
-o:["Sodium","Magnesium","Chlorine","Calcium"],
-a:2,
-e:"Chlorine is in Group 17 of the periodic table and belongs to the p-block."
-},
-{
-topic:"Atomic Structure and Bonding",
-q:"Which form of carbon conducts electricity because it contains delocalised electrons?",
-o:["Diamond","Graphite","Charcoal","Fullerene"],
-a:1,
-e:"Graphite has delocalised electrons between its layers that allow electrical conduction."
-},
-{
-topic:"Chemical Combination",
-q:"A compound contains 40% carbon, 6.7% hydrogen and 53.3% oxygen by mass. What is its empirical formula? (C = 12, H = 1, O = 16)",
-o:["CH₂O","C₂H₄O","CHO₂","CH₄O"],
-a:0,
-e:"Moles: C = 40/12 ≈ 3.33; H = 6.7/1 = 6.7; O = 53.3/16 ≈ 3.33. Divide by the smallest value to obtain 1:2:1. The empirical formula is CH₂O."
-},
-{
-topic:"Chemical Combination",
-q:"A hydrated salt loses water when heated. The water present in its crystals is called:",
-o:["Water of crystallisation","Distilled water","Hard water","Heavy water"],
-a:0,
-e:"Water of crystallisation is water incorporated into the crystal structure of a hydrated salt."
-},
-{
-topic:"Separation of Mixtures and Purification of Chemical Substances",
-q:"A pure substance generally has:",
-o:[
-"A wide range of melting temperatures",
-"A sharp, fixed melting point",
-"No melting point",
-"A melting point that changes continuously"
-],
-a:1,
-e:"A pure crystalline substance normally melts at a sharp, fixed temperature under a given pressure."
-},
-{
-topic:"Kinetic Theory of Matter and Gas Laws",
-q:"The random movement of tiny particles suspended in a fluid is known as:",
-o:["Diffusion","Brownian motion","Sublimation","Condensation"],
-a:1,
-e:"Brownian motion is the random movement of particles suspended in a fluid, caused by collisions with fluid molecules."
-},
-{
-topic:"Kinetic Theory of Matter and Gas Laws",
-q:"According to Graham's law, the rate of diffusion of a gas is inversely proportional to the square root of its:",
-o:["Pressure","Temperature","Molar mass","Volume"],
-a:2,
-e:"Graham's law states that rate of diffusion is inversely proportional to the square root of molar mass under comparable conditions."
-},
-{
-topic:"Acids, Bases and Salts",
-q:"Which pH value represents the most acidic solution?",
-o:["2","5","7","10"],
-a:0,
-e:"A lower pH indicates a more acidic solution."
-},
-{
-topic:"Non-metals and Their Compounds",
-q:"Which of the following gases is commonly prepared in the laboratory by reacting a suitable ammonium salt with an alkali?",
-o:["Oxygen","Ammonia","Carbon dioxide","Chlorine"],
-a:1,
-e:"Ammonia can be prepared by heating an ammonium salt with a strong alkali."
-},
-{
-topic:"Rates of Chemical Reaction",
-q:"A catalyst increases the rate of a chemical reaction mainly by:",
-o:[
-"Increasing the mass of the reactants",
-"Providing an alternative pathway with lower activation energy",
-"Changing the products into reactants",
-"Being permanently used up"
-],
-a:1,
-e:"A catalyst provides an alternative reaction pathway with lower activation energy."
-},
-{
-topic:"Chemical Equilibria",
-q:"According to Le Chatelier's principle, a system at equilibrium responds to a change by:",
-o:[
-"Opposing the imposed change",
-"Stopping all reactions",
-"Destroying all reactants",
-"Always producing more heat"
-],
-a:0,
-e:"An equilibrium system shifts in the direction that tends to oppose an imposed change."
-},
-{
-topic:"Organic Compounds",
-q:"The reaction between an alcohol and a carboxylic acid can produce:",
-o:["An ester and water","An alkane only","A metal oxide","An amino acid"],
-a:0,
-e:"Esterification produces an ester and water."
-},
-{
-topic:"Metals and Their Compounds",
-q:"The main purpose of adding chromium to iron during the manufacture of stainless steel is to improve:",
-o:["Its tendency to rust","Its resistance to corrosion","Its solubility in water","Its reactivity with oxygen"],
-a:1,
-e:"Chromium helps form a protective oxide layer that improves corrosion resistance."
-},
-{
-topic:"Environmental Pollution",
-q:"Which of the following is a major cause of water pollution?",
-o:[
-"Proper treatment of sewage",
-"Discharge of untreated industrial waste",
-"Planting trees",
-"Rainwater harvesting"
-],
-a:1,
-e:"Untreated industrial waste can introduce harmful chemicals into water bodies."
-},
-{
-topic:"Metals and Their Compounds",
-q:"Temporary hardness of water is commonly associated with dissolved:",
-o:[
-"Calcium and magnesium hydrogencarbonates",
-"Sodium chloride only",
-"Potassium nitrate only",
-"Silver and gold salts"
-],
-a:0,
-e:"Temporary hardness is mainly caused by dissolved calcium and magnesium hydrogencarbonates."
-}
-);
-
-
-BANK.Biology.push(
-{
-topic:"Evolution among Monera, Protista, Fungi, Plantae and Animalia",
-q:"Which characteristic distinguishes prokaryotic cells from eukaryotic cells?",
-o:["They contain cytoplasm","They lack a membrane-bound nucleus","They contain a cell membrane","They contain genetic material"],
-a:1,
-e:"Prokaryotic cells lack a membrane-bound nucleus."
-},
-{
-topic:"Structural, Functional and Behavioural Adaptations",
-q:"The thick, fleshy stem of a cactus is mainly an adaptation for:",
-o:["Storing water","Attracting insects","Absorbing oxygen","Producing flowers"],
-a:0,
-e:"The stem stores water, helping the cactus survive dry conditions."
-},
-{
-topic:"Internal Structure of a Flowering Plant and a Mammal",
-q:"Which tissue transports manufactured food in flowering plants?",
-o:["Xylem","Phloem","Epidermis","Cambium"],
-a:1,
-e:"Phloem transports manufactured food from leaves to other parts of the plant."
-},
-{
-topic:"Support and Movement",
-q:"Which structure connects a muscle to a bone?",
-o:["Ligament","Tendon","Cartilage","Joint capsule"],
-a:1,
-e:"A tendon connects muscle to bone."
-},
-{
-topic:"Growth",
-q:"The region of active cell division at the tip of a growing root is the:",
-o:["Root cap","Apical meristem","Epidermis","Cortex"],
-a:1,
-e:"The apical meristem contains actively dividing cells responsible for primary growth."
-},
-{
-topic:"Coordination and Control",
-q:"The basic structural and functional unit of the nervous system is the:",
-o:["Neuron","Nephron","Alveolus","Villus"],
-a:0,
-e:"A neuron is a nerve cell that transmits impulses."
-},
-{
-topic:"Factors Affecting the Distribution of Organisms",
-q:"Which of the following is an abiotic factor?",
-o:["Predation","Competition","Temperature","Parasitism"],
-a:2,
-e:"Temperature is a non-living environmental factor."
-},
-{
-topic:"Symbiotic Interactions of Plants and Animals",
-q:"The relationship between a tapeworm and a human host is an example of:",
-o:["Mutualism","Commensalism","Parasitism","Competition"],
-a:2,
-e:"The tapeworm benefits while the host is harmed."
-},
-{
-topic:"Natural Habitats",
-q:"An organism's natural place of residence is called its:",
-o:["Niche","Habitat","Community","Population"],
-a:1,
-e:"A habitat is the place where an organism lives."
-},
-{
-topic:"Local Nigerian Biomes",
-q:"Which vegetation zone is commonly associated with the southern coastal region of Nigeria?",
-o:["Sahel savanna","Mangrove swamp","Desert","Montane grassland"],
-a:1,
-e:"Mangrove vegetation occurs along parts of Nigeria's southern coast."
-},
-{
-topic:"Ecology of Populations",
-q:"Which process increases the size of a population?",
-o:["Death","Emigration","Birth","Predation"],
-a:2,
-e:"Birth adds new individuals to a population."
-},
-{
-topic:"Soil",
-q:"Which soil type generally has the largest particles?",
-o:["Clay","Silt","Sand","Loam"],
-a:2,
-e:"Sand has relatively large particles and usually drains quickly."
-},
-{
-topic:"Humans and the Environment",
-q:"The planting of trees in an area where forests have been removed is called:",
-o:["Deforestation","Reforestation","Desertification","Urbanisation"],
-a:1,
-e:"Reforestation involves restoring forest cover by planting trees."
-},
-{
-topic:"Variation in Population",
-q:"Which of the following is an example of discontinuous variation?",
-o:["Human height","Body mass","Blood group","Skin colour"],
-a:2,
-e:"Blood groups fall into distinct categories."
-},
-{
-topic:"Heredity",
-q:"An organism with two identical alleles for a particular gene is described as:",
-o:["Heterozygous","Homozygous","Hybrid","Dominant"],
-a:1,
-e:"Homozygous means having two identical alleles."
-},
-{
-topic:"Biotechnology",
-q:"The technique used to grow many plants from small pieces of plant tissue under sterile conditions is:",
-o:["Transpiration","Tissue culture","Pollination","Germination"],
-a:1,
-e:"Tissue culture allows plants to be propagated from small pieces of tissue."
-},
-{
-topic:"Theories of Evolution",
-q:"Natural selection is most closely associated with:",
-o:["Charles Darwin","Gregor Mendel","Louis Pasteur","Robert Hooke"],
-a:0,
-e:"Charles Darwin is strongly associated with the theory of evolution by natural selection."
-},
-{
-topic:"Evidence of Evolution",
-q:"Preserved remains or traces of organisms from the past are called:",
-o:["Gametes","Fossils","Enzymes","Chromosomes"],
-a:1,
-e:"Fossils provide evidence of organisms that lived in the past."
-}
-);
-
-
-
-BANK.Chemistry.push(
-{
-topic:"Non-metals and Their Compounds",
-q:"Which allotrope of carbon is commonly used as an electrode because it conducts electricity?",
-o:["Diamond","Graphite","Coal","Coke"],
-a:1,
-e:"Graphite conducts electricity because it contains delocalised electrons."
-},
-{
-topic:"Metals and Their Compounds",
-q:"Which method is commonly used to extract aluminium from its ore?",
-o:["Simple filtration","Electrolysis","Fractional distillation","Crystallisation"],
-a:1,
-e:"Aluminium is extracted by electrolysis of molten alumina dissolved in cryolite."
-},
-{
-topic:"Metals and Their Compounds",
-q:"Rusting of iron requires the presence of:",
-o:["Nitrogen only","Oxygen and water","Carbon dioxide only","Hydrogen only"],
-a:1,
-e:"Rusting occurs when iron reacts with oxygen and water."
-},
-{
-topic:"Organic Compounds",
-q:"What is the general formula of open-chain alkanes?",
-o:["CnH2n","CnH2n+2","CnH2n-2","CnHn"],
-a:1,
-e:"The general formula for open-chain alkanes is CnH2n+2."
-},
-{
-topic:"Organic Compounds",
-q:"Which of the following is an unsaturated hydrocarbon?",
-o:["Ethane","Methane","Ethene","Propane"],
-a:2,
-e:"Ethene contains a carbon-carbon double bond."
-},
-{
-topic:"Chemistry and Industry",
-q:"The industrial process used to separate crude petroleum into fractions is:",
-o:["Filtration","Fractional distillation","Electrolysis","Crystallisation"],
-a:1,
-e:"Crude petroleum is separated into fractions according to differences in boiling points."
-},
-{
-topic:"Chemistry and Industry",
-q:"Which substance is a major raw material used in the manufacture of ammonia?",
-o:["Nitrogen","Argon","Neon","Helium"],
-a:0,
-e:"Nitrogen reacts with hydrogen in the Haber process to produce ammonia."
-},
-{
-topic:"Energy Changes",
-q:"If the enthalpy change of a reaction is negative, the reaction is:",
-o:["Endothermic","Exothermic","At equilibrium only","Impossible"],
-a:1,
-e:"A negative enthalpy change indicates that heat is released."
-},
-{
-topic:"Rates of Chemical Reaction",
-q:"Increasing the temperature of reacting particles generally increases reaction rate because:",
-o:[
-"Particles stop moving",
-"More particles have energy equal to or greater than the activation energy",
-"The activation energy always becomes zero",
-"All collisions become ineffective"
-],
-a:1,
-e:"Higher temperature increases particle kinetic energy and the fraction of effective collisions."
-},
-{
-topic:"Nuclear Chemistry",
-q:"Two atoms are isotopes of the same element if they have the same number of:",
-o:["Neutrons","Protons","Nucleons","Electron shells"],
-a:1,
-e:"Isotopes have the same number of protons but different numbers of neutrons."
-}
-);
-
-
-
-BANK.Physics.push(
-{
-topic:"Measurements and Units",
-q:"What is the SI unit of force?",
-o:["Joule","Watt","Newton","Pascal"],
-a:2,
-e:"Force is measured in newtons (N)."
-},
-{
-topic:"Scalars and Vectors",
-q:"Which of the following is a vector quantity?",
-o:["Mass","Time","Speed","Velocity"],
-a:3,
-e:"Velocity has both magnitude and direction."
-},
-{
-topic:"Position, Distance and Displacement",
-q:"A student walks 5 m east and then 5 m west. What is the total displacement?",
-o:["0 m","5 m east","10 m west","10 m east"],
-a:0,
-e:"The student returns to the starting point, so displacement is zero."
-},
-{
-topic:"Motion",
-q:"A car travels 100 m in 5 seconds. Calculate its average speed.",
-o:["5 m/s","10 m/s","20 m/s","50 m/s"],
-a:2,
-e:"Speed = distance/time = 100/5 = 20 m/s."
-},
-{
-topic:"Gravitational Field",
-q:"A body has a mass of 5 kg. Taking gravitational acceleration as 10 m/s², what is its weight?",
-o:["0.5 N","5 N","15 N","50 N"],
-a:3,
-e:"Weight = mg = 5 × 10 = 50 N."
-},
-{
-topic:"Equilibrium of Forces",
-q:"For a body to be in translational equilibrium, the resultant force must be:",
-o:["Maximum","Zero","Negative","Equal to its mass"],
-a:1,
-e:"The resultant force must be zero."
-},
-{
-topic:"Friction",
-q:"Which of the following is a useful effect of friction?",
-o:["It always causes damage","It enables walking without slipping","It prevents all motion","It removes gravity"],
-a:1,
-e:"Friction between the feet and the ground helps people walk."
-},
-{
-topic:"Work, Energy and Power",
-q:"A force of 10 N moves an object through 4 m in the direction of the force. Calculate the work done.",
-o:["2.5 J","14 J","40 J","400 J"],
-a:2,
-e:"Work = force × distance = 10 × 4 = 40 J."
-},
-{
-topic:"Simple Machines",
-q:"A machine has a load of 200 N and an effort of 50 N. Calculate its mechanical advantage.",
-o:["2","3","4","5"],
-a:2,
-e:"Mechanical advantage = load/effort = 200/50 = 4."
-},
-{
-topic:"Elasticity",
-q:"Hooke's law applies provided the:",
-o:["Object is melting","Elastic limit is not exceeded","Temperature is zero","Force is absent"],
-a:1,
-e:"Hooke's law holds while the material remains within its proportional or elastic range."
-},
-{
-topic:"Pressure",
-q:"A force of 100 N acts on an area of 2 m². What pressure is produced?",
-o:["20 Pa","50 Pa","100 Pa","200 Pa"],
-a:1,
-e:"Pressure = force/area = 100/2 = 50 Pa."
-},
-{
-topic:"Liquids at Rest",
-q:"The pressure exerted by a liquid at rest increases with:",
-o:["Depth","Colour","Container shape only","Surface area only"],
-a:0,
-e:"Liquid pressure increases with depth."
-},
-{
-topic:"Temperature and Its Measurement",
-q:"Convert 27°C to kelvin.",
-o:["246 K","273 K","300 K","310 K"],
-a:2,
-e:"K = °C + 273.15, so 27°C is approximately 300 K."
-},
-{
-topic:"Quantity of Heat",
-q:"Which expression is used to calculate heat energy when a substance changes temperature without changing state?",
-o:["Q = mcΔT","Q = mv","Q = IR","Q = Fd"],
-a:0,
-e:"The heat energy equation is Q = mcΔT."
-},
-{
-topic:"Change of State",
-q:"The change of a substance directly from solid to gas is called:",
-o:["Condensation","Sublimation","Freezing","Melting"],
-a:1,
-e:"Sublimation is the direct change from solid to gas."
-},
-{
-topic:"Thermal Expansion",
-q:"Most substances expand when they are:",
-o:["Cooled","Heated","Frozen only","Compressed only"],
-a:1,
-e:"Heating generally increases particle motion and causes expansion."
-},
-{
-topic:"Gas Laws",
-q:"A gas has a volume of 300 cm³ at 300 K. At constant pressure, what volume will it occupy at 600 K?",
-o:["150 cm³","300 cm³","450 cm³","600 cm³"],
-a:3,
-e:"Charles's law: V₁/T₁ = V₂/T₂. V₂ = 300 × 600/300 = 600 cm³."
-},
-{
-topic:"Structure of Matter and Kinetic Theory",
-q:"Brownian motion provides evidence for the:",
-o:["Random motion of particles","Existence of gravity only","Absence of molecules","Expansion of metals only"],
-a:0,
-e:"Brownian motion supports the idea that particles in fluids are in constant random motion."
-},
-{
-topic:"Heat Transfer",
-q:"Which method of heat transfer can occur through a vacuum?",
-o:["Conduction","Convection","Radiation","All three equally"],
-a:2,
-e:"Radiation transfers energy through electromagnetic waves and does not require a material medium."
-},
-{
-topic:"Waves",
-q:"A wave has a frequency of 5 Hz and wavelength of 2 m. Calculate its speed.",
-o:["2.5 m/s","5 m/s","7 m/s","10 m/s"],
-a:3,
-e:"Wave speed = frequency × wavelength = 5 × 2 = 10 m/s."
-},
-{
-topic:"Propagation of Sound Waves",
-q:"Sound cannot travel through:",
-o:["Water","Steel","Air","Vacuum"],
-a:3,
-e:"Sound requires a material medium and cannot travel through a vacuum."
-},
-{
-topic:"Characteristics of Sound Waves",
-q:"The pitch of a sound depends mainly on its:",
-o:["Frequency","Amplitude","Speed only","Distance"],
-a:0,
-e:"Frequency determines the pitch of a sound."
-},
-{
-topic:"Reflection of Light",
-q:"The angle of incidence is equal to the angle of:",
-o:["Refraction","Reflection","Deviation","Dispersion"],
-a:1,
-e:"The law of reflection states that angle of incidence equals angle of reflection."
-},
-{
-topic:"Refraction of Light",
-q:"When light passes from air into glass at an angle, it generally bends:",
-o:["Away from the normal","Towards the normal","Along the surface","Back into the air"],
-a:1,
-e:"Glass is optically denser than air, so the ray bends towards the normal."
-},
-{
-topic:"Optical Instruments",
-q:"Which optical instrument is used to view very small objects?",
-o:["Telescope","Microscope","Periscope","Binoculars only"],
-a:1,
-e:"A microscope magnifies small objects."
-},
-{
-topic:"Electromagnetic Spectrum",
-q:"Which electromagnetic wave has the highest frequency?",
-o:["Radio wave","Microwave","Visible light","Gamma ray"],
-a:3,
-e:"Gamma rays have the highest frequency in the electromagnetic spectrum."
-},
-{
-topic:"Electrostatics",
-q:"Two like electric charges will:",
-o:["Attract","Repel","Neutralise automatically","Become magnetic"],
-a:1,
-e:"Like charges repel while unlike charges attract."
-},
-{
-topic:"Capacitors",
-q:"The SI unit of capacitance is the:",
-o:["Ohm","Farad","Ampere","Tesla"],
-a:1,
-e:"Capacitance is measured in farads."
-},
-{
-topic:"Electric Cells",
-q:"The energy conversion in a simple electric cell is:",
-o:["Electrical to chemical","Chemical to electrical","Heat to sound","Mechanical to nuclear"],
-a:1,
-e:"An electric cell converts chemical energy into electrical energy."
-},
-{
-topic:"Current Electricity",
-q:"A resistor of 4 Ω is connected across a 12 V supply. Calculate the current.",
-o:["2 A","3 A","4 A","48 A"],
-a:1,
-e:"Ohm's law: I = V/R = 12/4 = 3 A."
-},
-{
-topic:"Electrical Energy and Power",
-q:"A device operates at 12 V and draws a current of 2 A. Its power is:",
-o:["6 W","10 W","14 W","24 W"],
-a:3,
-e:"Power = voltage × current = 12 × 2 = 24 W."
-},
-{
-topic:"Magnets and Magnetic Fields",
-q:"The magnetic field around a bar magnet is strongest at its:",
-o:["Centre","Poles","Middle of one side","Entire surface equally"],
-a:1,
-e:"Magnetic field strength is greatest near the poles."
-},
-{
-topic:"Force on a Current-Carrying Conductor",
-q:"The force on a current-carrying conductor in a magnetic field is the principle behind the:",
-o:["Electric motor","Thermometer","Hydrometer","Barometer"],
-a:0,
-e:"Electric motors use the force experienced by current-carrying conductors in magnetic fields."
-},
-{
-topic:"Electromagnetic Induction",
-q:"The production of an induced EMF by changing magnetic flux is called:",
-o:["Electrolysis","Electromagnetic induction","Static charging","Conduction"],
-a:1,
-e:"A changing magnetic flux induces an electromotive force."
-},
-{
-topic:"Simple A.C. Circuits",
-q:"The number of complete cycles of an alternating current per second is its:",
-o:["Amplitude","Resistance","Frequency","Power"],
-a:2,
-e:"Frequency is measured in hertz and represents cycles per second."
-},
-{
-topic:"Elementary Modern Physics",
-q:"The splitting of a heavy atomic nucleus into smaller nuclei is called:",
-o:["Fusion","Fission","Ionisation","Reflection"],
-a:1,
-e:"Nuclear fission involves the splitting of a heavy nucleus."
-},
-{
-topic:"Introductory Electronics",
-q:"A semiconductor device that allows current mainly in one direction is a:",
-o:["Resistor","Diode","Capacitor","Transformer"],
-a:1,
-e:"A diode conducts mainly in one direction."
-},
-{
-topic:"Fibre Optics and Lasers",
-q:"Optical fibres transmit light mainly by:",
-o:["Diffraction","Total internal reflection","Polarisation only","Magnetic induction"],
-a:1,
-e:"Optical fibres guide light through repeated total internal reflection."
-}
-);
-
-
-BANK.English.push(
-
-{
-    topic: "Lexis and Structure",
-    question: "Safety devices and safety precautions are everywhere, but they are often ignored by most citizens. For instance, ______ often place higher value on freedom and see safety precautions as a violation of their personal freedom.",
-    options: ["Visitors", "Youths", "Aliens", "Government"],
-    answer: 1,
-    explanation: "Youths is the most suitable option in the context of the passage."
-},
-
-{
-    topic: "Lexis and Structure",
-    question: "They see safety precautions required in road traffic operations as a ______ of their personal freedom.",
-    options: ["Clog", "Coalition", "Violation", "Vibration"],
-    answer: 2,
-    explanation: "A violation is an act of breaking or interfering with something."
-},
-
-{
-    topic: "Lexis and Structure",
-    question: "The aged tend to value their safety more and perceive safety precautions as a means to ______ personal safety.",
-    options: ["Warrant", "Suppress", "Increase", "Guarantee"],
-    answer: 3,
-    explanation: "Guarantee means to ensure or make certain."
-},
-
-{
-    topic: "Lexis and Structure",
-    question: "Today, there is a greater interest in ______, be it of life, property or the environment.",
-    options: ["Security", "Management", "Procurement", "Development"],
-    answer: 0,
-    explanation: "Security relates to protection from danger."
-},
-
-{
-    topic: "Lexis and Structure",
-    question: "The increased attention on safety in the home, industry or on the highway is a further ______ of man's desire for safety.",
-    options: ["Evidence", "Ingredient", "Confidence", "Allusion"],
-    answer: 0,
-    explanation: "Evidence means something that shows or proves something."
-},
-
-{
-    topic: "Lexis and Structure",
-    question: "The conquest of disease is quite different from the conquest of an ______ and unplanned event called an accident.",
-    options: ["Unseen", "Unforeseeable", "Unfeasible", "Unforeseen"],
-    answer: 3,
-    explanation: "Unforeseen means unexpected or not predicted."
-},
-
-{
-    topic: "Lexis and Structure",
-    question: "The ______ and social implications of accidents are so great that no effort is too much towards their prevention.",
-    options: ["Cultural", "Natural", "Commercial", "Economic"],
-    answer: 3,
-    explanation: "Economic and social implications are appropriate in the context."
-},
-
-{
-    topic: "Lexis and Structure",
-    question: "The economic and ______ implications of accidents are so great that no effort is too much towards their prevention.",
-    options: ["Political", "Social", "Industrial", "Religious"],
-    answer: 1,
-    explanation: "Social implications refer to effects on people and society."
-},
-
-{
-    topic: "Lexis and Structure",
-    question: "No effort is too much towards the ______ of accidents.",
-    options: ["Protection", "Prevention", "Preservation", "Presumption"],
-    answer: 1,
-    explanation: "Prevention means stopping something from happening."
-},
-
-{
-    topic: "Lexis and Structure",
-    question: "Accidents do not just happen; they are ______.",
-    options: ["Created", "Caused", "Cursed", "Cost"],
-    answer: 1,
-    explanation: "Accidents have causes and are therefore caused."
-},
-
-{
-    topic: "Antonyms",
-    question: "Choose the option opposite in meaning to the word 'illustrious' in: The man retired after an illustrious career in the civil service.",
-    options: ["Remarkable", "Obscure", "Infamous", "Unrewarding"],
-    answer: 1,
-    explanation: "Obscure means not well-known, which contrasts with illustrious."
-},
-
-{
-    topic: "Antonyms",
-    question: "Choose the option opposite in meaning to 'unalloyed' in: The secretary's loyalty to her boss was unalloyed.",
-    options: ["Credible", "Ordinary", "Half-hearted", "Hypothetical"],
-    answer: 2,
-    explanation: "Unalloyed means complete or undiluted; half-hearted is its opposite."
-},
-
-{
-    topic: "Antonyms",
-    question: "Choose the option opposite in meaning to 'culpable'.",
-    options: ["Guilty", "Sincere", "Innocent", "Honest"],
-    answer: 2,
-    explanation: "Culpable means deserving blame; innocent means not guilty."
-},
-
-{
-    topic: "Antonyms",
-    question: "Choose the option opposite in meaning to 'submissive'.",
-    options: ["Calm", "Assertive", "Sluggish", "Emotional"],
-    answer: 1,
-    explanation: "An assertive person confidently expresses their views, unlike a submissive person."
-},
-
-{
-    topic: "Antonyms",
-    question: "Choose the option opposite in meaning to 'cautiously'.",
-    options: ["Finally", "Slowly", "Quickly", "Rashly"],
-    answer: 3,
-    explanation: "Rashly means acting without sufficient care."
-},
-
-{
-    topic: "Antonyms",
-    question: "Choose the option opposite in meaning to 'altruistic'.",
-    options: ["Benevolent", "Selfish", "Arrogant", "Honest"],
-    answer: 1,
-    explanation: "Altruistic means selfless; selfish is the opposite."
-},
-
-{
-    topic: "Antonyms",
-    question: "Choose the option opposite in meaning to 'sophisticated'.",
-    options: ["Simple", "Rural", "Heavy", "Light"],
-    answer: 0,
-    explanation: "Simple is the closest opposite of sophisticated in this context."
-},
-
-{
-    topic: "Antonyms",
-    question: "Choose the option opposite in meaning to 'repulsed'.",
-    options: ["Disgusted", "Fascinated", "Helped", "Shocked"],
-    answer: 1,
-    explanation: "Repulsed means strongly disgusted, while fascinated means strongly attracted or interested."
-},
-
-{
-    topic: "Antonyms",
-    question: "Choose the option opposite in meaning to 'elevated'.",
-    options: ["Dismissed", "Transferred", "Demoted", "Retrenched"],
-    answer: 2,
-    explanation: "Elevated means promoted or raised; demoted means lowered in rank."
-},
-
-{
-    topic: "Antonyms",
-    question: "Choose the option opposite in meaning to 'obnoxious'.",
-    options: ["Offensive", "Pleasant", "Fraudulent", "Sincere"],
-    answer: 1,
-    explanation: "Obnoxious means extremely unpleasant or offensive."
-},
-
-{
-    topic: "Synonyms",
-    question: "Choose the option nearest in meaning to 'adulation'.",
-    options: ["Condemnation", "Admiration", "Expectation", "Visitation"],
-    answer: 1,
-    explanation: "Adulation means excessive praise or admiration."
-},
-
-{
-    topic: "Synonyms",
-    question: "Choose the option nearest in meaning to 'arsenals'.",
-    options: ["Weapons", "Garrison", "Battalion", "Infantry"],
-    answer: 0,
-    explanation: "An arsenal is a collection or supply of weapons."
-},
-
-{
-    topic: "Synonyms",
-    question: "Choose the option nearest in meaning to 'arched'.",
-    options: ["Sped", "Passed", "Laid", "Curved"],
-    answer: 3,
-    explanation: "Arched means curved."
-},
-
-{
-    topic: "Synonyms",
-    question: "Choose the option nearest in meaning to 'musing'.",
-    options: ["Laughing at", "Meditating on", "Mediating for", "Planning to"],
-    answer: 1,
-    explanation: "Musing means thinking deeply about something."
-},
-
-{
-    topic: "Synonyms",
-    question: "Choose the option nearest in meaning to 'lustful' in the given sentence.",
-    options: ["Covetous", "Envious", "Hateful", "Quick"],
-    answer: 0,
-    explanation: "Covetous means having a strong desire to possess something."
-},
-
-{
-    topic: "Synonyms",
-    question: "Choose the option nearest in meaning to 'frantic'.",
-    options: ["Rewarding", "Chaotic", "Hectic", "Sudden"],
-    answer: 2,
-    explanation: "Frantic describes a state of extreme activity, worry or excitement."
+const BANK={English:[],Biology:[],Chemistry:[],Physics:[]};
+function addQ(subject,topic,q,o,a,e){BANK[subject].push({subject,topic,q,o,a,e,question:q,options:o,answer:a,explanation:e});}
+
+/* ENGLISH */
+addQ("English","Lexis and Structure","Choose the word nearest in meaning to 'diligent'.",["Careless","Hardworking","Impatient","Stubborn"],1,"Diligent means showing care and consistent effort.");
+addQ("English","Lexis and Structure","Choose the word opposite in meaning to 'scarce'.",["Rare","Limited","Abundant","Insufficient"],2,"Scarce means insufficient; abundant means plentiful.");
+addQ("English","Lexis and Structure","Neither the teacher nor the students _____ absent.",["was","is","were","has"],2,"The verb agrees with the nearer subject, students.");
+addQ("English","Lexis and Structure","Choose the correct sentence.",["She have completed her work.","She has completed her work.","She having completed her work.","She were completed her work."],1,"She is singular: has completed.");
+addQ("English","Comprehension and Summary","The main idea of a passage is best described as:",["The meaning of its most difficult word","The central point the passage communicates","The final sentence only","The number of paragraphs"],1,"The main idea is the central message.");
+addQ("English","Oral Forms","The rise and fall of the voice during speech is called:",["Stress","Intonation","Rhythm","Articulation"],1,"Intonation is change in pitch during speech.");
+addQ("English","Antonyms","Choose the option opposite in meaning to 'illustrious'.",["Remarkable","Obscure","Infamous","Unrewarding"],1,"Obscure means not well-known.");
+addQ("English","Antonyms","Choose the option opposite in meaning to 'culpable'.",["Guilty","Sincere","Innocent","Honest"],2,"Culpable means deserving blame.");
+addQ("English","Antonyms","Choose the option opposite in meaning to 'altruistic'.",["Benevolent","Selfish","Arrogant","Honest"],1,"Altruistic means selfless.");
+addQ("English","Synonyms","Choose the option nearest in meaning to 'adulation'.",["Condemnation","Admiration","Expectation","Visitation"],1,"Adulation is excessive praise or admiration.");
+addQ("English","Synonyms","Choose the option nearest in meaning to 'frantic'.",["Rewarding","Chaotic","Hectic","Sudden"],2,"Frantic describes extreme activity or worry.");
+
+/* BIOLOGY */
+addQ("Biology","Living Organisms","Which is a characteristic of all living organisms?",["Photosynthesis","Locomotion","Respiration","Having a backbone"],2,"All living organisms respire to release energy.");
+addQ("Biology","Living Organisms","The permanent increase in size and dry mass is called:",["Nutrition","Growth","Excretion","Sensitivity"],1,"That is growth.");
+addQ("Biology","Nutrition","Which organelle is mainly responsible for photosynthesis?",["Mitochondrion","Nucleus","Chloroplast","Ribosome"],2,"Chloroplasts contain chlorophyll.");
+addQ("Biology","Nutrition","Which nutrient is mainly required for growth and repair?",["Protein","Water","Vitamin C","Carbohydrate"],0,"Proteins supply amino acids for growth and repair.");
+addQ("Biology","Transport","Which blood component mainly transports oxygen?",["Platelets","Red blood cells","White blood cells","Plasma proteins"],1,"Red blood cells contain haemoglobin.");
+addQ("Biology","Transport","The tissue transporting water in flowering plants is:",["Phloem","Xylem","Epidermis","Cortex"],1,"Xylem transports water and mineral salts.");
+addQ("Biology","Respiration","The main purpose of cellular respiration is to:",["Produce chlorophyll","Release energy","Absorb sunlight","Produce soil minerals"],1,"It releases usable energy from food.");
+addQ("Biology","Excretion","Which organ removes urea from the blood?",["Heart","Lungs","Kidneys","Stomach"],2,"Kidneys filter blood and remove urea in urine.");
+addQ("Biology","Reproduction","Transfer of pollen from anther to stigma is:",["Fertilisation","Germination","Pollination","Transpiration"],2,"That is pollination.");
+addQ("Biology","Heredity","The basic unit of heredity is the:",["Tissue","Gene","Organ","Cell membrane"],1,"A gene is a unit of hereditary information.");
+addQ("Biology","Ecology of Populations","Number of individuals per unit area is:",["Population density","Birth rate","Community size","Biomass"],0,"That is population density.");
+addQ("Biology","Variation in Population","Which is continuous variation?",["Blood group","Tongue rolling","Human height","Earlobes"],2,"Height varies across a continuous range.");
+addQ("Biology","Support and Movement","The longest bone in the human body is the:",["Humerus","Femur","Scapula","Tibia"],1,"The femur is the longest bone.");
+addQ("Biology","Soil","Which soil generally has the largest particles?",["Clay","Silt","Sand","Loam"],2,"Sand has large particles and drains quickly.");
+
+/* CHEMISTRY */
+addQ("Chemistry","Atomic Structure and Bonding","Which particle has a negative charge?",["Proton","Neutron","Electron","Nucleus"],2,"An electron is negatively charged.");
+addQ("Chemistry","Atomic Structure and Bonding","An atom has 11 protons and 12 neutrons. Its mass number is:",["11","12","23","24"],2,"11 + 12 = 23.");
+addQ("Chemistry","Atomic Structure and Bonding","An ionic bond is formed mainly through:",["Sharing electron pairs","Transfer of electrons","Sharing protons","Transfer of neutrons"],1,"Ionic bonding involves electron transfer.");
+addQ("Chemistry","Separation of Mixtures and Purification of Chemical Substances","Best method to separate an insoluble solid from a liquid:",["Filtration","Fractional distillation","Chromatography","Sublimation"],0,"Filtration separates insoluble solid from liquid.");
+addQ("Chemistry","Chemical Combination","Empirical formula represents:",["Actual atoms in a molecule","Simplest whole-number ratio of atoms","Total mass","Number of ions"],1,"It is the simplest ratio.");
+addQ("Chemistry","Kinetic Theory of Matter and Gas Laws","Boyle's law: at constant temperature, pressure is:",["Directly proportional to volume","Inversely proportional to volume","Equal to volume","Independent of volume"],1,"Pressure is inversely proportional to volume.");
+addQ("Chemistry","Kinetic Theory of Matter and Gas Laws","A gas occupies 200 cm³ at 100 kPa. Volume at 200 kPa, same temperature:",["50 cm³","100 cm³","200 cm³","400 cm³"],1,"V2 = 100 × 200 / 200 = 100 cm³.");
+addQ("Chemistry","Solubility","A solution with maximum dissolved solute at a given temperature is:",["Dilute","Unsaturated","Saturated","Colloidal"],2,"That is saturated.");
+addQ("Chemistry","Acids, Bases and Salts","Blue litmus in acid turns:",["Blue","Red","Green","Yellow"],1,"Acids turn blue litmus red.");
+addQ("Chemistry","Acids, Bases and Salts","Reaction between acid and base is:",["Combustion","Neutralisation","Polymerisation","Cracking"],1,"Neutralisation forms salt and water.");
+addQ("Chemistry","Oxidation and Reduction","Oxidation can be defined as:",["Gain of electrons","Loss of electrons","Gain of neutrons","Loss of protons"],1,"Oxidation is loss of electrons.");
+addQ("Chemistry","Electrolysis","Positive ions move towards the:",["Anode","Cathode","Electrolyte surface","Salt bridge"],1,"Cations move to the negative cathode.");
+addQ("Chemistry","Energy Changes","A reaction releasing heat is:",["Endothermic","Exothermic","Reversible","Neutral"],1,"Exothermic reactions release heat.");
+addQ("Chemistry","Rates of Chemical Reaction","Which generally increases rate between solids?",["Reducing surface area","Increasing surface area","Reducing temperature","Removing contact"],1,"More surface area means more effective collisions.");
+addQ("Chemistry","Chemical Equilibria","A catalyst at equilibrium:",["Changes equilibrium constant","Shifts right","Shifts left","Does not change equilibrium position"],3,"It speeds both directions equally.");
+addQ("Chemistry","Organic Compounds","Which series contains a carbon-carbon triple bond?",["Alkanes","Alkenes","Alkynes","Alcohols"],2,"Alkynes contain C≡C.");
+addQ("Chemistry","Organic Compounds","Functional group of alcohols is:",["–COOH","–OH","–CHO","–COO–"],1,"Alcohols contain –OH.");
+addQ("Chemistry","Environmental Pollution","Acid rain is mainly associated with:",["Oxygen and hydrogen","Sulphur dioxide and nitrogen oxides","Helium and neon","Argon and nitrogen"],1,"These gases form acids in the atmosphere.");
+addQ("Chemistry","Environmental Pollution","Water is chlorinated mainly to remove:",["Bad odour","Bacteria","Temporary hardness","Permanent hardness"],1,"Chlorination disinfects water.");
+
+/* PHYSICS */
+addQ("Physics","Measurements and Units","SI unit of force is:",["Joule","Watt","Newton","Pascal"],2,"Force is measured in newtons.");
+addQ("Physics","Scalars and Vectors","Which is a vector?",["Mass","Time","Speed","Velocity"],3,"Velocity has magnitude and direction.");
+addQ("Physics","Position, Distance and Displacement","Walk 5 m east then 5 m west. Displacement is:",["0 m","5 m east","10 m west","10 m east"],0,"You return to the start.");
+addQ("Physics","Motion","A car travels 100 m in 5 s. Average speed:",["5 m/s","10 m/s","20 m/s","50 m/s"],2,"100/5 = 20 m/s.");
+addQ("Physics","Gravitational Field","Mass 5 kg, g = 10 m/s². Weight:",["0.5 N","5 N","15 N","50 N"],3,"W = mg = 50 N.");
+addQ("Physics","Friction","A useful effect of friction is:",["Always causes damage","Enables walking without slipping","Prevents all motion","Removes gravity"],1,"Friction helps walking.");
+addQ("Physics","Work, Energy and Power","Force 10 N moves object 4 m. Work done:",["2.5 J","14 J","40 J","400 J"],2,"10 × 4 = 40 J.");
+addQ("Physics","Pressure","Force 100 N on 2 m². Pressure:",["20 Pa","50 Pa","100 Pa","200 Pa"],1,"100/2 = 50 Pa.");
+addQ("Physics","Temperature and Its Measurement","27°C in kelvin is about:",["246 K","273 K","300 K","310 K"],2,"27 + 273 = 300 K.");
+addQ("Physics","Change of State","Solid directly to gas is:",["Condensation","Sublimation","Freezing","Melting"],1,"That is sublimation.");
+addQ("Physics","Gas Laws","Gas volume 300 cm³ at 300 K. At 600 K, constant pressure:",["150 cm³","300 cm³","450 cm³","600 cm³"],3,"Volume doubles with absolute temperature.");
+addQ("Physics","Heat Transfer","Heat transfer through a vacuum is by:",["Conduction","Convection","Radiation","All equally"],2,"Radiation needs no medium.");
+addQ("Physics","Waves","Frequency 5 Hz, wavelength 2 m. Speed:",["2.5 m/s","5 m/s","7 m/s","10 m/s"],3,"v = fλ = 10 m/s.");
+addQ("Physics","Waves","Longitudinal waves do not exhibit:",["Refraction","Polarization","Diffraction","Reflection"],1,"Polarization is for transverse waves.");
+addQ("Physics","Propagation of Sound Waves","Sound cannot travel through:",["Water","Steel","Air","Vacuum"],3,"Sound needs a material medium.");
+addQ("Physics","Characteristics of Sound Waves","Pitch depends mainly on:",["Frequency","Amplitude","Speed only","Distance"],0,"Frequency determines pitch.");
+addQ("Physics","Reflection of Light","Angle of incidence equals angle of:",["Refraction","Reflection","Deviation","Dispersion"],1,"Law of reflection.");
+addQ("Physics","Refraction of Light","Light from air into glass bends:",["Away from normal","Towards normal","Along surface","Back into air"],1,"Glass is optically denser.");
+addQ("Physics","Electromagnetic Spectrum","Highest frequency electromagnetic wave:",["Radio","Microwave","Visible light","Gamma ray"],3,"Gamma rays have highest frequency.");
+addQ("Physics","Electrostatics","Two like charges:",["Attract","Repel","Neutralise","Become magnetic"],1,"Like charges repel.");
+addQ("Physics","Capacitors","SI unit of capacitance:",["Ohm","Farad","Ampere","Tesla"],1,"Capacitance is in farads.");
+addQ("Physics","Current Electricity","4 Ω across 12 V. Current:",["2 A","3 A","4 A","48 A"],1,"I = V/R = 3 A.");
+addQ("Physics","Electrical Energy and Power","12 V, 2 A. Power:",["6 W","10 W","14 W","24 W"],3,"P = VI = 24 W.");
+addQ("Physics","Electromagnetic Induction","Induced EMF from changing magnetic flux is:",["Electrolysis","Electromagnetic induction","Static charging","Conduction"],1,"That is electromagnetic induction.");
+addQ("Physics","Elementary Modern Physics","Splitting a heavy nucleus is:",["Fusion","Fission","Ionisation","Reflection"],1,"That is nuclear fission.");
+addQ("Physics","Introductory Electronics","Device allowing current mainly one way:",["Resistor","Diode","Capacitor","Transformer"],1,"A diode conducts mainly one way.");
+addQ("Physics","Fibre Optics and Lasers","Optical fibres transmit light by:",["Diffraction","Total internal reflection","Polarisation only","Magnetic induction"],1,"By total internal reflection.");
+
+/* EXTRA QUESTIONS: added per subject and topic to expand the bank past 300 */
+function addGenerated(subject,topic,items,makeQ){
+ items.forEach((item,i)=>{
+  const parts=item.split("|"),a=parts[0],b=parts[1];
+  const ds=[1,2,3].map(k=>items[(i+k)%items.length].split("|")[1]);
+  let opts=[b].concat(ds);
+  const shift=i%4;
+  opts=opts.slice(shift).concat(opts.slice(0,shift));
+  addQ(subject,topic,makeQ(a),opts,opts.indexOf(b),a+": "+b+".");
+ });
 }
 
-);
-
-
-
-BANK.Biology.push(
-
-{
-    topic: "Classification of Living Things",
-    question: "A group of closely related organisms capable of interbreeding to produce fertile offspring are known as members of a:",
-    options: ["Kingdom", "Class", "Family", "Species"],
-    answer: 3,
-    explanation: "A species consists of organisms capable of interbreeding to produce fertile offspring."
-},
-
-{
-    topic: "Nutrition",
-    question: "Euglena specimens placed in a dark room for two weeks remained alive because they were able to:",
-    options: ["Carry out holozoic nutrition", "Carry out photosynthesis using carbon dioxide in pond water", "Adapt better to darkness than light", "Avoid overcrowding"],
-    answer: 0,
-    explanation: "Euglena can obtain food heterotrophically when light is unavailable."
-},
-
-{
-    topic: "Cell Biology",
-    question: "The cytoplasm is considered an important component of the cell because it:",
-    options: ["Regulates the amount of energy in the cell", "Suspends all cell organelles", "Is the outermost part of the cell", "Is solely responsible for cell division"],
-    answer: 1,
-    explanation: "The cytoplasm contains and suspends the cell organelles."
-},
-
-{
-    topic: "Cell Biology",
-    question: "Red blood cells burst after being placed in distilled water. This phenomenon is known as:",
-    options: ["Plasmolysis", "Diffusion", "Haemolysis", "Wilting"],
-    answer: 2,
-    explanation: "Haemolysis is the bursting of red blood cells due to water entering them."
-},
-
-{
-    topic: "Plant Responses",
-    question: "The curvature movement of plants in response to water is called:",
-    options: ["Hydrotropism", "Geotropism", "Phototropism", "Thigmotropism"],
-    answer: 0,
-    explanation: "Hydrotropism is plant growth in response to water."
-},
-
-{
-    topic: "Respiration",
-    question: "The overall reaction in glycolysis produces:",
-    options: ["Two molecules of pyruvic acid, hydrogen and ATP", "Two molecules of lactic acid and oxygen", "Carbon dioxide and water only", "Glucose and oxygen"],
-    answer: 0,
-    explanation: "Glycolysis breaks down glucose into two pyruvate molecules, producing a net gain of two ATP."
-},
-
-{
-    topic: "Support and Movement",
-    question: "The longest bone in the human body is the:",
-    options: ["Humerus", "Femur", "Scapula", "Tibia"],
-    answer: 1,
-    explanation: "The femur is the longest bone in the human body."
-},
-
-{
-    topic: "Support and Movement",
-    question: "Which of the following is NOT a skeletal material?",
-    options: ["Chitin", "Cartilage", "Bone", "Muscle"],
-    answer: 3,
-    explanation: "Muscle is responsible for movement, not a skeletal material."
-},
-
-{
-    topic: "Transport System",
-    question: "Blood flows slowly through capillaries mainly to:",
-    options: ["Allow their walls to remain thin", "Avoid high blood pressure", "Prevent dizziness", "Allow adequate time for exchange of materials"],
-    answer: 3,
-    explanation: "Slow flow allows sufficient time for exchange of substances between blood and tissues."
-},
-
-{
-    topic: "Excretion",
-    question: "Which group of organisms has kidneys as their excretory organs?",
-    options: ["Fishes, amphibians, birds and humans", "Fishes, amphibians, annelids and insects", "Fishes, reptiles, birds and tapeworms", "Fishes, protozoans, amphibians and humans"],
-    answer: 0,
-    explanation: "Vertebrates such as fishes, amphibians, birds and humans possess kidneys."
-},
-
-{
-    topic: "Transport System",
-    question: "Which of the following is NOT a characteristic of arteries?",
-    options: ["They possess valves at intervals throughout their length", "They have thick muscular and elastic walls", "They carry blood away from the heart", "They generally transport oxygenated blood except the pulmonary artery"],
-    answer: 0,
-    explanation: "Arteries generally do not have valves along their length."
-},
-
-{
-    topic: "Homeostasis",
-    question: "The regulation of body temperature in a lizard is described as:",
-    options: ["Homeostasis", "Homeothermy", "Poikilothermy", "Osmoregulation"],
-    answer: 2,
-    explanation: "Lizards are ectothermic animals whose body temperature varies with environmental temperature."
-},
-
-{
-    topic: "Homeostasis",
-    question: "Hospitals use saline solutions instead of pure water for drips mainly to:",
-    options: ["Preserve the blood", "Prevent contamination", "Maintain the composition of body fluids", "Increase the number of blood cells"],
-    answer: 2,
-    explanation: "Saline solutions help maintain the osmotic balance of body fluids."
-},
-
-{
-    topic: "Sense Organs",
-    question: "The part of the ear that contains sensory cells sensitive to sound vibrations is the:",
-    options: ["Cochlea", "Ampulla", "Tympanum", "Malleus"],
-    answer: 0,
-    explanation: "The cochlea contains sensory hair cells involved in hearing."
-},
-
-{
-    topic: "Sense Organs",
-    question: "Convex lenses correct long-sightedness by:",
-    options: ["Converging light rays before they enter the eye", "Diverging light rays before they enter the eye", "Reducing light intensity", "Increasing light intensity"],
-    answer: 0,
-    explanation: "Convex lenses converge light rays so that images focus correctly on the retina."
-},
-
-{
-    topic: "Reproduction in Plants",
-    question: "A seed of a flowering plant can best be described as:",
-    options: ["A radicle and plumule", "The developed ovule", "The embryo and endosperm", "A developed ovary"],
-    answer: 1,
-    explanation: "After fertilization, the ovule develops into a seed."
-},
-
-{
-    topic: "Ecology",
-    question: "Which process removes carbon dioxide from the atmosphere?",
-    options: ["Putrefaction", "Photosynthesis", "Volcanic eruption", "Burning fuels"],
-    answer: 1,
-    explanation: "Green plants absorb carbon dioxide during photosynthesis."
-},
-
-{
-    topic: "Ecology",
-    question: "Which cycle involves precipitation and transpiration?",
-    options: ["Water cycle", "Carbon cycle", "Nitrogen cycle", "Oxygen cycle"],
-    answer: 0,
-    explanation: "Precipitation and transpiration are processes in the water cycle."
-},
-
-{
-    topic: "Ecology",
-    question: "What is the critical limiting factor for plants below the photic zone in an aquatic ecosystem?",
-    options: ["Availability of nutrients", "Availability of water", "Intensity of light", "Carbon dioxide concentration"],
-    answer: 2,
-    explanation: "Light intensity decreases with depth and limits photosynthesis."
-},
-
-{
-    topic: "Ecological Management",
-    question: "Which instrument is used to estimate the number of plants in a habitat?",
-    options: ["Pooter", "Pitfall trap", "Quadrat", "Sweep net"],
-    answer: 2,
-    explanation: "A quadrat is used to estimate the abundance of plants in a sampled area."
-},
-
-{
-    topic: "Soil",
-    question: "Which statement is true about sandy soil?",
-    options: ["It has limited air space", "It is light and easy to dig", "It drains slowly", "It is heavy and poorly aerated"],
-    answer: 1,
-    explanation: "Sandy soil is generally light, well aerated and easy to work."
-},
-
-{
-    topic: "Ecology",
-    question: "Which of the following organisms is a primary consumer?",
-    options: ["Dog", "Sheep", "Grass", "Fungus"],
-    answer: 1,
-    explanation: "Sheep feed directly on producers such as grass."
-},
-
-{
-    topic: "Ecology",
-    question: "In the food chain P → Q → R → S → T, organism P is normally sustained by energy from:",
-    options: ["Sunlight", "Carbohydrates", "Green plants", "Mineral salts"],
-    answer: 0,
-    explanation: "Producers obtain energy from sunlight."
-},
-
-{
-    topic: "Ecology",
-    question: "In the food chain P → Q → R → S → T, organism R is normally a:",
-    options: ["Consumer feeding on S", "Primary consumer", "Producer and consumer", "Secondary consumer"],
-    answer: 3,
-    explanation: "If P is the producer and Q is the primary consumer, R is the secondary consumer."
-},
-
-{
-    topic: "Genetics",
-    question: "Which of the following diseases is NOT hereditary?",
-    options: ["Albinism", "Scabies", "Haemophilia", "Colour blindness"],
-    answer: 1,
-    explanation: "Scabies is an infectious skin condition caused by mites, not an inherited disease."
-},
-
-{
-    topic: "Reproduction in Plants",
-    question: "The immediate product of meiosis in flowering plants is the:",
-    options: ["Sporophyte", "Gametophyte", "Zygote", "Pollen grains"],
-    answer: 3,
-    explanation: "Meiosis in the anther produces microspores that develop into pollen grains."
-},
-
-{
-    topic: "Cell Biology",
-    question: "DNA in eukaryotic cells is mainly contained in the:",
-    options: ["Central vacuole", "Nucleus", "Lysosome", "Golgi body"],
-    answer: 1,
-    explanation: "Most eukaryotic DNA is located in the nucleus."
-},
-
-{
-    topic: "Genetics",
-    question: "In a cross between a carrier mother for haemophilia and a normal father, what percentage of all offspring would be expected to have haemophilia?",
-    options: ["0%", "25%", "50%", "75%"],
-    answer: 1,
-    explanation: "A carrier mother and unaffected father can produce affected sons; the expected proportion of all offspring is 25%."
-},
-
-{
-    topic: "Cell Division",
-    question: "Cytokinesis during mitosis ensures that:",
-    options: ["Each daughter cell gets the necessary organelles", "A complete set of genes is distributed into each daughter cell", "Daughter cells inherit new genetic combinations", "Worn-out organelles are excluded"],
-    answer: 0,
-    explanation: "Cytokinesis divides the cytoplasm and distributes organelles between daughter cells."
-},
-
-{
-    topic: "Animal Behaviour",
-    question: "An animal that is active during the day is described as:",
-    options: ["Nocturnal", "Diurnal", "Terrestrial", "Homoatomic"],
-    answer: 1,
-    explanation: "Diurnal animals are active during daylight."
-},
-
-{
-    topic: "Evolution",
-    question: "Which of the following is NOT commonly listed as direct evidence of evolution?",
-    options: ["Fossil records", "Comparative anatomy", "Mutation of genes", "Geographical distribution of organisms"],
-    answer: 2,
-    explanation: "Fossils, comparative anatomy and biogeography are commonly used as evidence of evolution. Mutation is a mechanism that produces genetic variation."
-},
-
-{
-    topic: "Genetics",
-    question: "DNA analysis is commonly used in forensic investigations because it can help to:",
-    options: ["Determine RNA structure", "Identify individuals", "Determine blood pressure", "Measure body temperature"],
-    answer: 1,
-    explanation: "DNA profiling can help establish an individual's identity."
-},
-
-{
-    topic: "Diseases and Immunity",
-    question: "A person who frequently swims in ponds and later experiences blood in the urine may have contracted:",
-    options: ["Schistosomiasis", "Onchocerciasis", "Poliomyelitis", "Salmonellosis"],
-    answer: 0,
-    explanation: "Urinary schistosomiasis can cause blood in the urine."
-}
-
-);
-
-
-
-BANK.Chemistry.push(
-
-{
-    topic: "Kinetic Theory of Matter",
-    question: "Which of the following statements about an ideal gas is correct?",
-    options: ["The average kinetic energy of a gas is directly proportional to its absolute temperature", "At constant temperature, volume increases as pressure increases", "Pressure is directly proportional to volume at constant temperature", "Temperature is independent of molecular motion"],
-    answer: 0,
-    explanation: "The average kinetic energy of gas molecules is directly proportional to absolute temperature."
-},
-
-{
-    topic: "Organic Chemistry",
-    question: "What are the correct IUPAC names for HCOOCH3 and HC≡CH respectively?",
-    options: ["Methyl methanoate and ethene", "Methanoic acid and ethyne", "Ethyl methanoate and ethyne", "Methyl methanoate and ethyne"],
-    answer: 3,
-    explanation: "HCOOCH3 is methyl methanoate, while HC≡CH is ethyne."
-},
-
-{
-    topic: "Organic Chemistry",
-    question: "Methane belongs to which homologous series?",
-    options: ["Alkenes", "Alcohols", "Esters", "Alkanes"],
-    answer: 3,
-    explanation: "Methane is the simplest member of the alkane series."
-},
-
-{
-    topic: "Chemical Bonding",
-    question: "Which types of bonds exist in crystalline ammonium chloride?",
-    options: ["Ionic and covalent", "Ionic and co-ordinate", "Ionic, covalent and co-ordinate", "Covalent, co-ordinate and metallic"],
-    answer: 2,
-    explanation: "Ammonium chloride contains ionic attraction between NH4+ and Cl−, and covalent and coordinate bonding within the ammonium ion."
-},
-
-{
-    topic: "Chemical Combination",
-    question: "When copper(II) sulphate pentahydrate is heated, its water of crystallization is removed. If 14.98 g of the hydrated salt and crucible are heated to give 13.54 g of crucible and residue, with an empty crucible mass of 10.00 g, how many water molecules are lost per formula unit? (CuSO4·5H2O: Cu=63.5, S=32, O=16, H=1)",
-    options: ["1", "2", "3", "4"],
-    answer: 3,
-    explanation: "Hydrated salt mass = 4.98 g; anhydrous salt mass = 3.54 g. The mass lost is 1.44 g. The mole ratio gives approximately four water molecules."
-},
-
-{
-    topic: "Periodic Table",
-    question: "Which properties generally increase from left to right across a period?",
-    options: ["Ionization energy and atomic radius", "Ionization energy, atomic radius and electronegativity", "Electronegativity and electron affinity", "Ionization energy, electronegativity and electron affinity"],
-    answer: 3,
-    explanation: "Ionization energy and electronegativity generally increase across a period. Electron affinity also generally becomes more favourable, with exceptions."
-},
-
-{
-    topic: "Atomic Structure",
-    question: "An element has atomic number 17. Which pair represents possible oxidation numbers of the element?",
-    options: ["−1 and +7", "−1 and +6", "−3 and +5", "−2 and +6"],
-    answer: 0,
-    explanation: "Atomic number 17 is chlorine, which commonly has oxidation states of −1 and +7."
-},
-
-{
-    topic: "Atomic Structure",
-    question: "How many valence electrons are present in phosphorus, atomic number 15?",
-    options: ["3", "5", "15", "31"],
-    answer: 1,
-    explanation: "Phosphorus has the electron arrangement 2,8,5, so it has five valence electrons."
-},
-
-{
-    topic: "Environmental Chemistry",
-    question: "Water supplied to towns is chlorinated mainly to remove:",
-    options: ["Bad odour", "Bacteria", "Temporary hardness", "Permanent hardness"],
-    answer: 1,
-    explanation: "Chlorination disinfects water by killing harmful microorganisms such as bacteria."
-}
-
-
-
-
-
-{
-    topic: "Waves",
-    question: "Longitudinal waves do not exhibit:",
-    options: ["Refraction", "Polarization", "Diffraction", "Reflection"],
-    answer: 1,
-    explanation: "Polarization is a property of transverse waves, not longitudinal waves."
-},
-
-{
-    topic: "Sound",
-    question: "Which device converts sound energy into electrical energy?",
-    options: ["The horn of a motor car", "The telephone earpiece", "A loudspeaker", "A microphone"],
-    answer: 3,
-    explanation: "A microphone converts sound waves into electrical signals."
-},
-
-{
-    topic: "Heat and Properties of Matter",
-    question: "A good calorimeter should have:",
-    options: ["Low specific heat capacity and low thermal conductivity", "High specific heat capacity and low thermal conductivity", "High specific heat capacity and high thermal conductivity", "Low specific heat capacity and high thermal conductivity"],
-    answer: 0,
-    explanation: "A calorimeter should absorb little heat itself and minimize heat exchange with its surroundings."
-},
-
-{
-    topic: "Electricity and Magnetism",
-    question: "Which of the following is most strongly deflected by a magnetic field?",
-    options: ["Beta particles", "Alpha particles", "Gamma rays", "X-rays"],
-    answer: 0,
-    explanation: "Beta particles have a relatively high charge-to-mass ratio and are strongly deflected."
-},
-
-{
-    topic: "Properties of Matter",
-    question: "The curved appearance of the water surface at the glass-water interface is mainly due to:",
-    options: ["Friction", "Surface tension", "Viscosity", "Evaporation"],
-    answer: 1,
-    explanation: "Surface tension contributes to the curved meniscus formed by water in glass."
-},
-
-{
-    topic: "Electricity and Magnetism",
-    question: "A dynamo primarily converts:",
-    options: ["Potential energy into kinetic energy", "Electrical energy into kinetic energy", "Mechanical energy into electrical energy", "Kinetic energy into potential energy"],
-    answer: 2,
-    explanation: "A dynamo uses electromagnetic induction to convert mechanical energy into electrical energy."
-},
-
-{
-    topic: "Electricity and Magnetism",
-    question: "A charged particle injected perpendicularly into an electric field follows a curved path. Which particle could it be?",
-    options: ["Gamma ray", "Proton", "Neutron", "Electron"],
-    answer: 3,
-    explanation: "An electron is charged and is deflected by an electric field. The direction of curvature depends on the field direction."
-},
-
-{
-    topic: "Electricity and Magnetism",
-    question: "A calibrated potentiometer is used to measure the e.m.f. of a cell because the:",
-    options: ["Internal resistance of a cell is small", "Potentiometer takes no current from the cell at balance", "Potentiometer has a linear scale", "Resistance of the potentiometer is less than that of a voltmeter"],
-    answer: 1,
-    explanation: "At the balance point, no current is drawn from the test cell, allowing its e.m.f. to be measured accurately."
-},
-
-{
-    topic: "Electricity and Magnetism",
-    question: "Which of the following quantities is a vector?",
-    options: ["Electric charge", "Electric potential difference", "Electric field", "Electrical capacitance"],
-    answer: 2,
-    explanation: "Electric field has both magnitude and direction."
-},
-
-{
-    topic: "Modern Physics",
-    question: "A photocell works on the principle of:",
-    options: ["The voltaic cell", "The photographic plate", "Emission of protons by incident electrons", "Emission of electrons by incident radiation"],
-    answer: 3,
-    explanation: "A photocell operates using the photoelectric effect."
-},
-
-{
-    topic: "Atomic Physics",
-    question: "When an atom loses or gains electrons, it becomes:",
-    options: ["An ion", "An electron", "A neutron", "A proton"],
-    answer: 0,
-    explanation: "An atom that gains or loses electrons becomes a charged particle called an ion."
-},
-
-{
-    topic: "Waves",
-    question: "Which property of waves is used in measuring the depth of the sea using echo sounding?",
-    options: ["Diffraction", "Reflection", "Refraction", "Interference"],
-    answer: 1,
-    explanation: "Echo sounding uses the reflection of sound waves from the seabed."
-},
-
-{
-    topic: "Nuclear Physics",
-    question: "Which of the following are produced during nuclear fusion?",
-    options: ["One heavy nucleus and neutrons", "Neutrons and protons only", "A heavier nucleus and energy", "Neutrons and energy"],
-    answer: 2,
-    explanation: "Fusion combines light nuclei to form a heavier nucleus and releases energy."
-},
-
-{
-    topic: "Heat and Properties of Matter",
-    question: "Two similar kettles contain equal masses of boiling water. One has a polished surface while the other is covered with soot. Which cools more quickly by radiation?",
-    options: ["Both cool at the same rate", "The polished kettle", "The kettle covered with soot", "Neither loses heat by radiation"],
-    answer: 2,
-    explanation: "A dull black surface is a better emitter of thermal radiation than a polished surface."
-},
-
-{
-    topic: "Light",
-    question: "A total eclipse of the Sun occurs when the:",
-    options: ["Moon is between the Sun and the Earth", "Sun is between the Moon and the Earth", "Earth is between the Moon and the Sun", "Ozone layer blocks sunlight"],
-    answer: 0,
-    explanation: "A solar eclipse occurs when the Moon comes between the Sun and Earth."
-},
-
-{
-    topic: "Light",
-    question: "Which pair of colours gives the widest separation in the visible spectrum?",
-    options: ["Green and yellow", "Red and violet", "Red and indigo", "Yellow and violet"],
-    answer: 1,
-    explanation: "Red and violet are at opposite ends of the visible spectrum."
-},
-
-{
-    topic: "Simple Harmonic Motion",
-    question: "Which pair of quantities is in phase for a body performing simple harmonic motion?",
-    options: ["Displacement and velocity", "Displacement and force", "Velocity and acceleration", "Force and acceleration"],
-    answer: 3,
-    explanation: "The restoring force is proportional to acceleration and acts in the same direction as acceleration."
-}
-
-);
-
-
-
-
-const STORAGE_KEY = "jambHubData_v3";
-
-function freshData(){
-return {
-history:[],
-tasks:[],
-completed:[],
-mockAttempts:{}
-};
-}
-
+/* ENGLISH: synonyms */
+addGenerated("English","Synonyms",
+"Abundant|Plentiful;Brief|Short;Candid|Frank;Diligent|Hardworking;Eager|Keen;Fragile|Delicate;Genuine|Real;Humble|Modest;Idle|Lazy;Jovial|Cheerful;Keen|Sharp;Lucid|Clear;Meticulous|Careful;Novel|New;Obvious|Clear to see;Precise|Exact;Quaint|Old-fashioned;Rapid|Fast;Scarce|Rare;Tranquil|Peaceful;Urgent|Pressing;Vivid|Bright;Wary|Cautious;Yield|Produce;Zealous|Enthusiastic;Ancient|Very old;Bold|Brave;Calm|Relaxed;Dense|Thick;Essential|Necessary;Famous|Well-known;Generous|Giving;Honest|Truthful;Immense|Huge;Joyful|Happy;Kind|Caring;Lazy|Idle;Mighty|Powerful;Neat|Tidy;Odd|Strange".split(";"),
+w=>"Choose the word nearest in meaning to '"+w+"'.");
+
+/* ENGLISH: antonyms */
+addGenerated("English","Antonyms",
+"Ancient|Modern;Brave|Cowardly;Create|Destroy;Deep|Shallow;Expand|Contract;Flexible|Rigid;Generous|Stingy;Hollow|Solid;Include|Exclude;Junior|Senior;Kind|Cruel;Local|Foreign;Major|Minor;Narrow|Wide;Obey|Disobey;Permanent|Temporary;Quick|Slow;Rigid|Flexible;Scarce|Abundant;Transparent|Opaque;Urban|Rural;Victory|Defeat;Weak|Strong;Young|Old;Accept|Reject;Arrive|Depart;Begin|End;Bright|Dull;Cheap|Expensive;Danger|Safety".split(";"),
+w=>"Choose the word opposite in meaning to '"+w+"'.");
+
+/* BIOLOGY: key terms */
+addGenerated("Biology","Living Organisms",
+"Photosynthesis|Making food using light energy;Respiration|Releasing energy from food;Excretion|Removal of metabolic waste;Nutrition|Obtaining and using food;Growth|Permanent increase in size and dry mass;Reproduction|Production of offspring;Sensitivity|Responding to stimuli;Movement|Change of position;Habitat|Place where an organism lives;Population|Group of same species in an area;Community|All populations in an area;Ecosystem|Living things and their environment;Producer|Organism that makes its own food;Consumer|Organism that feeds on others;Decomposer|Organism that breaks down dead matter;Predator|Animal that hunts other animals;Prey|Animal hunted by a predator;Parasite|Organism living on or in a host;Host|Organism a parasite lives on;Mutualism|Both organisms benefit;Commensalism|One benefits, other unaffected;Parasitism|One benefits, host is harmed;Chloroplast|Site of photosynthesis;Mitochondrion|Site of respiration;Nucleus|Controls cell activities;Ribosome|Site of protein synthesis;Vacuole|Stores cell sap;Cell membrane|Controls entry and exit of substances;Cytoplasm|Jelly-like substance in the cell;Gene|Unit of heredity;Allele|Alternative form of a gene;Genotype|Genetic makeup of an organism;Phenotype|Observable characteristics;Dominant|Allele expressed in heterozygote;Recessive|Allele hidden in heterozygote;Fossil|Preserved remains of past organisms;Adaptation|Feature aiding survival;Camouflage|Blending with surroundings;Migration|Seasonal movement of animals;Hibernation|Deep sleep in winter;Pollination|Transfer of pollen to stigma;Fertilisation|Fusion of gametes;Germination|Growth of a seed into a plant;Transpiration|Loss of water vapour from leaves;Diffusion|Movement from high to low concentration;Osmosis|Movement of water through a membrane;Enzyme|Biological catalyst;Hormone|Chemical messenger;Neuron|Nerve cell;Nephron|Filtering unit of the kidney".split(";"),
+w=>"Which best describes '"+w+"'?");
+
+/* CHEMISTRY: key terms */
+addGenerated("Chemistry","Atomic Structure and Bonding",
+"Proton|Positively charged particle;Neutron|Neutral particle in nucleus;Electron|Negatively charged particle;Atomic number|Number of protons;Mass number|Protons plus neutrons;Isotope|Same protons, different neutrons;Ion|Charged atom or group;Anion|Negatively charged ion;Cation|Positively charged ion;Molecule|Two or more atoms bonded;Compound|Elements chemically combined;Mixture|Substances not chemically combined;Element|Pure substance of one atom type;Acid|Produces hydrogen ions in solution;Base|Neutralises an acid;Alkali|Soluble base;Salt|Product of acid and base;Neutralisation|Acid reacting with base;Oxidation|Loss of electrons;Reduction|Gain of electrons;Catalyst|Speeds reaction, not used up;Electrolysis|Decomposition using electricity;Anode|Positive electrode in electrolysis;Cathode|Negative electrode in electrolysis;Exothermic|Releases heat;Endothermic|Absorbs heat;Saturated solution|Maximum solute dissolved;Solubility|Amount that dissolves at a temperature;Filtration|Separates insoluble solid from liquid;Distillation|Separates by boiling point;Chromatography|Separates by rate of movement;Crystallisation|Obtaining crystals from solution;Sublimation|Solid directly to gas;Alloy|Mixture containing a metal;Corrosion|Gradual deterioration of metal;Rusting|Iron reacting with oxygen and water;Alkane|Single carbon bonds;Alkene|Carbon-carbon double bond;Alkyne|Carbon-carbon triple bond;Alcohol|Contains hydroxyl group;Ester|Formed from alcohol and acid;Polymer|Large molecule of repeating units;Monomer|Small unit of a polymer;Hydrocarbon|Carbon and hydrogen only;Combustion|Burning in oxygen;Precipitate|Insoluble solid formed in solution;Indicator|Changes colour in acid or alkali;Titration|Measuring reacting volumes;Mole|6.02 x 10^23 particles;Molar mass|Mass of one mole".split(";"),
+w=>"Which best describes '"+w+"'?");
+
+/* PHYSICS: quantities, units and laws */
+addGenerated("Physics","Measurements and Units",
+"Force|Newton;Energy|Joule;Power|Watt;Pressure|Pascal;Current|Ampere;Voltage|Volt;Resistance|Ohm;Capacitance|Farad;Frequency|Hertz;Charge|Coulomb;Mass|Kilogram;Length|Metre;Time|Second;Temperature|Kelvin;Speed|Metre per second;Acceleration|Metre per second squared;Work|Force times distance;Kinetic energy|Half mass times velocity squared;Potential energy|Mass times gravity times height;Weight|Mass times gravity;Density|Mass divided by volume;Moment|Force times perpendicular distance;Ohm law|Voltage equals current times resistance;Wave speed|Frequency times wavelength;Refraction|Bending of light between media;Reflection|Bouncing of light off a surface;Dispersion|Splitting white light into colours;Diffraction|Spreading of waves through a gap;Interference|Waves combining;Echo|Reflected sound;Pitch|Determined by frequency;Loudness|Related to amplitude;Friction|Opposes relative motion;Upthrust|Upward force from a fluid;Conduction|Heat through a material;Convection|Heat by fluid movement;Radiation|Heat by electromagnetic waves;Magnet pole|Region of strongest field;Diode|Current mainly one direction;Transistor|Switching and amplification".split(";"),
+w=>"Which is correct for '"+w+"'?");
+
+/* PHYSICS: calculation questions */
+(function(){
+ const sets=[
+  ["Motion",[10,20,30,40,50],function(d){return{q:"A body travels "+d+" m in 5 s. Its average speed is:",ans:(d/5)+" m/s"};}],
+  ["Work, Energy and Power",[2,4,5,10,20],function(f){return{q:"A force of "+f+" N moves an object 3 m. Work done is:",ans:(f*3)+" J"};}],
+  ["Pressure",[50,100,150,200,250],function(f){return{q:"Force "+f+" N acts on 2 m². Pressure is:",ans:(f/2)+" Pa"};}],
+  ["Current Electricity",[6,12,18,24,30],function(v){return{q:"A 3 Ω resistor is across "+v+" V. Current is:",ans:(v/3)+" A"};}],
+  ["Electrical Energy and Power",[2,3,4,5,6],function(i){return{q:"A device at 10 V draws "+i+" A. Its power is:",ans:(10*i)+" W"};}],
+  ["Gravitational Field",[1,2,3,4,5],function(m){return{q:"Mass "+m+" kg, g = 10 m/s². Weight is:",ans:(m*10)+" N"};}]
+ ];
+ sets.forEach(function(set){
+  const topic=set[0],values=set[1],make=set[2];
+  values.forEach(function(v,i){
+   const item=make(v);
+   const num=parseFloat(item.ans),unit=item.ans.replace(/[0-9.]/g,"").trim();
+   let opts=[num,num+2,num*2,Math.max(1,num-1)].map(n=>n+" "+unit);
+   const shift=i%4;
+   opts=opts.slice(shift).concat(opts.slice(0,shift));
+   addQ("Physics",topic,item.q,opts,opts.indexOf(item.ans),"Answer: "+item.ans+".");
+  });
+ });
+})();
+
+/* DATA */
+const STORAGE_KEY="jambHubData_v3";
+function freshData(){return{history:[],tasks:[],completed:[],completedTopics:[],mockAttempts:{}};}
 function loadData(){
-try{
-const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-if(!saved || typeof saved !== "object") return freshData();
-
-return {
-history:Array.isArray(saved.history)?saved.history:[],
-tasks:Array.isArray(saved.tasks)?saved.tasks:[],
-completed:Array.isArray(saved.completed)?saved.completed:[],
-mockAttempts:saved.mockAttempts && typeof saved.mockAttempts==="object"?saved.mockAttempts:{}
-};
-
-}catch(error){
-return freshData();
+ try{
+  const s=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(!s||typeof s!=="object")return freshData();
+  const d=freshData();
+  d.history=Array.isArray(s.history)?s.history:[];
+  d.tasks=Array.isArray(s.tasks)?s.tasks:[];
+  d.completed=Array.isArray(s.completed)?s.completed:[];
+  d.completedTopics=Array.isArray(s.completedTopics)?s.completedTopics:[];
+  d.mockAttempts=s.mockAttempts&&typeof s.mockAttempts==="object"?s.mockAttempts:{};
+  if(!d.completedTopics.length&&d.completed.length){
+   d.completedTopics=d.completed.map(k=>{const p=k.split("|");return{subject:p[0],topic:p.slice(1).join("|")};});
+  }
+  return d;
+ }catch(e){return freshData();}
 }
-}
-
-let appData = loadData();
-
+let appData=loadData();
 function saveData(){
-localStorage.setItem(STORAGE_KEY,JSON.stringify(appData));
+ appData.completed=appData.completedTopics.map(x=>x.subject+"|"+x.topic);
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(appData));
 }
 
-/* =========================================
-   GENERAL HELPERS
-========================================= */
-
-function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,function(char){
-return {
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-}[char];
-});
+/* HELPERS */
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function shuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+function normalizeQuestion(q,subject){
+ const text=q.q||q.question||q.text||"Question unavailable.";
+ const opts=q.o||q.options||[];
+ const ans=typeof q.a==="number"?q.a:(typeof q.answer==="number"?q.answer:-1);
+ const exp=q.e||q.explanation||q.explain||"Review this topic in your study notes.";
+ return{subject:subject||q.subject,topic:q.topic||"General",q:text,o:opts,a:ans,e:exp,question:text,options:opts,answer:ans,explanation:exp};
 }
-
-function shuffle(array){
-const result = array.slice();
-
-for(let i=result.length-1;i>0;i--){
-const j=Math.floor(Math.random()*(i+1));
-[result[i],result[j]]=[result[j],result[i]];
-}
-
-return result;
-}
-
 function allTopics(subject){
-const syllabus = SYLLABUS[subject] || [];
-const notes = Object.keys(NOTES[subject] || {});
-const questions = (BANK[subject] || []).map(q=>q.topic);
-
-return [...new Set([...syllabus,...notes,...questions])];
+ return[...new Set([...(SYLLABUS[subject]||[]),...Object.keys(NOTES[subject]||{}),...(BANK[subject]||[]).map(q=>q.topic)])];
 }
-
-function countQuestions(subject,topic){
-return (BANK[subject] || []).filter(q=>!topic || topic==="All Topics" || q.topic===topic).length;
-}
-
 function getQuestionBank(subject){
-if(subject==="All Subjects"){
-return SUBJECTS.flatMap(s=>
-(BANK[s] || []).map(q=>({...q,subject:s}))
-);
+ if(subject==="All Subjects")return SUBJECTS.flatMap(s=>(BANK[s]||[]).map(q=>normalizeQuestion(q,s)));
+ return(BANK[subject]||[]).map(q=>normalizeQuestion(q,subject));
 }
-
-return (BANK[subject] || []).map(q=>({...q,subject}));
+function getAllBankQuestions(){return getQuestionBank("All Subjects");}
+function countQuestions(subject,topic){
+ return(BANK[subject]||[]).filter(q=>!topic||topic==="All Topics"||q.topic===topic).length;
 }
-
 function showPage(page){
-document.querySelectorAll(".page").forEach(section=>{
-section.classList.toggle("active",section.id===page);
-});
-
-document.querySelectorAll("#nav button").forEach(button=>{
-button.classList.toggle("active",button.dataset.page===page);
-});
-
-if(page==="home") updateHome();
-if(page==="planner") renderTasks();
-if(page==="progress") renderProgress();
-if(page==="analytics") renderAnalytics();
-if(page==="cbt") updateMockAvailability();
+ document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active",s.id===page));
+ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(page==="home")updateHome();
+ if(page==="planner")renderTasks();
+ if(page==="progress")renderProgress();
+ if(page==="analytics")renderAnalytics();
+ if(page==="cbt")updateMockAvailability();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
+document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
-document.querySelectorAll("#nav button").forEach(button=>{
-button.addEventListener("click",()=>showPage(button.dataset.page));
-});
-
-
-
+/* SELECTORS */
 function fillSubjectSelectors(){
-const selectors = [
-document.getElementById("pSubject"),
-document.getElementById("nSubject"),
-document.getElementById("taskSubject")
-];
-
-selectors.forEach(select=>{
-if(!select) return;
-
-select.innerHTML=SUBJECTS.map(subject=>
-`<option value="${escapeHTML(subject)}">${escapeHTML(subject)}</option>`
-).join("");
-});
-
-document.getElementById("pSubject").insertAdjacentHTML(
-"afterbegin",
-'<option value="All Subjects">All Subjects</option>'
-);
-
-document.getElementById("pSubject").value="English";
-
-document.getElementById("nSubject").value="English";
-document.getElementById("taskSubject").value="English";
-
-updatePracticeTopics();
-updateNoteTopics();
+ ["pSubject","nSubject","taskSubject"].forEach(id=>{
+  document.getElementById(id).innerHTML=SUBJECTS.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("");
+ });
+ document.getElementById("pSubject").insertAdjacentHTML("afterbegin",'<option value="All Subjects">All Subjects</option>');
+ document.getElementById("pSubject").value="English";
+ document.getElementById("nSubject").value="English";
+ document.getElementById("taskSubject").value="English";
+ updatePracticeTopics();updateNoteTopics();
 }
-
 function updatePracticeTopics(){
-const subject=document.getElementById("pSubject").value;
-const select=document.getElementById("pTopic");
-
-const topics=subject==="All Subjects"
-?["All Topics"]
-:allTopics(subject);
-
-select.innerHTML=
-'<option value="All Topics">All Topics</option>'+
-topics.map(topic=>
-`<option value="${escapeHTML(topic)}">${escapeHTML(topic)}</option>`
-).join("");
-
-updateTopicQuestionCount();
+ const subject=document.getElementById("pSubject").value;
+ const topics=subject==="All Subjects"?[]:allTopics(subject);
+ document.getElementById("pTopic").innerHTML='<option value="All Topics">All Topics</option>'+
+  topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
+ updateTopicQuestionCount();
 }
-
 function updateTopicQuestionCount(){
-const subject=document.getElementById("pSubject").value;
-const topic=document.getElementById("pTopic").value;
-
-let count=0;
-
-if(subject==="All Subjects"){
-count=SUBJECTS.reduce((total,s)=>total+countQuestions(s),0);
-}else{
-count=countQuestions(subject,topic);
+ const subject=document.getElementById("pSubject").value;
+ const topic=document.getElementById("pTopic").value;
+ const count=subject==="All Subjects"
+  ?SUBJECTS.reduce((n,s)=>n+countQuestions(s),0)
+  :countQuestions(subject,topic);
+ document.getElementById("topicQuestionCount").textContent=count+" question"+(count===1?"":"s")+" currently available in this selection.";
 }
-
-document.getElementById("topicQuestionCount").textContent=
-`${count} question${count===1?"":"s"} currently available in this selection.`;
-}
-
 function updateNoteTopics(){
-const subject=document.getElementById("nSubject").value;
-const select=document.getElementById("nTopic");
-const topics=allTopics(subject);
-
-select.innerHTML=topics.map(topic=>
-`<option value="${escapeHTML(topic)}">${escapeHTML(topic)}</option>`
-).join("");
-
-renderNote();
+ const subject=document.getElementById("nSubject").value;
+ document.getElementById("nTopic").innerHTML=allTopics(subject)
+  .map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
+ renderNote();
 }
-
 document.getElementById("pSubject").addEventListener("change",updatePracticeTopics);
 document.getElementById("pTopic").addEventListener("change",updateTopicQuestionCount);
 document.getElementById("nSubject").addEventListener("change",updateNoteTopics);
 document.getElementById("nTopic").addEventListener("change",renderNote);
 
-/* =========================================
-   NOTES PAGE
-========================================= */
-
+/* NOTES */
+function topicIsCompleted(subject,topic){
+ return appData.completedTopics.some(x=>x.subject===subject&&x.topic===topic);
+}
 function renderNote(){
-const subject=document.getElementById("nSubject").value;
-const topic=document.getElementById("nTopic").value;
-
-const content=NOTES[subject]?.[topic];
-
-const area=document.getElementById("noteContent");
-
-if(content){
-area.innerHTML=content;
-}else{
-area.innerHTML=`
-<h3>${escapeHTML(topic)}</h3>
-<p>This topic is included in the JAMB study syllabus.</p>
-<p class="muted">Detailed notes for this topic have not yet been added. Use your recommended textbook and the official JAMB syllabus to guide your revision.</p>
-`;
+ const subject=document.getElementById("nSubject").value;
+ const topic=document.getElementById("nTopic").value;
+ const content=NOTES[subject]&&NOTES[subject][topic];
+ document.getElementById("noteContent").innerHTML=content||(
+  "<h3>"+esc(topic)+"</h3><p>This topic is included in the JAMB study syllabus.</p>"+
+  "<p class='muted'>Detailed notes for this topic have not yet been added. Use your recommended textbook and the official JAMB syllabus to guide your revision, then practise questions on this topic.</p>");
+ document.getElementById("completeBtn").textContent=
+  topicIsCompleted(subject,topic)?"Mark as not completed":"Mark topic as completed";
 }
-
-const key=subject+"|"+topic;
-
-document.getElementById("completeBtn").textContent=
-appData.completed.includes(key)
-?"Mark as not completed"
-:"Mark topic as completed";
-}
-
 function markTopicComplete(){
-const subject=document.getElementById("nSubject").value;
-const topic=document.getElementById("nTopic").value;
-const key=subject+"|"+topic;
-
-if(appData.completed.includes(key)){
-appData.completed=appData.completed.filter(item=>item!==key);
-}else{
-appData.completed.push(key);
+ const subject=document.getElementById("nSubject").value;
+ const topic=document.getElementById("nTopic").value;
+ if(topicIsCompleted(subject,topic)){
+  appData.completedTopics=appData.completedTopics.filter(x=>!(x.subject===subject&&x.topic===topic));
+ }else{
+  appData.completedTopics.push({subject,topic});
+ }
+ saveData();renderNote();renderProgress();updateHome();
 }
 
-saveData();
-renderNote();
-renderProgress();
-updateHome();
+/* PRACTICE */
+let practiceQuestions=[],practiceAnswers=[],practiceChecked=[],practiceIndex=0,practiceStarted=false;
+let practiceTimeLeft=0,practiceTimerInterval=null;
+function startPracticeTimer(){
+ clearInterval(practiceTimerInterval);
+ const mins=Number(document.getElementById("pTime").value)||10;
+ practiceTimeLeft=Math.max(1,mins)*60;
+ updatePracticeTimerDisplay();
+ practiceTimerInterval=setInterval(()=>{
+  practiceTimeLeft--;
+  updatePracticeTimerDisplay();
+  if(practiceTimeLeft<=0){
+   clearInterval(practiceTimerInterval);
+   alert("Time is up! Your practice will be submitted now.");
+   finishPractice(true);
+  }
+ },1000);
 }
-
-/* =========================================
-   PRACTICE SYSTEM
-========================================= */
-
-let practiceQuestions=[];
-let practiceAnswers=[];
-let practiceChecked=[];
-let practiceIndex=0;
-let practiceStarted=false;
-
+function updatePracticeTimerDisplay(){
+ const t=Math.max(0,practiceTimeLeft);
+ const m=Math.floor(t/60),s=t%60;
+ const el=document.getElementById("practiceTimer");
+ el.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+ el.style.color=t<=60?"var(--bad)":"var(--accent2)";
+}
+function stopPracticeTimer(){clearInterval(practiceTimerInterval);}
 function startPractice(){
-const subject=document.getElementById("pSubject").value;
-const topic=document.getElementById("pTopic").value;
-const amount=document.getElementById("pAmount").value;
-
-let questions=getQuestionBank(subject);
-
-if(topic!=="All Topics"){
-questions=questions.filter(q=>q.topic===topic);
+ const subject=document.getElementById("pSubject").value;
+ const topic=document.getElementById("pTopic").value;
+ const amount=document.getElementById("pAmount").value;
+ let qs=getQuestionBank(subject);
+ if(topic!=="All Topics")qs=qs.filter(q=>q.topic===topic);
+ if(!qs.length){alert("There are currently no questions in this selection. Choose another topic or subject.");return;}
+ qs=shuffle(qs);
+ if(amount!=="all")qs=qs.slice(0,Number(amount));
+ beginPractice(qs);
 }
-
-if(!questions.length){
-alert("There are currently no questions in this selection. Choose another topic or subject.");
-return;
+function startMixedPractice(){
+ const qs=shuffle(getAllBankQuestions()).slice(0,20);
+ if(!qs.length){alert("No questions are currently available.");return;}
+ beginPractice(qs);
 }
-
-questions=shuffle(questions);
-
-if(amount!=="all"){
-questions=questions.slice(0,Number(amount));
+function beginPractice(qs){
+ practiceQuestions=qs;
+ practiceAnswers=new Array(qs.length).fill(null);
+ practiceChecked=new Array(qs.length).fill(false);
+ practiceIndex=0;practiceStarted=true;
+ document.getElementById("quizArea").hidden=false;
+ document.getElementById("resultArea").hidden=true;
+ renderPracticeQuestion();
+ startPracticeTimer();
+ document.getElementById("quizArea").scrollIntoView({behavior:"smooth"});
 }
-
-beginPractice(questions);
-}
-
-function startMock(){
-const questions=shuffle(getQuestionBank("All Subjects")).slice(0,20);
-
-if(!questions.length){
-alert("No questions are currently available.");
-return;
-}
-
-beginPractice(questions);
-}
-
-function beginPractice(questions){
-practiceQuestions=questions;
-practiceAnswers=new Array(questions.length).fill(null);
-practiceChecked=new Array(questions.length).fill(false);
-practiceIndex=0;
-practiceStarted=true;
-
-document.getElementById("quizArea").hidden=false;
-document.getElementById("resultArea").hidden=true;
-
-renderPracticeQuestion();
-
-document.getElementById("quizArea").scrollIntoView({
-behavior:"smooth",
-block:"start"
-});
-}
-
 function renderPracticeQuestion(){
-if(!practiceQuestions.length) return;
-
-const question=practiceQuestions[practiceIndex];
-
-document.getElementById("qCounter").textContent=
-`Question ${practiceIndex+1} of ${practiceQuestions.length}`;
-
-document.getElementById("qSubject").textContent=
-question.subject;
-
-document.getElementById("qTopic").textContent=
-question.topic;
-
-document.getElementById("qText").textContent=
-question.q;
-
-document.getElementById("quizProgress").style.width=
-((practiceIndex+1)/practiceQuestions.length*100)+"%";
-
-document.getElementById("prevBtn").disabled=
-practiceIndex===0;
-
-const options=document.getElementById("qOptions");
-
-options.innerHTML=question.o.map((option,index)=>`
-<button class="option ${practiceAnswers[practiceIndex]===index?"selected":""}"
-onclick="selectPracticeAnswer(${index})">
-${String.fromCharCode(65+index)}. ${escapeHTML(option)}
-</button>
-`).join("");
-
-const feedback=document.getElementById("feedback");
-
-if(practiceChecked[practiceIndex]){
-const correct=practiceAnswers[practiceIndex]===question.a;
-
-feedback.className="feedback "+(correct?"correct":"incorrect");
-
-feedback.innerHTML=`
-<strong>${correct?"Correct!":"Not quite."}</strong>
-<p>Correct answer: ${String.fromCharCode(65+question.a)}. ${escapeHTML(question.o[question.a])}</p>
-<p>${escapeHTML(question.e)}</p>
-`;
-}else{
-feedback.className="";
-feedback.innerHTML="";
+ if(!practiceQuestions.length)return;
+ const q=practiceQuestions[practiceIndex];
+ document.getElementById("qCounter").textContent="Question "+(practiceIndex+1)+" of "+practiceQuestions.length;
+ document.getElementById("qSubject").textContent=q.subject;
+ document.getElementById("qTopic").textContent=q.topic;
+ document.getElementById("qText").textContent=q.q;
+ document.getElementById("quizProgress").style.width=((practiceIndex+1)/practiceQuestions.length*100)+"%";
+ document.getElementById("prevBtn").disabled=practiceIndex===0;
+ document.getElementById("qOptions").innerHTML=q.o.map((opt,i)=>
+  `<button class="option ${practiceAnswers[practiceIndex]===i?"selected":""}" onclick="selectPracticeAnswer(${i})">${String.fromCharCode(65+i)}. ${esc(opt)}</button>`
+ ).join("");
+ const fb=document.getElementById("feedback");
+ if(practiceChecked[practiceIndex]){
+  const ok=practiceAnswers[practiceIndex]===q.a;
+  fb.className="feedback "+(ok?"correct":"incorrect");
+  fb.innerHTML="<strong>"+(ok?"Correct!":"Not quite.")+"</strong><p>Correct answer: "+
+   String.fromCharCode(65+q.a)+". "+esc(q.o[q.a])+"</p><p>"+esc(q.e)+"</p>";
+ }else{fb.className="";fb.innerHTML="";}
 }
-}
-
-function selectPracticeAnswer(index){
-practiceAnswers[practiceIndex]=index;
-renderPracticeQuestion();
-}
-
+function selectPracticeAnswer(i){practiceAnswers[practiceIndex]=i;renderPracticeQuestion();}
 function checkCurrent(){
-const question=practiceQuestions[practiceIndex];
-
-if(practiceAnswers[practiceIndex]===null){
-alert("Please select an answer first.");
-return;
+ if(practiceAnswers[practiceIndex]===null){alert("Please select an answer first.");return;}
+ practiceChecked[practiceIndex]=true;renderPracticeQuestion();
+}
+function moveQuestion(dir){
+ const next=practiceIndex+dir;
+ if(next<0||next>=practiceQuestions.length)return;
+ practiceIndex=next;renderPracticeQuestion();
+}
+function finishPractice(timeExpired){
+ if(!practiceStarted||!practiceQuestions.length)return;
+ const answered=practiceAnswers.filter(a=>a!==null).length;
+ if(!answered&&!timeExpired){alert("You have not answered any questions yet.");return;}
+ stopPracticeTimer();
+ const correct=practiceQuestions.reduce((n,q,i)=>n+(practiceAnswers[i]===q.a?1:0),0);
+ const score=Math.round(correct/practiceQuestions.length*100);
+ appData.history.push({date:new Date().toISOString(),subject:"Practice",total:practiceQuestions.length,answered,correct,score});
+ saveData();
+ const result=document.getElementById("resultArea");
+ result.hidden=false;
+ result.innerHTML="<h3>Practice completed</h3><div class='stat'>"+score+"%</div>"+
+  "<p>You scored "+correct+" out of "+practiceQuestions.length+".</p>"+
+  "<p class='muted'>Answered: "+answered+" | Unanswered: "+(practiceQuestions.length-answered)+"</p><hr><h3>Answer review</h3>"+
+  practiceQuestions.map((q,i)=>{
+   const ua=practiceAnswers[i],ok=ua===q.a;
+   return "<div class='card'><p class='pill'>"+esc(q.subject)+"</p><p class='pill'>"+esc(q.topic)+"</p>"+
+    "<p><b>"+(i+1)+". "+esc(q.q)+"</b></p>"+
+    "<p>Your answer: "+(ua===null?"Not answered":esc(q.o[ua]))+"</p>"+
+    "<p>Correct answer: <b>"+esc(q.o[q.a])+"</b></p>"+
+    "<p class='feedback "+(ok?"correct":"incorrect")+"'>"+(ok?"Correct":"Incorrect")+" — "+esc(q.e)+"</p></div>";
+  }).join("")+
+  "<button onclick=\"showPage('home')\">Return home</button>";
+ document.getElementById("quizArea").hidden=true;
+ practiceStarted=false;
+ updateHome();renderAnalytics();
+ result.scrollIntoView({behavior:"smooth"});
 }
 
-practiceChecked[practiceIndex]=true;
-renderPracticeQuestion();
+/* CBT */
+let cbtQuestions=[],cbtCurrentIndex=0,cbtAnswers={},cbtTimeLeft=0,cbtTimerInterval=null,cbtStarted=false;
+const CBT_DURATION=120*60; 
+function dateKey(){
+ const n=new Date();
+ return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
+}
+function updateMockAvailability(){
+ const attempted=!!appData.mockAttempts[dateKey()];
+ document.getElementById("mockStatusTitle").textContent=
+  attempted?"Today's attempt completed":"Your mock exam is available!";
+ document.getElementById("mockStatusText").textContent=
+  attempted?"You have already completed today's mock exam. Come back tomorrow.":
+  "You can take today's CBT mock exam.";
+ const btn=document.getElementById("mockStartBtn");
+ btn.disabled=attempted;
+ btn.textContent=attempted?"Attempt completed":"Start CBT mock";
+ document.getElementById("mockAttemptInfo").textContent=
+  "Completed mock attempts: "+Object.keys(appData.mockAttempts).length;
+ document.getElementById("mockBankCount").textContent=getAllBankQuestions().length;
+}
+function startScheduledMock(){
+ if(appData.mockAttempts[dateKey()]){alert("You have already completed today's mock exam.");return;}
+ const quotas={English:60,Biology:40,Chemistry:40,Physics:40};
+ cbtQuestions=[];
+ SUBJECTS.forEach(subject=>{
+  const pool=shuffle(getQuestionBank(subject));
+  cbtQuestions=cbtQuestions.concat(pool.slice(0,quotas[subject]));
+ });
+ if(!cbtQuestions.length){alert("No questions are currently available.");return;}
+ cbtAnswers={};cbtCurrentIndex=0;cbtTimeLeft=CBT_DURATION;cbtStarted=true;
+ document.getElementById("mockAccessCard").hidden=true;
+ document.getElementById("cbtExamArea").hidden=false;
+ document.getElementById("cbtResult").hidden=true;
+ document.getElementById("cbtResult").innerHTML="";
+ renderCBTQuestion();renderCBTPalette();startCBTTimer();
+}
+function cbtSubjectRanges(){
+ const ranges={};
+ cbtQuestions.forEach((q,i)=>{
+  if(!ranges[q.subject])ranges[q.subject]={start:i,end:i,total:0,answered:0};
+  ranges[q.subject].end=i;
+  ranges[q.subject].total++;
+  if(cbtAnswers[i]!==undefined)ranges[q.subject].answered++;
+ });
+ return ranges;
+}
+function renderCBTSubjectTabs(){
+ const ranges=cbtSubjectRanges();
+ const current=cbtQuestions[cbtCurrentIndex].subject;
+ document.getElementById("cbtSubjectTabs").innerHTML=SUBJECTS
+  .filter(s=>ranges[s])
+  .map(s=>{
+   const r=ranges[s];
+   const done=r.answered===r.total;
+   return `<button class="${s===current?"":done?"success":"secondary"}" onclick="jumpCBT(${r.start})">${s} (${r.answered}/${r.total})</button>`;
+  }).join("");
+}
+function renderCBTQuestion(){
+ if(!cbtQuestions.length)return;
+ const q=cbtQuestions[cbtCurrentIndex];
+ document.getElementById("cbtCounter").textContent="Question "+(cbtCurrentIndex+1)+" of "+cbtQuestions.length;
+ document.getElementById("cbtSubject").textContent=q.subject+" • "+q.topic;
+ document.getElementById("cbtQuestion").textContent=q.q;
+ document.getElementById("cbtProgress").style.width=((cbtCurrentIndex+1)/cbtQuestions.length*100)+"%";
+ document.getElementById("cbtOptions").innerHTML=q.o.map((opt,i)=>
+  `<button class="option ${cbtAnswers[cbtCurrentIndex]===i?"selected":""}" onclick="selectCBTAnswer(${i})">${String.fromCharCode(65+i)}. ${esc(opt)}</button>`
+ ).join("");
+ document.getElementById("cbtPrev").disabled=cbtCurrentIndex===0;
+ document.getElementById("cbtNext").textContent=
+  cbtCurrentIndex===cbtQuestions.length-1?"Submit exam":"Next";
+ renderCBTSubjectTabs();
+}
+function selectCBTAnswer(i){cbtAnswers[cbtCurrentIndex]=i;renderCBTQuestion();renderCBTPalette();}
+function renderCBTPalette(){
+ document.getElementById("cbtPalette").innerHTML=cbtQuestions.map((q,i)=>
+  `<button class="${cbtAnswers[i]!==undefined?"done":""} ${i===cbtCurrentIndex?"current":""}" onclick="jumpCBT(${i})">${i+1}</button>`
+ ).join("");
+}
+function jumpCBT(i){cbtCurrentIndex=i;renderCBTQuestion();renderCBTPalette();}
+function moveCBTQuestion(dir){
+ if(!cbtStarted)return;
+ if(dir===1&&cbtCurrentIndex===cbtQuestions.length-1){finishCBTExam(false);return;}
+ const next=cbtCurrentIndex+dir;
+ if(next<0||next>=cbtQuestions.length)return;
+ cbtCurrentIndex=next;renderCBTQuestion();renderCBTPalette();
+}
+function startCBTTimer(){
+ clearInterval(cbtTimerInterval);updateCBTTimerDisplay();
+ cbtTimerInterval=setInterval(()=>{
+  cbtTimeLeft--;updateCBTTimerDisplay();
+  if(cbtTimeLeft<=0){clearInterval(cbtTimerInterval);finishCBTExam(true);}
+ },1000);
+}
+function updateCBTTimerDisplay(){
+ const t=Math.max(0,cbtTimeLeft);
+ const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;
+ document.getElementById("mockTimer").textContent=
+  [h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
+}
+function finishCBTExam(timeExpired){
+ if(!cbtStarted)return;
+ const answered=Object.keys(cbtAnswers).length;
+ if(!timeExpired&&!confirm("You have "+(cbtQuestions.length-answered)+" unanswered question(s).\n\nSubmit your exam now?"))return;
+ clearInterval(cbtTimerInterval);cbtStarted=false;
+ const correct=cbtQuestions.reduce((n,q,i)=>n+(cbtAnswers[i]===q.a?1:0),0);
+ const total=cbtQuestions.length;
+ const score=Math.round(correct/total*100);
+ appData.history.push({subject:"CBT Mock",date:new Date().toISOString(),total,answered,correct,score});
+ appData.mockAttempts[dateKey()]=true;
+ saveData();
+ document.getElementById("cbtExamArea").hidden=true;
+ const result=document.getElementById("cbtResult");
+ result.hidden=false;
+ result.innerHTML="<h2>Mock Exam Completed!</h2><div class='stat'>"+score+"%</div>"+
+  "<p>You answered "+answered+" out of "+total+" questions.</p>"+
+  "<p>Correct answers: "+correct+"</p><p>Incorrect or unanswered: "+(total-correct)+"</p>"+
+  (timeExpired?"<p>Time is up. Your exam was submitted automatically.</p>":"")+
+  "<div class='actions'><button onclick='reviewCBTAnswers()'>Review Answers</button>"+
+  "<button class='secondary' onclick='closeCBTResult()'>Close Result</button></div>";
+ updateHome();renderProgress();renderAnalytics();updateMockAvailability();
+}
+function reviewCBTAnswers(){
+ const result=document.getElementById("cbtResult");
+ result.innerHTML="<h2>Mock Exam Review</h2>"+
+  cbtQuestions.map((q,i)=>{
+   const ua=cbtAnswers[i];
+   return "<div class='card'><h3>Question "+(i+1)+"</h3>"+
+    "<p class='pill'>"+esc(q.subject)+"</p><p class='pill'>"+esc(q.topic)+"</p>"+
+    "<p>"+esc(q.q)+"</p>"+
+    "<p>Your answer: <strong>"+(ua===undefined?"Not answered":esc(q.o[ua]))+"</strong></p>"+
+    "<p>Correct answer: <strong>"+esc(q.o[q.a])+"</strong></p>"+
+    "<p>"+esc(q.e)+"</p></div>";
+  }).join("")+
+  "<button onclick='closeCBTResult()'>Close Review</button>";
+ result.scrollIntoView({behavior:"smooth"});
+}
+function closeCBTResult(){
+ document.getElementById("cbtResult").hidden=true;
+ document.getElementById("cbtResult").innerHTML="";
+ document.getElementById("mockAccessCard").hidden=false;
+ document.getElementById("cbtExamArea").hidden=true;
+ updateMockAvailability();
 }
 
-function moveQuestion(direction){
-const next=practiceIndex+direction;
-
-if(next<0 || next>=practiceQuestions.length) return;
-
-practiceIndex=next;
-renderPracticeQuestion();
+/* PLANNER */
+function renderTasks(){
+ const list=document.getElementById("taskList");
+ if(!appData.tasks.length){
+  list.innerHTML="<div class='card'><p class='muted'>You have no study tasks yet. Add one above.</p></div>";
+  return;
+ }
+ const sorted=appData.tasks.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+ list.innerHTML=sorted.map(t=>
+  "<div class='card'><h3>"+(t.completed?"<s>":"")+esc(t.title)+(t.completed?"</s>":"")+"</h3>"+
+  "<p class='muted'>"+esc(t.subject||"General")+"</p>"+
+  "<p class='small muted'>"+esc(t.date||"No date selected")+"</p>"+
+  "<div class='actions'><button class='secondary' onclick=\"toggleTask('"+t.id+"')\">"+(t.completed?"Undo":"Complete")+"</button>"+
+  "<button class='danger' onclick=\"deleteTask('"+t.id+"')\">Delete</button></div></div>"
+ ).join("");
 }
-
-function skipQuestion(){
-moveQuestion(1);
+function addTask(){
+ const input=document.getElementById("taskInput");
+ const title=input.value.trim();
+ if(!title){alert("Please enter a study task.");return;}
+ appData.tasks.push({
+  id:Date.now().toString(),title,
+  subject:document.getElementById("taskSubject").value,
+  date:document.getElementById("taskDate").value,
+  completed:false
+ });
+ saveData();input.value="";document.getElementById("taskDate").value="";
+ renderTasks();updateHome();
 }
-
-function finishPractice(){
-if(!practiceStarted || !practiceQuestions.length) return;
-
-const answered=practiceAnswers.filter(a=>a!==null).length;
-
-if(answered===0){
-alert("You have not answered any questions yet.");
-return;
+function toggleTask(id){
+ const t=appData.tasks.find(x=>x.id===id);
+ if(!t)return;
+ t.completed=!t.completed;saveData();renderTasks();updateHome();
 }
-
-const correct=practiceQuestions.reduce((total,q,index)=>{
-return total+(practiceAnswers[index]===q.a?1:0);
-},0);
-
-const score=Math.round(correct/practiceQuestions.length*100);
-
-appData.history.push({
-date:new Date().toISOString(),
-subject:"Practice",
-total:practiceQuestions.length,
-answered,
-correct,
-score
+function deleteTask(id){
+ if(!confirm("Delete this study task?"))return;
+ appData.tasks=appData.tasks.filter(x=>x.id!==id);
+ saveData();renderTasks();updateHome();
+}
+document.getElementById("taskInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")addTask();
 });
 
-saveData();
-
-const result=document.getElementById("resultArea");
-
-result.hidden=false;
-
-result.innerHTML=`
-<h3>Practice completed</h3>
-<div class="stat">${score}%</div>
-<p>You scored ${correct} out of ${practiceQuestions.length}.</p>
-<p class="muted">Answered: ${answered} | Unanswered: ${practiceQuestions.length-answered}</p>
-<hr>
-<h3>Answer review</h3>
-${practiceQuestions.map((q,index)=>{
-const userAnswer=practiceAnswers[index];
-const isCorrect=userAnswer===q.a;
-
-return `
-<div class="card">
-<p class="pill">${escapeHTML(q.subject)}</p>
-<p class="pill">${escapeHTML(q.topic)}</p>
-<p><b>${index+1}. ${escapeHTML(q.q)}</b></p>
-<p>Your answer: ${
-userAnswer===null
-?"Not answered"
-:escapeHTML(q.o[userAnswer])
-}</p>
-<p>Correct answer: <b>${escapeHTML(q.o[q.a])}</b></p>
-<p class="${isCorrect?"correct":"incorrect"} feedback">${isCorrect?"Correct":"Incorrect"} — ${escapeHTML(q.e)}</p>
-</div>
-`;
-}).join("")}
-<button onclick="showPage('home')">Return home</button>
-`;
-
-document.getElementById("quizArea").hidden=true;
-result.scrollIntoView({behavior:"smooth"});
-
-practiceStarted=false;
-
-updateHome();
-updateAnalytics();
+/* PROGRESS + ANALYTICS + HOME */
+function renderProgress(){
+ document.getElementById("progressContent").innerHTML=SUBJECTS.map(subject=>{
+  const topics=allTopics(subject);
+  const done=topics.filter(t=>topicIsCompleted(subject,t)).length;
+  const pct=topics.length?Math.round(done/topics.length*100):0;
+  return "<div class='card'><h3>"+esc(subject)+"</h3>"+
+   "<p class='muted'>"+done+" / "+topics.length+" topics • "+pct+"% completed</p>"+
+   "<div class='progress'><span style='width:"+pct+"%'></span></div>"+
+   topics.map(t=>"<div class='topic-item'><span>"+esc(t)+"</span><span class='pill'>"+
+    (topicIsCompleted(subject,t)?"Completed":"Not completed")+"</span></div>").join("")+
+   "</div>";
+ }).join("");
+}
+function renderAnalytics(){
+ const box=document.getElementById("analyticsContent");
+ const h=appData.history;
+ if(!h.length){
+  box.innerHTML="<div class='card'><p class='muted'>Your analytics will appear here after you complete practice sessions or mock exams.</p></div>";
+  return;
+ }
+ const totalQ=h.reduce((n,x)=>n+(Number(x.total)||0),0);
+ const totalC=h.reduce((n,x)=>n+(Number(x.correct)||0),0);
+ const avg=Math.round(h.reduce((n,x)=>n+(Number(x.score)||0),0)/h.length);
+ box.innerHTML="<div class='grid'>"+
+  "<div class='card'><div class='stat'>"+h.length+"</div><p class='muted'>Sessions completed</p></div>"+
+  "<div class='card'><div class='stat'>"+totalQ+"</div><p class='muted'>Questions attempted</p></div>"+
+  "<div class='card'><div class='stat'>"+totalC+"</div><p class='muted'>Correct answers</p></div>"+
+  "<div class='card'><div class='stat'>"+avg+"%</div><p class='muted'>Average score</p></div></div>"+
+  "<h3>Recent Activity</h3>"+
+  h.slice().reverse().map(x=>
+   "<div class='card'><h3>"+esc(x.subject||"Practice")+" — "+(Number(x.score)||0)+"%</h3>"+
+   "<p class='small muted'>"+(x.date?new Date(x.date).toLocaleDateString():"Date unavailable")+
+   " • "+(Number(x.correct)||0)+" correct / "+(Number(x.total)||0)+" questions</p></div>"
+  ).join("");
+}
+function updateHome(){
+ const h=appData.history;
+ document.getElementById("statSessions").textContent=h.length;
+ document.getElementById("statAnswered").textContent=
+  h.reduce((n,x)=>n+(Number(x.answered)||0),0);
+ document.getElementById("statAverage").textContent=
+  (h.length?Math.round(h.reduce((n,x)=>n+(Number(x.score)||0),0)/h.length):0)+"%";
+ document.getElementById("statTopics").textContent=appData.completedTopics.length;
 }
 
-
-
-let finalHubData = loadData();
-
-if (!finalHubData.history) finalHubData.history = [];
-if (!finalHubData.tasks) finalHubData.tasks = [];
-if (!finalHubData.completedTopics) finalHubData.completedTopics = [];
-if (!finalHubData.mockAttempts) finalHubData.mockAttempts = {};
-
-function saveFinalHubData() {
-    saveData(finalHubData);
-}
-
-function getAllBankQuestions() {
-    let questions = [];
-
-    SUBJECTS.forEach(subject => {
-        if (BANK[subject] && BANK[subject].length) {
-            BANK[subject].forEach(question => {
-                questions.push({
-                    ...question,
-                    subject: subject
-                });
-            });
-        }
-    });
-
-    return questions;
-}
-
-function getQuestionText(question) {
-    return question.question ||
-           question.text ||
-           question.q ||
-           "Question unavailable.";
-}
-
-function getQuestionOptions(question) {
-    return question.options || [];
-}
-
-function getCorrectAnswer(question) {
-    let answer = question.answer;
-
-    if (typeof answer === "number") {
-        return answer;
-    }
-
-    if (typeof answer === "string") {
-        let letters = ["A", "B", "C", "D", "E"];
-        let index = letters.indexOf(answer.toUpperCase().trim());
-
-        if (index !== -1) return index;
-
-        let number = Number(answer);
-
-        if (!Number.isNaN(number)) return number;
-    }
-
-    return -1;
-}
-
-function getQuestionExplanation(question) {
-    return question.explanation ||
-           question.explain ||
-           "Review the topic in your study notes for more information.";
-}
-
-
-/* =========================================
-   CBT MOCK EXAM
-========================================= */
-
-let cbtQuestions = [];
-let cbtCurrentIndex = 0;
-let cbtAnswers = {};
-let cbtTimeLeft = 0;
-let cbtTimerInterval = null;
-let cbtStarted = false;
-
-const CBT_DURATION = 60 * 60;
-
-function getLocalDateKey() {
-    let now = new Date();
-
-    let year = now.getFullYear();
-    let month = String(now.getMonth() + 1).padStart(2, "0");
-    let day = String(now.getDate()).padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
-}
-
-function getMockDay() {
-    return new Date().getDay();
-}
-
-function getMockAvailability() {
-    let day = getMockDay();
-    let dateKey = getLocalDateKey();
-
-    let isMockDay = day === 2 || day === 4;
-    let alreadyAttempted = !!finalHubData.mockAttempts[dateKey];
-
-    return {
-        isMockDay,
-        alreadyAttempted,
-        available: isMockDay && !alreadyAttempted
-    };
-}
-
-function updateMockAvailability() {
-    let availability = getMockAvailability();
-
-    let title = document.getElementById("mockStatusTitle");
-    let description = document.getElementById("mockStatusText");
-    let countdown = document.getElementById("mockCountdown");
-    let attemptInfo = document.getElementById("mockAttemptInfo");
-    let startButton = document.getElementById("mockStartBtn");
-
-    if (!title) return;
-
-    if (availability.available) {
-        title.textContent = "Your mock exam is available!";
-        description.textContent =
-            "You can take today's scheduled practice mock exam.";
-        startButton.disabled = false;
-        startButton.textContent = "Start Mock Exam";
-    } else if (availability.alreadyAttempted) {
-        title.textContent = "Today's attempt completed";
-        description.textContent =
-            "You have already completed today's mock exam.";
-        startButton.disabled = true;
-        startButton.textContent = "Attempt Completed";
-    } else {
-        title.textContent = "Mock exam is not available today";
-        description.textContent =
-            "Scheduled mock days are Tuesday and Thursday.";
-        startButton.disabled = true;
-        startButton.textContent = "Not Available";
-    }
-
-    if (countdown) {
-        countdown.textContent =
-            availability.isMockDay
-                ? "Check back tomorrow if you have used today's attempt."
-                : "Your next scheduled mock day is Tuesday or Thursday.";
-    }
-
-    if (attemptInfo) {
-        let attempts = Object.keys(finalHubData.mockAttempts).length;
-        attemptInfo.textContent = `Completed mock attempts: ${attempts}`;
-    }
-
-    let bankCount = document.getElementById("mockBankCount");
-
-    if (bankCount) {
-        bankCount.textContent =
-            `${getAllBankQuestions().length} questions currently available`;
-    }
-}
-
-function startScheduledMock() {
-    let availability = getMockAvailability();
-
-    if (!availability.available) {
-        alert("The scheduled mock exam is not available today.");
-        return;
-    }
-
-    let allQuestions = getAllBankQuestions();
-
-    // Make sure at least 180 questions are available
-    if (allQuestions.length < 180) {
-        alert(
-            `You need at least 180 questions to start the CBT mock. 
-            Currently available: ${allQuestions.length}`
-        );
-        return;
-    }
-
-    // Shuffle all available questions
-    let shuffledQuestions = shuffle([...allQuestions]);
-
-    // Select exactly 180 questions
-    cbtQuestions = shuffledQuestions.slice(0, 180);
-
-    // Reset exam answers and progress
-    cbtAnswers = {};
-    cbtCurrentIndex = 0;
-    cbtTimeLeft = CBT_DURATION;
-    cbtStarted = true;
-
-    document.getElementById("mockAccessCard").style.display = "none";
-    document.getElementById("cbtExamArea").style.display = "block";
-    document.getElementById("cbtResult").innerHTML = "";
-
-    renderCBTQuestion();
-    renderCBTPalette();
-    startCBTTimer();
-}
-
-function renderCBTQuestion() {
-    if (!cbtQuestions.length) return;
-
-    let question = cbtQuestions[cbtCurrentIndex];
-
-    let counter = document.getElementById("cbtCounter");
-    let subject = document.getElementById("cbtSubject");
-    let questionText = document.getElementById("cbtQuestion");
-    let optionsArea = document.getElementById("cbtOptions");
-    let progress = document.getElementById("cbtProgress");
-
-    counter.textContent =
-        `Question ${cbtCurrentIndex + 1} of ${cbtQuestions.length}`;
-
-    subject.textContent = question.subject || "General";
-
-    questionText.textContent = getQuestionText(question);
-
-    let options = getQuestionOptions(question);
-
-    optionsArea.innerHTML = "";
-
-    options.forEach((option, index) => {
-        let button = document.createElement("button");
-
-        button.className = "option-button";
-        button.textContent =
-            `${String.fromCharCode(65 + index)}. ${option}`;
-
-        if (cbtAnswers[cbtCurrentIndex] === index) {
-            button.classList.add("selected");
-        }
-
-        button.addEventListener("click", () => {
-            cbtAnswers[cbtCurrentIndex] = index;
-
-            renderCBTQuestion();
-            renderCBTPalette();
-        });
-
-        optionsArea.appendChild(button);
-    });
-
-    let percentage =
-        ((cbtCurrentIndex + 1) / cbtQuestions.length) * 100;
-
-    progress.style.width = `${percentage}%`;
-
-    document.getElementById("cbtPrev").disabled =
-        cbtCurrentIndex === 0;
-
-    document.getElementById("cbtNext").textContent =
-        cbtCurrentIndex === cbtQuestions.length - 1
-            ? "Submit Exam"
-            : "Next Question";
-}
-
-function renderCBTPalette() {
-    let palette = document.getElementById("cbtPalette");
-
-    if (!palette) return;
-
-    palette.innerHTML = "";
-
-    cbtQuestions.forEach((question, index) => {
-        let button = document.createElement("button");
-
-        button.textContent = index + 1;
-        button.className = "palette-button";
-
-        if (cbtAnswers[index] !== undefined) {
-            button.classList.add("answered");
-        }
-
-        if (index === cbtCurrentIndex) {
-            button.classList.add("current");
-        }
-
-        button.addEventListener("click", () => {
-            cbtCurrentIndex = index;
-            renderCBTQuestion();
-            renderCBTPalette();
-        });
-
-        palette.appendChild(button);
-    });
-}
-
-function startCBTTimer() {
-    clearInterval(cbtTimerInterval);
-
-    updateCBTTimerDisplay();
-
-    cbtTimerInterval = setInterval(() => {
-        cbtTimeLeft--;
-
-        updateCBTTimerDisplay();
-
-        if (cbtTimeLeft <= 0) {
-            clearInterval(cbtTimerInterval);
-            finishCBTExam(true);
-        }
-    }, 1000);
-}
-
-function updateCBTTimerDisplay() {
-    let minutes = Math.floor(cbtTimeLeft / 60);
-    let seconds = cbtTimeLeft % 60;
-
-    document.getElementById("mockTimer").textContent =
-        `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-}
-
-function moveCBTQuestion(direction) {
-    if (!cbtStarted) return;
-
-    if (direction === "next") {
-        if (cbtCurrentIndex === cbtQuestions.length - 1) {
-            finishCBTExam(false);
-            return;
-        }
-
-        cbtCurrentIndex++;
-    }
-
-    if (direction === "previous" && cbtCurrentIndex > 0) {
-        cbtCurrentIndex--;
-    }
-
-    renderCBTQuestion();
-    renderCBTPalette();
-}
-
-function finishCBTExam(timeExpired) {
-    if (!cbtStarted) return;
-
-    let unanswered = cbtQuestions.length -
-        Object.keys(cbtAnswers).length;
-
-    if (!timeExpired) {
-        let confirmSubmit = confirm(
-            `You have ${unanswered} unanswered question(s).\n\nSubmit your exam now?`
-        );
-
-        if (!confirmSubmit) return;
-    }
-
-    clearInterval(cbtTimerInterval);
-    cbtStarted = false;
-
-    let correct = 0;
-
-    cbtQuestions.forEach((question, index) => {
-        if (
-            cbtAnswers[index] !== undefined &&
-            cbtAnswers[index] === getCorrectAnswer(question)
-        ) {
-            correct++;
-        }
-    });
-
-    let total = cbtQuestions.length;
-    let answered = Object.keys(cbtAnswers).length;
-    let score = Math.round((correct / total) * 100);
-
-    finalHubData.history.push({
-        subject: "CBT Mock",
-        date: new Date().toISOString(),
-        total: total,
-        answered: answered,
-        correct: correct,
-        score: score
-    });
-
-    finalHubData.mockAttempts[getLocalDateKey()] = true;
-
-    saveFinalHubData();
-
-    document.getElementById("cbtExamArea").style.display = "none";
-
-    let result = document.getElementById("cbtResult");
-
-    result.style.display = "block";
-
-    result.innerHTML = `
-        <div class="result-card">
-            <h2>Mock Exam Completed!</h2>
-
-            <div class="result-score">${score}%</div>
-
-            <p>You answered ${answered} out of ${total} questions.</p>
-
-            <p>Correct answers: ${correct}</p>
-
-            <p>Incorrect or unanswered: ${total - correct}</p>
-
-            ${timeExpired ? "<p>Time is up. Your exam was submitted automatically.</p>" : ""}
-
-            <button onclick="reviewCBTAnswers()">Review Answers</button>
-            <button onclick="closeCBTResult()">Close Result</button>
-        </div>
-    `;
-
-    updateHome();
-    renderProgress();
-    renderAnalytics();
-    updateMockAvailability();
-}
-
-function reviewCBTAnswers() {
-    let result = document.getElementById("cbtResult");
-
-    let html = `
-        <h2>Mock Exam Review</h2>
-        <p>Check your selected answers and the correct answers below.</p>
-    `;
-
-    cbtQuestions.forEach((question, index) => {
-        let correctAnswer = getCorrectAnswer(question);
-        let selectedAnswer = cbtAnswers[index];
-
-        let options = getQuestionOptions(question);
-
-        html += `
-            <div class="review-card">
-                <h3>Question ${index + 1}</h3>
-
-                <p>${escapeHTML(getQuestionText(question))}</p>
-
-                <p>Your answer:
-                    <strong>
-                    ${
-                        selectedAnswer === undefined
-                            ? "Not answered"
-                            : escapeHTML(String(options[selectedAnswer]))
-                    }
-                    </strong>
-                </p>
-
-                <p>Correct answer:
-                    <strong>
-                    ${
-                        correctAnswer >= 0
-                            ? escapeHTML(String(options[correctAnswer]))
-                            : "Not available"
-                    }
-                    </strong>
-                </p>
-
-                <p>${escapeHTML(getQuestionExplanation(question))}</p>
-            </div>
-        `;
-    });
-
-    html += `<button onclick="closeCBTResult()">Close Review</button>`;
-
-    result.innerHTML = html;
-}
-
-function closeCBTResult() {
-    document.getElementById("cbtResult").innerHTML = "";
-
-    document.getElementById("mockAccessCard").style.display = "block";
-    document.getElementById("cbtExamArea").style.display = "none";
-
-    updateMockAvailability();
-}
-
-
-
-document.getElementById("mockStartBtn")
-    .addEventListener("click", startScheduledMock);
-
-document.getElementById("cbtPrev")
-    .addEventListener("click", () => {
-        moveCBTQuestion("previous");
-    });
-
-document.getElementById("cbtNext")
-    .addEventListener("click", () => {
-        moveCBTQuestion("next");
-    });
-
-
-
-
-function renderTasks() {
-    let taskList = document.getElementById("taskList");
-
-    if (!taskList) return;
-
-    if (!finalHubData.tasks.length) {
-        taskList.innerHTML = `
-            <p class="empty-message">
-                You have no study tasks yet. Add one above.
-            </p>
-        `;
-
-        return;
-    }
-
-    let sortedTasks = [...finalHubData.tasks].sort((a, b) => {
-        return (a.date || "").localeCompare(b.date || "");
-    });
-
-    taskList.innerHTML = "";
-
-    sortedTasks.forEach(task => {
-        let item = document.createElement("div");
-
-        item.className = "task-item";
-
-        if (task.completed) {
-            item.classList.add("completed");
-        }
-
-        item.innerHTML = `
-            <div class="task-details">
-                <h3>${escapeHTML(task.title)}</h3>
-                <p>${escapeHTML(task.subject || "General")}</p>
-                <small>${escapeHTML(task.date || "No date selected")}</small>
-            </div>
-
-            <div class="task-actions">
-                <button onclick="toggleTask('${task.id}')">
-                    ${task.completed ? "Undo" : "Complete"}
-                </button>
-
-                <button onclick="deleteTask('${task.id}')">
-                    Delete
-                </button>
-            </div>
-        `;
-
-        taskList.appendChild(item);
-    });
-}
-
-function addTask() {
-    let input = document.getElementById("taskInput");
-    let subject = document.getElementById("taskSubject");
-    let date = document.getElementById("taskDate");
-
-    let title = input.value.trim();
-
-    if (!title) {
-        alert("Please enter a study task.");
-        return;
-    }
-
-    finalHubData.tasks.push({
-        id: Date.now().toString(),
-        title: title,
-        subject: subject.value,
-        date: date.value,
-        completed: false
-    });
-
-    saveFinalHubData();
-
-    input.value = "";
-    date.value = "";
-
-    renderTasks();
-    updateHome();
-}
-
-function toggleTask(id) {
-    let task = finalHubData.tasks.find(item => item.id === id);
-
-    if (!task) return;
-
-    task.completed = !task.completed;
-
-    saveFinalHubData();
-
-    renderTasks();
-    updateHome();
-}
-
-function deleteTask(id) {
-    if (!confirm("Delete this study task?")) return;
-
-    finalHubData.tasks =
-        finalHubData.tasks.filter(item => item.id !== id);
-
-    saveFinalHubData();
-
-    renderTasks();
-    updateHome();
-}
-
-document.getElementById("taskInput")
-    .addEventListener("keydown", event => {
-        if (event.key === "Enter") addTask();
-    });
-
-let plannerAddButton = document.querySelector(
-    '#planner button[onclick="addTask()"]'
-);
-
-if (plannerAddButton) {
-    plannerAddButton.addEventListener("click", addTask);
-}
-
-
-
-
-function topicIsCompleted(subject, topic) {
-    return finalHubData.completedTopics.some(item => {
-        return item.subject === subject && item.topic === topic;
-    });
-}
-
-function markTopicCompleted(subject, topic) {
-    let exists = topicIsCompleted(subject, topic);
-
-    if (exists) {
-        finalHubData.completedTopics =
-            finalHubData.completedTopics.filter(item => {
-                return !(item.subject === subject && item.topic === topic);
-            });
-    } else {
-        finalHubData.completedTopics.push({
-            subject: subject,
-            topic: topic
-        });
-    }
-
-    saveFinalHubData();
-
-    renderProgress();
-    updateHome();
-
-    if (document.getElementById("nSubject").value === subject &&
-        document.getElementById("nTopic").value === topic) {
-        renderNote();
-    }
-}
-
-function renderProgress() {
-    let container = document.getElementById("progressContent");
-
-    if (!container) return;
-
-    let html = "";
-
-    SUBJECTS.forEach(subject => {
-        let topics = allTopics(subject);
-
-        let completed = topics.filter(topic => {
-            return topicIsCompleted(subject, topic);
-        }).length;
-
-        let percentage = topics.length
-            ? Math.round((completed / topics.length) * 100)
-            : 0;
-
-        html += `
-            <div class="progress-subject">
-                <div class="progress-heading">
-                    <h3>${subject}</h3>
-                    <span>${completed} / ${topics.length} topics</span>
-                </div>
-
-                <div class="progress-track">
-                    <div class="progress-fill" style="width:${percentage}%"></div>
-                </div>
-
-                <p>${percentage}% completed</p>
-
-                <div class="topic-progress-list">
-        `;
-
-        topics.forEach(topic => {
-            let done = topicIsCompleted(subject, topic);
-
-            html += `
-                <div class="topic-progress-item">
-                    <span>${escapeHTML(topic)}</span>
-
-                    <span class="${done ? "done-label" : "pending-label"}">
-                        ${done ? "Completed" : "Not completed"}
-                    </span>
-                </div>
-            `;
-        });
-
-        html += `
-                </div>
-            </div>
-        `;
-    });
-
-    container.innerHTML = html;
-}
-
-
-/* =========================================
-   ANALYTICS
-========================================= */
-
-function renderAnalytics() {
-    let container = document.getElementById("analyticsContent");
-
-    if (!container) return;
-
-    let history = finalHubData.history;
-
-    if (!history.length) {
-        container.innerHTML = `
-            <p class="empty-message">
-                Your analytics will appear here after you complete practice sessions or mock exams.
-            </p>
-        `;
-
-        return;
-    }
-
-    let totalSessions = history.length;
-
-    let totalQuestions = history.reduce((sum, item) => {
-        return sum + (Number(item.total) || 0);
-    }, 0);
-
-    let totalCorrect = history.reduce((sum, item) => {
-        return sum + (Number(item.correct) || 0);
-    }, 0);
-
-    let average = Math.round(
-        history.reduce((sum, item) => {
-            return sum + (Number(item.score) || 0);
-        }, 0) / totalSessions
-    );
-
-    let html = `
-        <div class="analytics-summary">
-            <div class="analytics-card">
-                <h3>${totalSessions}</h3>
-                <p>Sessions completed</p>
-            </div>
-
-            <div class="analytics-card">
-                <h3>${totalQuestions}</h3>
-                <p>Questions attempted</p>
-            </div>
-
-            <div class="analytics-card">
-                <h3>${totalCorrect}</h3>
-                <p>Correct answers</p>
-            </div>
-
-            <div class="analytics-card">
-                <h3>${average}%</h3>
-                <p>Average score</p>
-            </div>
-        </div>
-
-        <h2>Recent Activity</h2>
-        <div class="analytics-history">
-    `;
-
-    [...history].reverse().forEach(item => {
-        let date = item.date
-            ? new Date(item.date).toLocaleDateString()
-            : "Date unavailable";
-
-        html += `
-            <div class="history-item">
-                <div>
-                    <h3>${escapeHTML(item.subject || "Practice")}</h3>
-                    <small>${date}</small>
-                </div>
-
-                <div>
-                    <strong>${Number(item.score) || 0}%</strong>
-                    <small>
-                        ${Number(item.correct) || 0} correct /
-                        ${Number(item.total) || 0} questions
-                    </small>
-                </div>
-            </div>
-        `;
-    });
-
-    html += `
-        </div>
-    `;
-
-    container.innerHTML = html;
-}
-
-
-
-function updateHome() {
-    let history = finalHubData.history;
-
-    let sessions = history.length;
-
-    let answered = history.reduce((sum, item) => {
-        return sum + (Number(item.answered) || 0);
-    }, 0);
-
-    let average = sessions
-        ? Math.round(
-            history.reduce((sum, item) => {
-                return sum + (Number(item.score) || 0);
-            }, 0) / sessions
-        )
-        : 0;
-
-    let completedTopics = finalHubData.completedTopics.length;
-
-    document.getElementById("statSessions").textContent = sessions;
-    document.getElementById("statAnswered").textContent = answered;
-    document.getElementById("statAverage").textContent = `${average}%`;
-    document.getElementById("statTopics").textContent = completedTopics;
-}
-
-
-
+/* START */
 fillSubjectSelectors();
-
 updateHome();
-
 renderTasks();
-
 renderProgress();
-
 renderAnalytics();
-
 updateMockAvailability();
-
-/* Refresh mock availability when a new day begins */
-setInterval(updateMockAvailability, 60000);
-
-/* Register the service worker for offline support */
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js")
-            .catch(error => {
-                console.log("Service worker registration failed:", error);
-            });
-    });
+setInterval(updateMockAvailability,60000);
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./service-worker.js")
+   .catch(err=>console.log("Service worker registration failed:",err));
+ });
 }
-
-
-
 </script>
-
 </body>
 </html>
