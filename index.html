@@ -89,7 +89,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 </style>
 </head>
 <body>
-<div class="auth-container">
+<div class="auth-container" id="authContainer">
     <h2>Welcome to JAMB Study Hub</h2>
     <p class="muted">Sign in or create an account to continue.</p>
 
@@ -111,9 +111,12 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
     <p id="authMessage" class="auth-message"></p>
 </div>
 
+<div id="appContent" hidden>
 <header>
 <h1>JAMB Study Hub</h1>
 <p>Learn by topic • Practise at your pace • Track your progress</p>
+<p class="small muted" id="userEmail"></p>
+<div class="actions"><button class="secondary" onclick="signOut()">Log Out</button></div>
 <nav id="nav">
 <button class="active" data-page="home">Home</button>
 <button data-page="practice">Practice</button>
@@ -243,6 +246,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 </section>
 </main>
 <footer>JAMB Study Hub • Keep learning consistently.</footer>
+</div>
 
 <script>
 "use strict";
@@ -263,6 +267,10 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
+const db = firebase.firestore();
+let currentUser = null;
+let cloudReady = false;
+let cloudSaveTimer = null;
 /* =========================================
    USER AUTHENTICATION
 ========================================= */
@@ -291,7 +299,6 @@ function signUp() {
         });
 }
 
-
 function signIn() {
     const email = document.getElementById("authEmail").value.trim();
     const password = document.getElementById("authPassword").value;
@@ -311,7 +318,6 @@ function signIn() {
         });
 }
 
-
 function signOut() {
     auth.signOut()
         .then(() => {
@@ -324,16 +330,51 @@ function signOut() {
         });
 }
 
+/* Load this user's saved progress from Firestore */
+async function loadCloudData(user) {
+    cloudReady = false;
+    try {
+        const snap = await db.collection("users").doc(user.uid).get();
+        if (snap.exists && snap.data().appData) {
+            appData = normalizeData(snap.data().appData);
+        } else {
+            const owner = localStorage.getItem(STORAGE_KEY + "_owner");
+            if (owner && owner !== user.uid) {
+                appData = freshData();
+            }
+            /* No owner yet: keep existing local progress and upload it */
+        }
+        localStorage.setItem(STORAGE_KEY + "_owner", user.uid);
+        cloudReady = true;
+        saveData();
+        refreshAll();
+    } catch (error) {
+        console.log("Cloud load failed:", error);
+        document.getElementById("userEmail").textContent =
+            "Logged in as " + user.email + " (cloud saving not working: " + error.message + ")";
+    }
+}
 
 /* Check the user's login status */
 
 auth.onAuthStateChanged(user => {
     const message = document.getElementById("authMessage");
+    const authBox = document.getElementById("authContainer");
+    const app = document.getElementById("appContent");
 
     if (user) {
+        currentUser = user;
         message.textContent = "Logged in as " + user.email;
+        document.getElementById("userEmail").textContent = "Logged in as " + user.email;
+        authBox.hidden = true;
+        app.hidden = false;
+        loadCloudData(user);
     } else {
+        currentUser = null;
+        cloudReady = false;
         message.textContent = "You are not logged in.";
+        authBox.hidden = false;
+        app.hidden = true;
     }
 });
 
@@ -513,26 +554,48 @@ w=>"Which is correct for '"+w+"'?");
 /* DATA */
 const STORAGE_KEY="jambHubData_v3";
 function freshData(){return{history:[],tasks:[],completed:[],completedTopics:[],mockAttempts:{}};}
+function normalizeData(s){
+ if(!s||typeof s!=="object")return freshData();
+ const d=freshData();
+ d.history=Array.isArray(s.history)?s.history:[];
+ d.tasks=Array.isArray(s.tasks)?s.tasks:[];
+ d.completed=Array.isArray(s.completed)?s.completed:[];
+ d.completedTopics=Array.isArray(s.completedTopics)?s.completedTopics:[];
+ d.mockAttempts=s.mockAttempts&&typeof s.mockAttempts==="object"?s.mockAttempts:{};
+ if(!d.completedTopics.length&&d.completed.length){
+  d.completedTopics=d.completed.map(k=>{const p=k.split("|");return{subject:p[0],topic:p.slice(1).join("|")};});
+ }
+ return d;
+}
 function loadData(){
  try{
-  const s=JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if(!s||typeof s!=="object")return freshData();
-  const d=freshData();
-  d.history=Array.isArray(s.history)?s.history:[];
-  d.tasks=Array.isArray(s.tasks)?s.tasks:[];
-  d.completed=Array.isArray(s.completed)?s.completed:[];
-  d.completedTopics=Array.isArray(s.completedTopics)?s.completedTopics:[];
-  d.mockAttempts=s.mockAttempts&&typeof s.mockAttempts==="object"?s.mockAttempts:{};
-  if(!d.completedTopics.length&&d.completed.length){
-   d.completedTopics=d.completed.map(k=>{const p=k.split("|");return{subject:p[0],topic:p.slice(1).join("|")};});
-  }
-  return d;
+  return normalizeData(JSON.parse(localStorage.getItem(STORAGE_KEY)));
  }catch(e){return freshData();}
 }
 let appData=loadData();
 function saveData(){
  appData.completed=appData.completedTopics.map(x=>x.subject+"|"+x.topic);
  localStorage.setItem(STORAGE_KEY,JSON.stringify(appData));
+ if(currentUser)localStorage.setItem(STORAGE_KEY+"_owner",currentUser.uid);
+ if(!currentUser||!cloudReady)return;
+ clearTimeout(cloudSaveTimer);
+ cloudSaveTimer=setTimeout(()=>{
+  db.collection("users").doc(currentUser.uid).set({
+   email:currentUser.email,
+   appData:appData,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true}).catch(error=>{
+   console.log("Cloud save failed:",error);
+  });
+ },800);
+}
+function refreshAll(){
+ updateHome();
+ renderTasks();
+ renderProgress();
+ renderAnalytics();
+ updateMockAvailability();
+ renderNote();
 }
 
 /* HELPERS */
