@@ -1,0 +1,212 @@
+
+(function(){
+const questions=[];
+function add(topic,rows){rows.forEach(function(r,i){let opts=[r[1],r[2],r[3],r[4]];const s=i%4;opts=opts.slice(s).concat(opts.slice(0,s));questions.push({topic:topic,q:r[0],o:opts,a:opts.indexOf(r[1]),e:r[5]||"",passage:""});});}
+
+add("Classification Elements Principles Colour",[
+["Visual arts include:","Fine and applied arts painting sculpture graphics textile","Music dance drama performing","Poetry prose recital literary","Only architecture","Classification."],
+["Performing arts include:","Music dance drama","Painting sculpture","Poetry prose","Pottery weaving","Classification."],
+["Literary arts include:","Poetry prose recital","Music dance","Painting graphics","Sculpture ceramics","Classification."],
+["Fine art is mainly for:","Aesthetic appreciation beauty expression","Utility only","Performance only","Reading only","Fine vs applied."],
+["Applied art is art for:","Useful functional objects design","Beauty only no use","Dance performance","Poetry reading","Applied."],
+["Element line is:","Mark moving point direction outline","3D volume","Surface feel","Lightness darkness","Elements."],
+["Shape is:","2D flat enclosed area length width","3D volume form","Texture feel","Colour hue","Elements shape form."],
+["Form is:","3D volume height width depth","Flat shape","Line only","Tone only","Elements."],
+["Texture is:","Surface quality rough smooth feel visual tactile","Colour name","Space depth","Line direction","Elements."],
+["Tone / value is:","Lightness darkness of colour shading","Hue name","Shape outline","Texture rough","Elements."],
+["Space in art is:","Area around within between objects depth","Colour mixing","Line thickness","Surface feel","Elements."],
+["Colour has properties:","Hue value intensity chroma","Line shape form","Balance rhythm","Texture space","Colour theory."],
+["Primary colours pigment are:","Red yellow blue","Red green blue light","Orange green violet secondary","Black white grey neutral","Colour."],
+["Secondary colours are:","Orange green violet mixing primaries","Red yellow blue","Black white","Pink brown","Colour."],
+["Complementary colours are:","Opposite on colour wheel red-green blue-orange yellow-violet","Next to each other analogous","Same hue monochromatic","Warm only","Colour harmony."],
+["Analogous colours are:","Neighbours on colour wheel harmonious","Opposites complementary","Primary only","Neutral only","Colour."],
+["Warm colours are:","Red orange yellow","Blue green violet cool","Black white grey","Brown only","Colour."],
+["Cool colours are:","Blue green violet","Red orange yellow","White black","Gold silver","Colour."],
+["Tint is colour plus:","White lighter","Black shade","Grey tone","Complementary","Colour mixing."],
+["Shade is colour plus:","Black darker","White tint","Grey","Water only","Colour."],
+["Principle balance is:","Visual equilibrium symmetrical asymmetrical radial","Repeating motif rhythm","Size relationship proportion","Difference contrast","Principles."],
+["Rhythm in design is:","Repetition movement visual flow pattern","Balance weight","Dominance focal point","Harmony unity","Principles."],
+["Proportion is:","Size relationship parts to whole scale","Repetition pattern","Contrast difference","Balance symmetry","Principles."],
+["Harmony / unity is:","Parts work together coherent whole","Strong difference contrast","Focal dominance","Variety difference","Principles."],
+["Contrast is:","Difference light dark colour size texture creates interest","Sameness harmony","Repetition","Balance","Principles."],
+["Dominance / emphasis is:","Focal point main area attracts eye","Repetition all equal","Balance symmetry","Proportion scale","Principles."],
+["Variety is:","Difference diversity prevents monotony","Sameness unity only","Repetition exact","Balance","Principles."],
+["Repetition is:","Repeating element motif pattern rhythm unity","Single focal point","Size scale","Contrast only","Principles."],
+["Motif is:","Repeated decorative unit design","Pigment colour powder","Clay unfired greenware","Sculpture support armature","Art terms."],
+["Pigment is:","Colouring substance powder in paint","Design unit motif","Outline silhouette","Fired clay terracotta","Art terms."]
+]);
+
+add("Art Terms Techniques Perspective Tools",[
+["Silhouette is:","Dark outline shape against light background","Light dark modelling chiaroscuro","Lost wax casting","Unfired clay","Terms."],
+["Chiaroscuro is:","Strong light and shade modelling volume","Flat outline","Colour mixing primary","Clay firing","Terms painting."],
+["Cire-perdue is:","Lost-wax casting method bronze","Wood carving","Pottery wheel","Tie dye","Terms sculpture Benin Ife."],
+["Terracotta is:","Fired clay reddish brown earthenware","Bronze casting","Unfired clay greenware","Stone carving","Terms Nok."],
+["Greenware is:","Unfired dried clay ware before kiln","Fired terracotta","Glazed pottery finished","Bronze cast","Ceramics terms."],
+["Armature is:","Internal support framework for sculpture clay","Paint pigment","Design motif","Kiln oven","Sculpture terms."],
+["Two-dimensional art includes:","Drawing painting graphics textile design flat surface","Sculpture ceramics 3D","Architecture building","Dance drama","2D 3D."],
+["Three-dimensional art includes:","Sculpture ceramics crafts volume","Drawing painting flat","Graphics print flat","Textile pattern flat","3D."],
+["Linear perspective uses:","Converging lines vanishing point depth","Colour fading aerial","Parallel lines no convergence","Flat pattern","Perspective."],
+["Angular / two-point perspective has:","Two vanishing points corner view","One vanishing point","No vanishing point aerial","Parallel only","Perspective."],
+["Aerial / atmospheric perspective shows depth by:","Colour tone fading lighter bluer distance","Converging lines","Foreshortening","Optical illusion","Perspective."],
+["Vanishing point is:","Point where parallel lines appear meet horizon","Eye level line","Foreground nearest","Picture plane surface","Perspective terms."],
+["Eye level / horizon line is:","Height of viewer eyes vanishing points lie","Bottom foreground","Top picture plane","Depth distance","Perspective."],
+["Foreground is:","Nearest part picture front","Farthest background","Middle ground","Horizon","Perspective."],
+["Foreshortening is:","Object appears shortened viewed at angle depth","Colour fading","Line convergence","Flat silhouette","Perspective."],
+["Optical illusion is:","Visual trick eye deceived shape movement","Real depth","Colour harmony","Texture feel","Perspective."],
+["Drawing media include:","Pencil charcoal pastel crayon ink","Clay bronze wood sculpture","Dye fabric textile","Lino block print only","Tools materials."],
+["Fixative is used to:","Prevent charcoal pastel smudging spray","Mix colour pigment","Fire clay kiln","Cut lino","Materials."],
+["Lino cutter is tool for:","Linocut printmaking carving lino block","Painting brush","Ceramics wheel","Textile weaving","Graphics tools."],
+["Calligraphic pen is for:","Beautiful lettering calligraphy varying line","Carving wood","Firing clay","Spray painting","Tools."],
+["Light table equipment for:","Tracing design illuminated surface","Firing ceramics kiln","Enlarging photo enlarger","Spray paint airbrush","Equipment."],
+["Enlarger equipment for:","Photography enlarging negative print","Tracing light table","Firing kiln","Weaving loom","Equipment."],
+["Spray gun / airbrush for:","Applying paint spray fine mist","Cutting lino","Throwing pottery","Weaving cloth","Equipment."],
+["CorelDraw is:","Computer graphics design software vector","Kiln type","Paint pigment","Textile dye","Computer graphics."],
+["Kiln is:","Oven for firing ceramics high temperature","Pottery wheel","Sculpture armature","Paint sprayer","Ceramics equipment."],
+["Spatula in sculpture ceramics for:","Modelling smoothing clay","Painting large wall","Cutting fabric","Printing lino","3D tools improvisation."],
+["Improvisation of art tools means:","Making alternative local tools materials when standard unavailable","Buying expensive imported only","Copying artwork","Firing clay","Tools maintenance."],
+["Maintenance of brushes includes:","Wash after use reshape dry store handle up","Leave paint dry hard","Cut bristles","Soak wooden handle long","Tools care."],
+["Graphics printmaking techniques include:","Linocut woodcut etching screen printing lithography","Oil painting canvas","Bronze casting","Pottery throwing","2D graphics."],
+["Textile design techniques include:","Tie-dye batik weaving printing embroidery","Bronze casting","Stone carving","Oil portrait","Textile."]
+]);
+
+add("Historical Western Art Movements",[
+["Prehistoric art example:","Cave paintings Lascaux Altamira animals hunting","Greek temple Parthenon","Roman Colosseum","Renaissance Mona Lisa","Historical."],
+["Greek art features:","Ideal human form temples sculpture proportion balance","Gothic cathedral stained glass","Impressionist light","Cubist fragmentation","Greek Roman."],
+["Parthenon is:","Greek temple Athens Athena Doric columns","Roman amphitheatre","Egyptian pyramid","Gothic cathedral","Greek."],
+["Roman art features:","Architecture arches vaults concrete realistic portraiture Colosseum","Cave painting","Abstract expressionism","Pop art soup cans","Roman."],
+["Medieval art includes:","Gothic architecture stained glass illuminated manuscript calligraphy religious","Renaissance perspective humanism","Impressionism outdoor light","Cubism geometric","Medieval."],
+["Gothic architecture features:","Pointed arch ribbed vault flying buttress stained glass tall","Doric columns Greek","Roman dome concrete","Bauhaus functional","Medieval."],
+["Renaissance means:","Rebirth classical learning humanism perspective realism 14-17c","Middle Ages religious only","Modern abstract","Prehistoric cave","Renaissance artists."],
+["Leonardo da Vinci famous work:","Mona Lisa Last Supper","Sistine Chapel ceiling Michelangelo","School of Athens Raphael","Giotto fresco","Renaissance."],
+["Michelangelo famous work:","Sistine Chapel ceiling David sculpture","Mona Lisa","School of Athens","Impression Sunrise","Renaissance."],
+["Raphael famous work:","School of Athens Madonna paintings harmony","Mona Lisa","David","Starry Night","Renaissance."],
+["Giotto importance:","Early Renaissance fresco naturalism emotion proto-Renaissance","Cubism founder","Impressionism founder","Pop art","Renaissance."],
+["Realism movement 19th century:","Depict everyday life truthfully Courbet Millet","Dream subconscious surreal","Geometric cubism","Bright fauvist colour","Movements."],
+["Impressionism features:","Outdoor light colour broken brushstrokes moment Monet Renoir","Geometric fragmentation Picasso","Wild colour Matisse fauvism","Mass media pop Warhol","Movements."],
+["Fauvism features:","Wild expressive non-naturalistic bright colour Matisse Derain","Realistic detail","Geometric cubism","Functional Bauhaus design","Movements."],
+["Cubism founders features:","Picasso Braque fragmented geometric multiple viewpoints","Monet light","Matisse wild colour","Warhol pop","Movements."],
+["Futurism features:","Speed motion machine modern technology Italy Boccioni","Medieval religion","Renaissance perspective","Pop consumer","Movements."],
+["Abstract Expressionism features:","Large gestural non-representational painting Pollock Rothko emotion","Realistic portrait","Geometric Bauhaus only","Pop soup can","Movements."],
+["Bauhaus was:","German school art design architecture functional form follows function Gropius","French impressionist group","Italian futurist","American pop","Movements."],
+["Pop Art features:","Mass media consumer culture comic advertising Warhol Lichtenstein","Cave painting","Medieval stained glass","Renaissance fresco","Movements."],
+["Abstract art is:","Non-representational form colour line not realistic object","Exact photographic realism","Religious icon only","Landscape only","Movements."]
+]);
+
+add("Traditional African Art",[
+["Egyptian art features:","Pyramids tombs hieroglyphs profile figures pharaoh afterlife","Benin bronze plaques","【entity-Ashanti¦canonical_name=Ashanti】 goldweights","Dogon cliff dwellings","African Egypt."],
+["Hieroglyphs are:","Egyptian picture writing symbols","Greek letters","Roman numerals","Arabic calligraphy only","Egypt."],
+["【entity-Ashanti¦canonical_name=Ashanti】 / Asante art Ghana includes:","Goldweights stool kente cloth gold regalia","Benin bronze","Nok terracotta","Dogon masks","African 【entity-Ashanti¦canonical_name=Ashanti】."],
+["【entity-Ashanti¦canonical_name=Ashanti】 stool sika dwa significance:","Golden stool soul of Asante nation kingship","Funeral coffin","Market seat only","Drum","【entity-Ashanti¦canonical_name=Ashanti】."],
+["Kente cloth associated with:","【entity-Ashanti¦canonical_name=Ashanti】 Ghana colourful woven strips proverbial","Yoruba aso oke only","Hausa babban riga","Igbo isiagu","African textiles."],
+["Dogon art Mali includes:","Cliff dwellings Bandiagara masks cosmology sculpture","Egypt pyramids","Benin plaques","【entity-Ashanti¦canonical_name=Ashanti】 goldweights","Dogon."],
+["Mossi art Burkina Faso known for:","Antelope headdresses masks sculpture","Goldweights","Bronze plaques","Pyramids","Mossi."],
+["Fon art Benin Republic Dahomey includes:","Appliqué banners palace reliefs vodun art","Nok terracotta","Ife heads","Esie soapstone","Fon."],
+["Senufo art Ivory Coast Mali includes:","Masks helmet poro society sculpture","Gold stool","Pyramids","Benin bronze","Senufo."],
+["Bambara / Bamana art Mali includes:","Chi wara antelope headdress farming sculpture","【entity-Ashanti¦canonical_name=Ashanti】 kente","Egypt hieroglyph","Benin plaque","Bambara."],
+["Mende art Sierra Leone known for:","Sowei helmet masks women Sande society","Chi wara","Goldweights","Pyramids","Mende."],
+["Kissi art Guinea Sierra Leone known for:","Stone figures pomdo ancestral","Bronze plaques","Gold stool","Cliff dwellings","Kissi."],
+["Bamileke art Cameroon includes:","Beadwork masks carved stools palace architecture","Egypt tombs","【entity-Ashanti¦canonical_name=Ashanti】 gold","Dogon masks","Bamileke."],
+["Traditional African art functions mainly:","Religious social political ancestral identity utility ceremony","Art for art sake gallery only Western","Advertising only","Photography","African art functions."],
+["African masks used for:","Masquerade ceremony ancestral spirit social control entertainment","Wall decoration only","Cooking","Writing","African art."]
+]);
+
+add("Traditional Nigerian Art",[
+["Nok culture location period:","Central Nigeria Jos Plateau about 500 BCE-200 CE terracotta","Benin City bronze 13-19c","Ife Yoruba 12-15c","Igbo-Ukwu 9-10c bronze","Nigerian Nok."],
+["Nok art material style:","Terracotta heads figures triangular eyes pierced pupils elaborate hairstyle","Bronze plaques","Soapstone figures Esie","Ivory carving Benin","Nok."],
+["Nok terracotta discovered at:","Nok village near Jaba Kaduna tin mining","Benin City","Ife","Igbo-Ukwu Anambra","Nok."],
+["Igbo-Ukwu art location period:","Anambra Igbo 9th-10th century bronze","Jos Plateau Nok","Benin Edo","Ife Osun","Igbo-Ukwu."],
+["Igbo-Ukwu famous works:","Intricate bronze roped pot bowl pendants lost-wax","Terracotta heads Nok","Soapstone Esie","Benin plaques palace","Igbo-Ukwu."],
+["Ife art location people:","Ile-Ife Yoruba Osun naturalistic heads","Benin Edo","Nok Kaduna","Esie Kwara","Ife."],
+["Ife art material style:","Terracotta and bronze naturalistic portrait heads serene realism","Abstract soapstone","Goldweights","Cave painting","Ife."],
+["Ori Olokun is:","Famous Ife bronze head","Benin plaque","Nok terracotta","Esie soapstone","Ife."],
+["Benin art location kingdom:","Benin City Edo Kingdom Oba palace","Ile-Ife Yoruba","Nok central","Igbo-Ukwu east","Benin."],
+["Benin famous works:","Bronze plaques heads ivory carvings commemorative heads palace art","Terracotta Nok heads","Soapstone Esie","Mbari mud houses","Benin."],
+["Benin bronze technique:","Cire-perdue lost-wax casting","Pottery wheel","Tie-dye","Woodblock print","Benin."],
+["Benin plaques function:","Decorate palace pillars record history Oba court life","Cooking pots","Market money","Writing tablets","Benin."],
+["Esie art location material:","Kwara Yoruba soapstone figures largest collection","Benin bronze","Nok terracotta","Igbo bronze","Esie."],
+["Esie figures style:","Seated human figures soapstone stylised","Naturalistic bronze heads Ife","Goldweights Ashanti","Cave paintings","Esie."],
+["Igala art associated with:","Niger-Benue confluence ancestral masks bronze","Benin plaques","Nok terracotta","Mbari Igbo","Igala Jukun."],
+["Jukun art associated with:","Taraba Benue valley ancestral figures masks","Ife heads","Benin ivory","Esie soapstone","Jukun."],
+["Akwanshi / atal stones are:","Cross River carved stone monoliths ancestral","Benin plaques","Nok heads","Ife bronze","Akwanshi."],
+["Mbari art is:","Igbo mud sculptural houses shrine Ala earth goddess painted figures","Yoruba palace bronze","Hausa leather","Benin ivory","Mbari."],
+["Mbari function:","Honour Ala deity fertility community moral teaching","Royal palace decoration Benin","Funeral soapstone Esie","Market trade","Mbari."],
+["Traditional Nigerian art characteristics:","Stylisation symbolism ancestral religious social function communal","Photographic realism only","Abstract expressionism only","Pop consumer only","Nigerian art."]
+]);
+
+add("Nigerian Crafts Contemporary Artists Institutions Festivals",[
+["Nigerian pottery centres / products:","Clay pots water storage cooking ritual Abuja pottery Ladi Kwali","Bronze plaques Benin","Kente Ghana","Goldweights Ashanti","Crafts."],
+["Ladi Kwali known for:","Nigerian female potter Gwari pottery Abuja","Benin bronze caster","Yoruba textile weaver","Igbo Mbari sculptor","Crafts contemporary."],
+["Cloth weaving Nigerian examples:","Aso-oke Yoruba, Akwete Igbo, Hausa weaving","Kente Ashanti only","Egypt linen only","Bauhaus textile","Crafts."],
+["Aso-oke is:","Yoruba prestigious woven cloth strips","Igbo Akwete only","Hausa leather","Benin bronze","Crafts textile."],
+["Leather works Nigeria associated:","Hausa north Kano leather bags shoes pouches dyed","Igbo Mbari","Yoruba bronze","Benin ivory","Crafts."],
+["Metal works Nigerian crafts include:","Blacksmithing bronze brass casting jewellery tools","Pottery clay","Weaving cloth","Mat cane","Crafts."],
+["Beadworks function Nigeria:","Adornment status royalty ceremony coral beads Benin Yoruba","Cooking","Writing","Building","Crafts."],
+["Body decoration Nigerian includes:","Tattoo scarification henna laali hairstyles makeup","Bronze casting","Pottery","Weaving","Crafts."],
+["Mat and cane weaving products:","Mats baskets chairs hats raffia cane","Bronze heads","Clay pots","Leather bags","Crafts."],
+["Wood carving Nigerian examples:","Masks stools doors panels Yoruba Igbo","Goldweights","Pyramids","Glass beads only","Crafts carving."],
+["Zaria art school associated institution:","Ahmadu Bello University Zaria art department natural synthesis","University of Nigeria Nsukka Uli","Osogbo Mbari Mbayo workshop","Yaba College only","Art schools."],
+["Nsukka art school associated with:","University of Nigeria Nsukka Uli Igbo linear design revival","Zaria natural synthesis","Osogbo experimental","Benin palace guild","Art schools."],
+["Osogbo art group associated with:","Mbari Mbayo workshop Susanne Wenger Ulli Beier experimental Yoruba themes","Nsukka Uli","Zaria ABU","Abuja pottery","Art schools."],
+["Aina Onabolu known as:","Pioneer modern Nigerian art education portrait painter","Benin bronze caster","Nok sculptor","Ghanaian painter","Nigerian artists."],
+["Ben Enwonwu known for:","Modern Nigerian sculptor painter Tutu portrait Negritude","Traditional Nok artist","Egyptian pharaoh artist","Pop art Warhol","Nigerian artists."],
+["S.I. Wangboje known as:","Nigerian art educator author textbook","Benin Oba","Ashanti goldsmith","Egyptian scribe","Artists educators."],
+["Jimoh Akolo associated with:","Zaria school painter northern Nigerian scenes","Nsukka Uli founder only","Osogbo sculptor","Benin caster","Artists."],
+["Dele Jegede known as:","Nigerian artist cartoonist art historian educator","Traditional Nok","Egyptian artist","Greek sculptor","Artists."],
+["Museum function:","Collect preserve research exhibit educate cultural heritage","Sell only souvenirs market","Perform dance only","Teach driving","Institutions."],
+["Gallery function:","Exhibit sell artworks promote artists","Preserve ancient artefacts research only museum","Fire ceramics","Weave cloth","Institutions."],
+["SNA means:","Society of Nigerian Artists","Nigerian Society Education Arts NSEA","National Council Arts Culture NCAC","National Museum Commission","Organisations."],
+["NCAC means:","National Council for Arts and Culture","Society Nigerian Artists","Nigerian Society Education Arts","National Gallery Art only","Organisations."],
+["NSEA means:","Nigerian Society for Education through Arts","Society Nigerian Artists","National Council Arts Culture","Nigerian Sculptors Association","Organisations."],
+["Argungu Fishing Festival location:","Kebbi north fishing competition","Lagos Eyo","Igbo New Yam","Benin Igue","Festivals."],
+["Eyo festival location:","Lagos white masquerade Adamu Orisa","Osogbo Osun","Argungu Kebbi","Enugu New Yam","Festivals."],
+["Egungun festival is:","Yoruba ancestral masquerade honour dead","Igbo New Yam","Hausa Durbar horse","Benin Igue Oba","Festivals."],
+["Iri-ji festival is:","Igbo New Yam thanksgiving harvest","Yoruba Egungun","Hausa Durbar","Efik Ekpo","Festivals."],
+["Durbar festival features:","Hausa northern horse parade emir palace Sallah","Igbo masquerade","Lagos Eyo white","Benin Igue","Festivals."],
+["Igue festival is:","Benin Edo Oba head blessing annual festival","Igbo New Yam","Hausa fishing","Yoruba Osun","Festivals."],
+["Ekpo festival / society associated:","Efik Ibibio masquerade Cross River Akwa Ibom","Yoruba Egungun","Hausa Durbar","Igbo Mbari","Festivals."]
+]);
+
+add("Art Appreciation Functions Entrepreneurship",[
+["Art appreciation means:","Understanding evaluating aesthetic qualities meaning artwork environment","Buying art only","Copying art only","Selling art only","Appreciation."],
+["Man-made aesthetic object example:","Architecture sculpture painting building","Zuma Rock natural","Ikogosi Warm Spring natural","River Niger natural","Appreciation natural man-made."],
+["Natural aesthetic phenomenon example syllabus:","Zuma Rock Ikogosi Warm Springs","Benin bronze plaque","Mona Lisa painting","National Theatre building","Appreciation."],
+["Zuma Rock located near:","Suleja Niger State near Abuja monolith","Lagos coast","Enugu hills","Kano city wall","Natural phenomena."],
+["Ikogosi Warm Springs located:","Ekiti State warm and cold springs meet","Niger Zuma","Osun Osogbo","Cross River Obudu","Natural."],
+["Religious function of art:","Shrine sculpture masquerade church mosque decoration worship","Advertisement product","Therapy healing only","Political campaign only","Functions society."],
+["Social function of art:","Festival masquerade identity unity entertainment ceremony","Private investment only","Medical therapy only","Advertising only","Functions."],
+["Cultural function of art:","Preserve heritage identity values history traditions","Sell products only","Heal illness only","Win election only","Functions."],
+["Political function of art:","Propaganda campaign posters national symbols monument power","Therapy","Religious worship only","Decoration home only","Functions."],
+["Therapeutic function of art:","Healing emotional expression art therapy hospital","Advertising","Political campaign","Religious shrine only","Functions."],
+["Economic function of art:","Employment income tourism sales crafts industry","Worship only","Identity only","Therapy only","Functions."],
+["Art in advertisement media function:","Attract attention persuade buy product brand identity","Preserve museum artefact","Heal patient","Worship deity","Media functions."],
+["Art in education media function:","Illustration textbook chart visual learning","Entertainment only","Advertising only","Political only","Media."],
+["Art in recreation media:","Film cartoon game music entertainment leisure","Textbook chart only","Campaign poster only","Shrine only","Media."],
+["Ceramist job is:","Make pottery ceramics clay products","Curate museum","Design textile fabric","Take photographs","Entrepreneurship jobs."],
+["Curator job is:","Manage museum gallery collection exhibition research","Make pots","Weave cloth","Cartoon drawing","Jobs."],
+["Textile designer job:","Design fabric patterns fashion cloth","Sculpt stone","Photograph events","Curate museum","Jobs."],
+["Industrial designer job:","Design manufactured products furniture packaging functional aesthetic","Paint portrait only","Dance performance","Write poetry","Jobs."],
+["Sculptor job:","Create 3D artworks carving modelling casting","Design textile","Take photo","Illustrate book only","Jobs."],
+["Photographer job:","Capture images camera events portrait commercial","Make ceramics","Weave mat","Carve mask","Jobs."],
+["Cartoonist job:","Draw humorous comic satirical drawings","Curate museum","Design industrial product","Make pottery","Jobs."],
+["Illustrator job:","Create drawings pictures for books magazines advertisement","Sculpt bronze","Weave cloth","Manage gallery","Jobs."],
+["Art entrepreneurship requires:","Skill creativity marketing pricing customer service business plan","Talent only no business","Copying others only","Government job only","Entrepreneurship."],
+["Copyright in art protects:","Artist original work from unauthorised copying","Buyer resale price always","Museum building","Traditional motif public domain always","Entrepreneurship law."],
+["Portfolio for artist is:","Collection sample works show skill style for clients admission","Price list only","Tool box","Sketchbook blank","Entrepreneurship."]
+]);
+
+const notes={
+"Classification Elements Principles Colour":`<h3>Classification Elements Principles</h3><p>Visual fine applied performing music dance drama literary poetry prose elements line colour shape form texture tone value space colour hue value intensity primary red yellow blue secondary orange green violet complementary analogous warm cool tint white shade black principles balance rhythm proportion harmony contrast repetition dominance variety motif pigment.</p>`,
+"Art Terms Techniques Perspective Tools":`<h3>Terms Perspective Tools</h3><p>Silhouette chiaroscuro cire-perdue lost wax terracotta greenware armature motif pigment 2D drawing painting graphics textile 3D sculpture ceramics perspective linear angular aerial vanishing point eye level foreground foreshortening optical illusion pencil charcoal pastel fixative lino cutter calligraphic pen light table enlarger spray gun CorelDraw kiln spatula improvisation maintenance.</p>`,
+"Historical Western Art Movements":`<h3>Western History Movements</h3><p>Prehistoric cave Greek Parthenon Roman Colosseum arch Medieval Gothic stained glass calligraphy Renaissance Giotto Leonardo Mona Lisa Michelangelo Sistine David Raphael School Athens Realism Impressionism Monet Fauvism Matisse Cubism Picasso Braque Futurism speed Abstract Expressionism Pollock Bauhaus functional Pop Warhol.</p>`,
+"Traditional African Art":`<h3>Traditional African Art</h3><p>Egypt pyramids hieroglyphs pharaoh Ashanti goldweights golden stool kente Dogon Bandiagara masks Mossi antelope Fon applique Senufo poro Bambara chi wara Mende sowei helmet Kissi stone pomdo Bamileke beadwork masks functions religious social ancestral identity ceremony.</p>`,
+"Traditional Nigerian Art":`<h3>Traditional Nigerian Art</h3><p>Nok central terracotta triangular eyes Igbo-Ukwu Anambra 9-10c bronze roped pot Ife Yoruba naturalistic terracotta bronze Ori Olokun Benin Edo bronze plaques heads ivory cire-perdue palace Esie Kwara soapstone Igala Jukun Akwanshi Cross River monoliths Mbari Igbo mud Ala shrine stylisation symbolism communal function.</p>`,
+"Nigerian Crafts Contemporary Artists Institutions Festivals":`<h3>Crafts Contemporary Institutions</h3><p>Pottery Ladi Kwali weaving aso-oke Akwete leather Hausa Kano metal bead coral body decoration henna scarification mat cane wood carving Zaria ABU natural synthesis Nsukka Uli Osogbo Mbari Mbayo Aina Onabolu Ben Enwonwu Tutu Wangboje Jimoh Akolo Dele Jegede museum gallery SNA NCAC NSEA festivals Argungu Eyo Egungun Iri-ji Durbar Igue Ekpo.</p>`,
+"Art Appreciation Functions Entrepreneurship":`<h3>Appreciation Functions Jobs</h3><p>Man-made architecture sculpture natural Zuma Rock Ikogosi Warm Springs functions religious social cultural political therapeutic economic media advertisement education recreation jobs ceramist curator textile designer industrial designer sculptor photographer cartoonist illustrator entrepreneurship marketing portfolio copyright.</p>`
+};
+
+registerSubject("Art",{
+ topics:Object.keys(notes),
+ notes:notes,
+ questions:questions
+});
+})();

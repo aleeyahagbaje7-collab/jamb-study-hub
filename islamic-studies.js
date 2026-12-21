@@ -1,0 +1,351 @@
+
+(function(){
+const questions=[];
+function add(topic,rows){rows.forEach(function(r,i){let opts=[r[1],r[2],r[3],r[4]];const s=i%4;opts=opts.slice(s).concat(opts.slice(0,s));questions.push({topic:topic,q:r[0],o:opts,a:opts.indexOf(r[1]),e:r[5]||"",passage:""});});}
+
+add("Quran Revelation Preservation Tafsir Tajwid",[
+["Prophet Muhammad SAW retreat Cave Hira purpose:","Worship reflection solitude tahannuth","Trade","Hide Quraysh","Teach disciples","Seerah."],
+["First revelation words Iqra bismi rabbika in Surah:","Al-Alaq 96","Al-Fatihah1","Al-Muddaththir74 second","Al-Qadr97","Read Lord created."],
+["Angel brought revelation:","Jibril Gabriel","Mikail provision","Israfil trumpet","Malik hell","Wahy."],
+["Prophet reaction first revelation fear trembling Khadijah:","Cover me reassured character Waraqah","Rejected","Ran Makkah preach","Slept","Bukhari."],
+["Waraqah ibn Nawfal identified revelation angel:","Namus Musa Jibril","Shaytan","Poet jinn","King Rome","Christian scholar."],
+["Modes revelation Q42:51 inspiration behind veil through:","Angel messenger permission","Dream only","Book heaven","Priest","Wahy types."],
+["Quran revealed piecemeal 23 years to:","Strengthen heart gradual guidance events questions","Lack memory","Makkah only","Companions write","Q17:106 25:32."],
+["Makkan surahs generally shorter emphasis:","Tawhid resurrection morality stories prophets","Law inheritance marriage detailed","Hypocrites community","Jihad rules","Before Hijrah."],
+["Madinan surahs longer emphasis:","Law community social political hypocrites Ahl Kitab","Idols only","Short oaths","Creation only","After Hijrah."],
+["Quran recording Prophet scribes Zayd ibn Thabit materials:","Parchment bones palm leaves memorisation","Printed books","Paper factory","Stone Kaaba","Preservation."],
+["Abu Bakr compilation after Yamama many huffaz martyred Umar suggestion Zayd:","Collected suhuf Hafsa custody","Standard copies provinces Uthman","Burned variants","Added surahs","History."],
+["Uthman standardisation copies sent provinces dialect:","Quraysh prevent dispute recitation","Madinah only","Persian","Abu Bakr suhuf","Mushaf Uthmani."],
+["Quran divine preservation Q15:9 We sent Reminder:","Guard it","Angels forget","Prophets alter","People preserve alone","Authenticity."],
+["Quran challenge produce surah like it inimitability:","Ijaz eloquence guidance no contradiction Q4:82","Length only","Arabic poetry","Stories only","Proof."],
+["Tafsir means:","Explanation interpretation Quran verses context language Sunnah","Recitation rules tajwid","Hadith chain isnad","Law schools fiqh","Exegesis."],
+["Sources tafsir Quran by Quran Sunnah companions:","Tabiun Arabic language asbab nuzul","Opinion desire","Dreams","Astrology","Method."],
+["Asbab an-nuzul occasions circumstances revelation help:","Understand context application verses","Change text","Abrogate all","Recite","Tafsir."],
+["Tajwid rules correct pronunciation letters articulation:","Makharij sifat madd ghunnah stops","Translation meaning","Memorisation only","Calligraphy","Recitation."],
+["Makharij are points:","Articulation exit letters throat tongue lips","Stopping waqf","Nasal ghunnah","Elongation madd","Tajwid."],
+["Quran guidance spiritual moral economic political social:","Complete source Shariah ethics worship transactions","Ritual only","History only","Arabic literature only","Importance."]
+]);
+
+add("Selected Suwar and Ayat Lessons",[
+["Al-Fatihah Opening Mother Book verses:","Seven oft-repeated praise worship guidance straight path","Five","Ten","114","Q1."],
+["Iyyaka nabudu wa iyyaka nastain You alone:","Worship seek help Tawhid","Praise worlds","Guide path","Day judgement","Fatihah."],
+["Al-Adiyat100 oath charging horses ingratitude man love:","Wealth graves resurrection hearts exposed","Time loss","Competition wealth Takathur","Slanderer Humazah","Lessons."],
+["Al-Qariah101 Striking Hour people moths mountains:","Wool judgement scales deeds heavy light Hawiyah","Elephant Abraha","Quraysh trade","Kawthar abundance","Q101."],
+["At-Takathur102 rivalry increase wealth diverted until:","Graves certainty see Hellfire blessings questioned","Time patience","Orphan Maun","Victory Nasr","Q102."],
+["Al-Asr103 mankind loss except faith righteous deeds:","Truth patience mutual exhortation","Wealth competition","Slanderer fire","Disbelievers Kafirun","Q103."],
+["Al-Humazah104 slanderer backbiter hoards wealth thinks:","Immortal Hutamah crushing fire hearts","Orphan repel","Abundance Kawthar","Abu Lahab Masad","Q104."],
+["Al-Maun107 denies judgement repels orphan neglects:","Prayer show off withholds small kindness","Time loss","Night decree","Earthquake Zalzalah","Q107."],
+["Al-Kawthar108 abundance pray sacrifice Lord enemy:","Cut off abtar Prophet comfort","Victory help","Sincerity Ikhlas","Daybreak Falaq","Q108."],
+["Al-Kafirun109 disbelievers worship not what you worship:","No compromise Tawhid your religion mine","Ikhlas oneness","Nasr victory","Masad Abu Lahab","Q109."],
+["An-Nasr110 help Allah victory people enter Islam:","Glorify praise seek forgiveness end mission","Kawthar","Falaq refuge","Alaq read","Q110."],
+["Al-Masad111 Abu Lahab wife hands perish wealth:","Flaming fire rope palm fibre","Kafirun","Humazah","Qariah","Q111."],
+["Al-Ikhlas112 Allah One Eternal neither begets:","Nor begotten none comparable Tawhid","Falaq dawn evil","Nas mankind whisperer","Kafirun","Q112."],
+["Al-Falaq113 seek refuge Lord daybreak evil creation darkness:","Blowers knots envier Muawwidhatayn","Nas whisperer","Ikhlas","Nasr","Q113."],
+["An-Nas114 refuge Lord King God mankind whisperer:","Jinn mankind chest retreats","Falaq envier","Masad fire","Maun orphan","Q114."],
+["Al-Ala87 glorify Most High created proportioned guidance pasture:","Reminder benefit fear Allah purification prayer success","Duha morning orphan","Inshirah chest relief","Tin fig olive","Q87."],
+["Ad-Duha93 morning night still Lord not forsaken orphan:","Shelter guided enriched gratitude not oppress beggar","Inshirah burden","Qadr decree","Bayyinah clear proof","Q93."],
+["Ash-Sharh94 chest expanded burden removed mention raised:","Hardship ease twice turn Lord desire","Duha orphan","Tin man best form","Alaq pen","Q94."],
+["At-Tin95 fig olive Sinai secure city man best:","Form lowest low faith deeds judgement","Alaq clot","Qadr thousand months","Zalzalah atoms","Q95."],
+["Ayat Kursi Q2:255 Allah no god but He Living Sustainer:","Neither drowsiness sleep throne heavens earth preservation","Amanar Rasul belief messengers","Laqad jaakum Messenger mercy","Ikhlas","Greatest verse."]
+]);
+
+add("Hadith History Authentication Nawawi",[
+["Hadith reports Prophet SAW sayings actions approvals:","Sunnah explanation Quran","Quran verses","Companion opinion only","History kings","Definition."],
+["Sunnah Prophet example qawli fiili taqriri:","Saying action tacit approval","Quran text","Ijma consensus","Qiyas analogy","Types."],
+["Isnad chain narrators matn:","Text content hadith","Narrator biography","Book title","Chapter","Authentication."],
+["Sahih hadith authentic continuous chain upright precise narrators:","No anomaly hidden defect","Weak narrator","Broken chain","Fabricated mawdu","Classification."],
+["Hasan good hadith narrator precision slightly:","Less than sahih acceptable","Fabricated","Munkar rejected","No chain","Grade."],
+["Daif weak hadith defect chain narrator:","Discontinuity poor memory unknown","Authentic","Good","Mutawatir mass","Grade."],
+["Mutawatir hadith transmitted many narrators impossible:","Collude lie certainty","One narrator ahad","Weak","No isnad","Mass."],
+["Six canonical books Bukhari Muslim Abu Dawud Tirmidhi:","Nasai Ibn Majah Kutub Sittah","Muwatta Malik earlier","Musnad Ahmad","Riyad Nawawi","Collectors."],
+["Sahih Bukhari author Muhammad ibn Ismail most authentic:","Strict conditions narrators meeting","Muslim Nishapur","Malik Madinah","Abu Dawud law","Biography."],
+["Imam Malik Muwatta early hadith fiqh Madinah practice:","Anas ibn Malik teacher Nafi","Bukhari teacher","Hanafi founder","Shafii Egypt","Book."],
+["Nawawi Forty Hadith compiler Yahya ibn Sharaf:","Arbain principles Islam","Sahih Muslim commentary also","Muwatta","Musnad","Scholar."],
+["Hadith1 actions by intentions migration Allah Messenger:","Intention determines reward worldly woman marriage","Islam iman ihsan Jibril","Halal haram doubtful","Religion sincerity nasihah","Nawawi1."],
+["Hadith2 Jibril Islam iman ihsan Hour signs:","Worship Allah as see Him He sees you","Intentions","Five pillars only","Love brother","Nawawi2/3 syllabus."],
+["Hadith3 Islam built five Shahadah salah zakah hajj:","Sawm Ramadan pillars","Jihad","Marriage","Knowledge","Nawawi3."],
+["Hadith5 innovation religion rejected bidah:","Whoever introduces matter not part rejected","Halal clear","Leave doubtful","Anger do not","Nawawi5."],
+["Hadith6 halal clear haram clear doubtful matters:","Avoid protect religion honour heart piece flesh","Intentions","Sincerity","Purity half faith","Nawawi6."],
+["Hadith7 religion sincerity nasihah Allah Book Messenger:","Leaders Muslims common people","Love brother","Good character","Leave alone","Nawawi7."],
+["Hadith9 prohibition do not do command do ability:","Excessive questioning destroyed previous nations","Halal doubtful","Anger","Purity","Nawawi9."],
+["Hadith16 man asked advice Prophet repeatedly:","Do not get angry la taghdab","Tell truth","Pray night","Give charity","Nawawi16."],
+["Hadith34 change evil hand tongue heart weakest:","Faith enjoin good forbid wrong","Love brother","Intentions","Halal clear","Nawawi34."]
+]);
+
+add("Moral Lessons Quran and Hadith",[
+["Luqman advice son no shirk gratitude parents prayer:","Enjoin good forbid evil patience humility voice donkey","Wealth hoard","Revenge","Pride walk","Q31."],
+["Goodness parents Q17 do not say:","Uff rebuke speak noble lower wing humility mercy","Obey shirk parents","Abandon old age","Shout","Parents."],
+["Honesty do not mix truth falsehood conceal:","Truth knowingly Q2:42 say do Q61","Bribery","Theft","Alcohol","Sidq."],
+["Bribery corruption consume wealth unjustly bribe authorities Q2:188:","Prohibited rishwa","Gift always","Tax zakah","Trade profit","Corruption."],
+["Alcohol gambling maysir intoxicants Satan defilement avoid:","Q5:90 success enmity hatred prayer remembrance","Medicine only","Trade","Food","Khamr."],
+["Stealing fraud short measure Mutaffifin woe:","Give less take full judgement","Hoarding","Usury riba","Bribery","Q83."],
+["Arrogance extravagance Luqman turn cheek people walk:","Exultantly Allah dislike arrogant boastful moderate voice","Confidence","Wealth charity","Leadership","Morals."],
+["Dignity labour rope gather firewood sell better begging:","Hand earning food Prophet Dawud","Idleness worship","Begging honour","Theft need","Hadith."],
+["Modesty dressing believing men women lower gaze guard:","Private parts hijab outer garment recognition protection","Fashion display","Seclusion all","No work women","Q24 33."],
+["Adultery fornication zina do not approach Q17:32:","Immorality evil way punishment witnesses","Marriage mutah","Polygamy justice","Divorce iddah","Sexual morality."],
+["Leadership justice render trusts judge people justice Q4:58:","Everyone shepherd responsible subjects","Family tribe favour","Bribe","Oppression","Amanah."],
+["Trust obligations fulfil contracts promises Q5:1 16:91:","No faith no trust promise breaker hypocrite","Break oath always","Debt ignore","Secret reveal","Amanah."],
+["Taqwa piety righteousness Q2:177 faith prayer zakah patience:","Not turning faces east west alone","Ritual only","Lineage Arab","Wealth","God-conscious."],
+["Tolerance patience perseverance seek help patience prayer:","Allah with patient trials fear hunger loss glad tidings","Revenge","Despair","Anger","Q2:153."],
+["Unity brotherhood hold rope Allah not divide believers:","Brothers reconcile Q3:103 49:10 envy hatred","Tribal pride","Sectarian violence","Nationalism","Ummah."],
+["Enjoin good forbid wrong best nation Q3:110:","Believe Allah moral responsibility hand tongue heart","Silence evil","Force private sin spy","Judge intentions","Hisbah."],
+["Kindness neighbour guest speak good silent Hadith15:","Believe Allah Last Day honour neighbour guest","Wealth display","Anger","Leave doubtful","Nawawi15."],
+["Love brother what love yourself Hadith13:","None believes complete iman","Tribe only","Rich only","Muslim ruler","Brotherhood."],
+["Good character follow bad deed good erase people:","Noble akhlaq taqwa wherever Hadith18","Wealth","Lineage","Knowledge only","Nawawi18."],
+["Leave what does not concern excellence Islam Hadith12:","Avoid useless speech curiosity","Abandon family","No enjoin good","Silence truth","Nawawi12."]
+]);
+
+add("Tawhid Shirk and Articles of Faith",[
+["Tawhid belief absolute Oneness Allah worship:","No partner lordship names attributes worship","Three gods","Saint intercession worship","Nature god","Core Islam."],
+["Kalimat Shahadah la ilaha illallah Muhammad:","Rasulullah no god worthy worship Allah Messenger","Ali wali","Jesus son","Musa prophet only","First pillar."],
+["Surah Ikhlas Q112 Allah Ahad Samad:","One Eternal Refuge begets not begotten comparable none","Kursi throne","Fatihah guidance","Kafirun religion","Tawhid."],
+["Muhammad SAW servant messenger Q18:110 human revelation:","Not divine worship Allah one","Angel","Son God","Final prophet only no human","Servanthood."],
+["Finality prophethood Q33:40 Muhammad Messenger Allah:","Seal prophets khatam no prophet after","First prophet","Arab only","Lawgiver Moses","Final."],
+["Universality message Q7:158 34:28 Messenger to:","All mankind glad tidings warner","Arabs Quraysh only","Madinah Jews","Persians","Universal."],
+["Shirk associating partners Allah worship belief:","Unforgiven if die unrepentant Q4:48 116","Minor sin always","Innovation only","Disbelief angels","Major."],
+["Idol ancestral worship incompatible Tawhid ancestors:","No proof deaf dumb idols Ibrahim argument","Respect parents","Visit graves dua dead worship","History","Shirk."],
+["Trinity doctrine rejected Q4:171 say not Three Allah:","One glory son Jesus messenger Word spirit","Mary god only","Angels daughters","Prophets sons","Christian belief critique."],
+["Atheism denial Creator life worldly time destroys Q45:24:","No knowledge conjecture signs creation","Agnostic worship","Polytheism","Hypocrisy","Kufr."],
+["Superstition fortune telling magic witchcraft shirk practices:","Seek unseen harm benefit other Allah Harut Marut Babylon","Medicine","Astronomy science","Dreams interpretation Yusuf","Incompatible."],
+["Bidah innovation worship religion no basis Prophet companions:","Rejected misguidance fire Hadith5 28","New technology worldly","Ijtihad law","Translation Quran","Innovation."],
+["Articles faith Allah angels books messengers Last Day:","Qadar divine decree good bad six","Salah zakah sawm hajj pillars","Jihad marriage","Quran Sunnah ijma qiyas","Iman."],
+["Angels created light obey Allah Jibril revelation Mikail:","Provision rain Israfil trumpet Izrail death Kiraman Katibin record","Free will rebel Iblis jinn","Eat drink marry","Worshipped","Belief."],
+["Books Tawrah Musa Zabur Dawud Injil Isa:","Quran Muhammad final preserved guidance","Hadith Bukhari","Fiqh Malik","History Tabari","Revelations."],
+["Ulul Azm resolute prophets Nuh Ibrahim Musa Isa:","Muhammad SAW five determination patience","Adam Idris Hud Salih Lut","Yusuf Ayyub Yunus","Zakariya Yahya","Q46."],
+["Last Day resurrection judgement scales sirat Paradise Hell:","Accountability deeds atom good evil","Reincarnation","No afterlife","Soul sleep only","Yawm Qiyamah."],
+["Qadar Allah eternal knowledge decree measure creation:","Qada execution judgement will human responsibility","Fatalism no effort","Free will no Allah knowledge","Chance","Destiny."],
+["Attributes Allah Q59 King Holy Peace Creator Fashioner:","99 names mercy knowledge power hearing seeing unlike creation","Human body","Limited place","Sleep hunger","Asma sifat."],
+["Ihsan worship Allah as though see Him:","He sees you excellence sincerity","Islam pillars","Iman articles","Taqwa fear","Hadith Jibril."]
+]);
+
+add("Ibadah Taharah and Salah",[
+["Ibadah worship obedience Allah all good deeds intention:","Salah zakah sawm hajj charity work honesty","Ritual only","Mosque only","Fasting only","Comprehensive."],
+["Taharah purity physical ritual cleanliness half:","Faith Hadith23 prayer key","Wealth","Knowledge","Lineage","Cleanliness."],
+["Istinja cleaning private parts after toilet water stones:","Left hand modesty dua","Wudu face","Ghusl body","Tayammum earth","Purification."],
+["Wudu ablution face hands elbows head feet intention:","Bismillah order continuity sunnah siwak","Ghusl janabah","Tayammum dust","Istinja","Q5:6."],
+["Things nullify wudu urine stool wind sleep:","Unconscious bleeding opinions touching private","Eating cooked","Laughing outside salah","Walking","Nawaqid."],
+["Ghusl full bath janabah sexual discharge menstruation end:","Intention wash whole body mouth nose","Wudu only","Tayammum","Istinja","Major impurity."],
+["Tayammum dry ablution clean earth no water illness travel:","Face hands intention substitute wudu ghusl","Sand play","Ash impure","Stone idol","Q5:6."],
+["Salah importance pillar direct worship remembrance prevents:","Indecency wrong Q29:45 first account judgement","Wealth","Fame","Exercise only","Prayer."],
+["Five daily Fajr2 Dhuhr4 Asr4 Maghrib3:","Isha4 rakahs fard","Jumuah2 Friday Dhuhr","Witr wajib opinions","Tahajjud night","Times."],
+["Conditions salah purity covering awrah qiblah time intention:","Clean place body clothes","Wealth","Congregation always home invalid","Arabic nationality","Shurut."],
+["Pillars salah takbir Fatiha ruku sujud tashahhud salam:","Standing ability sitting tashahhud final order tranquillity","Adhan iqamah","Dua qunut","Sunnah rawatib","Arkan."],
+["Things vitiate salah talking eating deliberate movement:","Null wudu laughter uncover awrah turn qiblah","Coughing","Forgetting sajdah sahw","Child passing opinions","Mubtilat."],
+["Sujud sahw prostration forgetfulness omission addition:","Before/after salam schools","Invalid repeat always","Ghusl","Tayammum","Correction."],
+["Jumuah Friday congregational khutbah two rakahs obligation:","Adult male resident excuse travel illness women optional","Eid annual","Janazah funeral","Tarawih Ramadan","Weekly."],
+["Eid al-Fitr after Ramadan Eid al-Adha Dhul Hijjah:","Two rakahs khutbah takbir charity sacrifice","Jumuah","Tarawih","Janazah","Festivals."],
+["Janazah funeral prayer standing takbirs dua deceased:","No ruku sujud fard kifayah community","Eid","Istisqa rain","Kusuf eclipse","Funeral."],
+["Tarawih night prayers Ramadan congregation tahajjud:","Qiyam al-layl witr odd","Fajr sunnah","Duha morning","Istikhara decision","Voluntary."],
+["Istikhara prayer seeking Allah guidance decision:","Two rakahs dua choice good","Rain istisqa","Eclipse kusuf","Funeral janazah","Guidance."],
+["Qiblah direction Kaaba Makkah changed Madinah:","Masjid Qiblatain Jerusalem to Kaaba","Madinah Prophet mosque","Jerusalem Aqsa always","East sunrise","Direction."],
+["Adhan call prayer iqamah immediate congregation muezzin:","Bilal first muadhin Madinah","Imam sermon","Takbir Eid","Talbiyah Hajj","Call."]
+]);
+
+add("Zakah Sawm Hajj and Jihad",[
+["Zakah obligatory alms purification growth wealth nisab hawl:","2.5% money trade gold silver year","Voluntary sadaqah","Tax government","Fitr food Ramadan","Pillar."],
+["Nisab minimum threshold gold 85g silver:","595g approx crops livestock rates","Any wealth","House car personal","Salary daily","Threshold."],
+["Zakat al-mal wealth zakat al-anam livestock:","Zakat al-harth crops rain10% irrigation5%","Fitr persons","Sadaqah voluntary","Kharaj land tax","Types."],
+["Zakat al-Fitr end Ramadan food poor purification fast:","Before Eid prayer each Muslim dependent","Wealth year","Livestock","Crops harvest","Fitr."],
+["Recipients zakah Q9:60 poor needy administrators hearts reconciled:","Captives debtors Allah cause stranded traveller eight","Rich relatives only","Mosque building majority","Government salaries all","Masarif."],
+["Sadaqah voluntary charity any amount time smile:","Zakah obligatory specified nisab recipients","Riba","Bribe","Inheritance","Difference."],
+["Sawm fasting Ramadan dawn sunset abstain food drink:","Sexual relations intention taqwa Q2:183","Night eating prohibited","Water allowed","Speech only","Pillar."],
+["Exempt fasting ill traveller pregnant nursing menstruation:","Old unable fidyah qada make up","Student exam automatically","Worker heat always","Child mature","Excuses."],
+["Things vitiate fast deliberate eating drinking intercourse:","Vomiting intentional menstruation apostasy kaffarah intercourse","Forgot eat complete","Injection opinions","Toothpaste caution","Invalidators."],
+["Qada make up missed fast kaffarah expiation:","Free slave fast2 months feed60 poor intercourse Ramadan","Fitr food","Sadaqah smile","Hajj sacrifice","Types."],
+["Laylat al-Qadr last ten Ramadan odd nights better:","Thousand months angels decree worship","Eid Fitr","Arafah Hajj","Ashura Muharram","Q97."],
+["Hajj pilgrimage Makkah Dhul Hijjah once able:","Islam health wealth safety mahram opinions women","Every year obligatory","Umrah Ramadan equal","Madinah obligatory","Pillar."],
+["Types Hajj Ifrad Hajj alone Qiran Hajj Umrah together:","Tamattu Umrah then Hajj sacrifice hady","Umrah only","Jumuah","I tikaf","Manasik."],
+["Arkan Hajj ihram intention Arafah standing Tawaf Ifadah:","Sai Safa Marwah schools shaving","Mina stoning wajib","Muzdalifah night","Farewell tawaf","Essentials."],
+["Day Arafah 9 Dhul Hijjah wuquf dua best:","Hajj is Arafah forgiveness","Eid Adha10 sacrifice","Tarwiyah8 Mina","Tashreeq11-13 stoning","Rite."],
+["Umrah lesser pilgrimage ihram tawaf sai shaving anytime:","No Arafah Mina stoning","Hajj season only","Sacrifice always","Ihram no","Difference."],
+["Ihram state intention talbiyah restrictions perfume hunting:","Cut hair nails marital relations men sewn clothes head cover","Eating","Prayer","Trade","Sacred state."],
+["Jihad striving struggle Allah self wealth tongue:","Defensive fighting rules last resort","Terrorism civilians","Forced conversion no compulsion","Revenge tribe","Concept."],
+["Rules jihad fight those fight you do not transgress:","Women children elderly monks trees protection treaties","Kill prisoners torture","Destroy crops cities","Break covenant","Q2:190."],
+["Greater jihad commonly struggle nafs desires obedience:","Knowledge dawah patience charity parents service","No fighting ever context","Suicide bombing","Oppression","Types."]
+]);
+
+add("Family Marriage Divorce Inheritance",[
+["Marriage nikah contract tranquillity love mercy spouses:","Sakinah mawaddah rahmah Q30:21 chastity children","Temporary pleasure only","Ownership woman","Celibacy superior","Importance."],
+["Conditions marriage consent wali witnesses mahr:","Compatibility kufu offer acceptance publicity","Dowry bride pays groom","Secret no witness","Forced adult virgin opinions","Validity."],
+["Mahr bridal gift husband wife right Q4:4:","Give willingly property protection honour","Price purchase","Father income","Refund divorce always","Dower."],
+["Prohibited marriage mother daughter sister aunt niece:","Foster milk mother sister wife mother stepdaughter conditions","Cousin","Widow brother","Divorced unrelated","Mahram Q4:23."],
+["Prohibited combining two sisters woman aunt:","Simultaneously marriage","Cousins","Widow sister after death/divorce iddah","Milk sister","Q4:23."],
+["Polygamy up to four wives condition:","Justice maintenance time fear injustice one Q4:3 129","Unlimited","No consent maintenance","Equal love heart possible","Family."],
+["Rights wife maintenance housing kind treatment mahr:","Education protection privacy inheritance","Obedience sin","Beating injury","Confiscate property","Duties."],
+["Rights husband respect cooperation guard family property:","Obedience lawful intimacy children upbringing consultation","Worship husband","No maintenance","Violence","Duties."],
+["Ill-treatment idrar retain wife harm prevent remarriage prohibited:","Release kindness Q2:231 arbitration families Q4:35","Talaq revocable","Khul compensation","Zihar mother back","Abuse."],
+["Divorce talaq lawful most hateful Allah last resort:","Arbitration reconciliation iddah kindness","Angry triple encouraged","Secret","No maintenance","Attitude."],
+["Talaq husband pronouncement revocable raj i during iddah:","Take back witness maintenance housing","Khul wife initiative","Faskh judge annul","Mubaraah mutual","Types."],
+["Khul wife seeks separation compensation return mahr:","Fear cannot keep limits Allah judge","Husband talaq","Lian accusation adultery oaths","Ila abstinence oath","Dissolution."],
+["Faskh judicial annulment defect non-maintenance cruelty:","Mubaraah mutual release lian spouses oaths curse","Talaq sunnah","Zihar","Iddah","Types."],
+["Iddah waiting period divorced menstruating three:","Quru cycles pregnant delivery widow four months ten","No remarriage proposal explicit","Maintenance housing raj i","Custody","Q2:228 234."],
+["Ila oath abstain wife four months zihar wife as mother:","Prohibited expiation free slave fast feed","Khul","Lian","Faskh","Dissolution forms."],
+["Custody hadanah child best interest mother early years:","Father maintenance visitation moral safety age schools","Father always infant","Grandparents only","State orphanage","Children."],
+["Inheritance mirath fixed shares Allah Q4:11-12 176:","Debts will max third funeral before distribution","Eldest son all","Women none Jahiliyyah","Adopted son equal","Faraid."],
+["Son daughter ratio residue male share:","Twice female same class responsibilities maintenance","Equal always","Daughter double","Son none","Q4:11."],
+["Wife share husband children one-eighth no children:","One-quarter husband half no child quarter with child","One-third mother","One-sixth parents","Residue son","Shares."],
+["Parents each one-sixth deceased children mother third:","No children siblings reduce sixth","Father residue sometimes","Grandmother","Brother kalala","Shares."]
+]);
+
+add("Sources Law Economic and Political Systems",[
+["Sources Shariah Quran Sunnah Ijma:","Qiyas analogy consensus scholars","Custom urf secondary","Reason desire","King decree","Usul fiqh."],
+["Ijma consensus qualified mujtahids ummah after Prophet:","Binding evidence community error protection","Majority public vote","One imam opinion","Companions only all","Source."],
+["Qiyas analogical deduction new case original illah:","Wine intoxicant drugs prohibition","Quran text","Hadith chain","Consensus","Reasoning."],
+["Four Sunni schools Hanafi Maliki Shafii:","Hanbali founders Abu Hanifa Malik Shafii Ahmad","Jafari Shia","Zahiri Dawud","Sufi orders Qadiriyya","Madhhab."],
+["Abu Hanifa Kufa reason qiyas istihsan Hanafi:","Malik Madinah practice Muwatta","Shafii usul Risala Egypt","Ahmad hadith Musnad Baghdad","Founders."],
+["Imam Shafii systematised usul fiqh Ar-Risala:","Quran Sunnah ijma qiyas","Malik amal Madinah","Hanafi istihsan","Hanbali literal hadith","Contribution."],
+["Riba usury interest prohibited trade permitted Allah:","Q2:275 exploitation loans increase","Profit sale risk","Rent house","Wage labour","Economics."],
+["Tatfif short measure weight fraud Mutaffifin:","Justice scales honesty market","Hoarding ihtikar","Riba interest","Gambling maysir","Trade ethics."],
+["Ihtikar hoarding necessities create scarcity price:","Prohibited harm society monopoly","Saving food family","Trade storage normal","Zakah wealth","Economics."],
+["Islamic revenue zakah jizyah non-Muslim protection kharaj:","Land tax ghanimah spoils fay ushr crops","Income tax modern only","Customs only","Oil royalties","Public finance."],
+["Bayt al-mal public treasury welfare poor infrastructure:","Salaries defence public works accountability Umar diwan","Caliph personal wealth","Mosque donations only","Bank interest","Institution."],
+["Islamic economics ownership Allah trust private property limits:","Zakah halal earning no riba gambling hoarding social justice","Capitalism absolute profit","Communism state all","No private property","System."],
+["Political sovereignty Allah hakimiyyah humans khalifah trust:","Shariah justice consultation accountability","King divine right","Majority unrestricted morality","Priest rule","Politics."],
+["Shura consultation affairs believers Q42:38 Prophet consulted:","Uhud companions opinions leadership","Dictatorship","Hereditary only","No opposition","Governance."],
+["Adalah justice witness even self parents rich poor:","Q4:135 hatred not injustice Q5:8","Tribal favour","Bribe judge","Ruler above law","Justice."],
+["Masuliyah accountability shepherd subjects deeds atom:","Leaders answer Allah people trust amanah","No audit","Obey sin ruler","Wealth private","Responsibility."],
+["Rights non-Muslims no compulsion religion protection life property:","Worship churches synagogues jizyah covenant dhimmi historical","Force Islam","Expel all","No justice courts","Q2:256."],
+["Do not insult gods others lest insult Allah ignorance Q6:108:","Respect dialogue wisdom good argument","Mock idols","Violence","Silence truth","Tolerance."],
+["Islamic political difference Western secular sovereignty people:","Values revelation morality welfare accountability afterlife","No elections consultation possible","Theocracy clergy","No rights minorities","Comparison."],
+["Hisbah enjoin good market weights public morality muhtasib:","Consumer protection fraud prevention","Tax collector","Army commander","Judge qadi","Institution."]
+]);
+
+add("Jahiliyyah and Prophet Muhammad Makkah",[
+["Jahiliyyah pre-Islamic Arabia ignorance idolatry tribal:","Infanticide gambling usury wine revenge polyandry","No poetry generosity","Monotheism all","No trade Makkah","Practices."],
+["Kaaba Makkah idols Hubal Lat Uzza Manat Quraysh:","Pilgrimage trade sanctuary Abraham Ismail origin","Church","Fire temple Persia","Synagogue Madinah","Religion."],
+["Female infanticide buried alive fear poverty shame:","Islam prohibited honour daughters","Dowry","Inheritance women","Marriage consent","Reform."],
+["Prophet Muhammad born Year Elephant approx570 Makkah father:","Abdullah died before birth mother Aminah","Abu Talib uncle guardian","Abdul Muttalib grandfather","Halimah foster","Seerah."],
+["Mother Aminah died Abwa age six grandfather Abdul Muttalib:","Died eight Abu Talib cared shepherd trade","Khadijah wife","Waraqah scholar","Bilal slave","Early life."],
+["Prophet known Al-Amin trustworthy honest trade Khadijah:","Married age25 widow merchant children Fatimah","Aisha later Madinah","Hafsah Umar daughter","Maymunah","Character."],
+["Black Stone arbitration Quraysh clans cloth corners Prophet:","Placed stone prevented bloodshed wisdom","Built Kaaba alone","Destroyed idols","Led army","Hajar Aswad."],
+["First believers Khadijah Abu Bakr Ali Zayd:","Waraqah recognition secret dawah Dar Arqam","Umar Hamzah later","Uthman Talha Zubayr","Ansar Madinah","Makkah."],
+["Public dawah Safa warning Quraysh mocked persecuted:","Abu Lahab uncle opposition boycott clan","King Heraclius","Negus Abyssinia","Taif rejection","Makkah."],
+["Persecution Bilal Umayyah rock Ahad Ahad Sumayyah:","First martyr Yasir family Ammar","Hamzah Uhud","Jaafar Abyssinia","Musab Madinah","Suffering."],
+["Hijrah Abyssinia Negus Christian king Jaafar recited:","Maryam Surah protection asylum Quraysh envoys Amr","Madinah Ansar","Taif Thaqif","Yemen Muadh","Africa contact."],
+["Boycott Banu Hashim Muttalib Shi b Abi Talib three years:","No marriage trade food hardship ended document termites","Badr battle","Hudaybiyyah treaty","Conquest Makkah","Persecution."],
+["Year Sorrow Khadijah Abu Talib died Taif:","Stoned rejected dua angel mountains mercy","Isra Miraj","Aqabah pledges","Hijrah Madinah","Hardship."],
+["Isra night journey Makkah Aqsa Jerusalem Miraj heavens:","Five daily prayers gift Sidratul Muntaha","Qiblah change","Fasting Ramadan","Hajj farewell","Miracle."],
+["Aqabah pledges Yathrib Aws Khazraj Musab ibn Umayr:","Teach Islam prepare Hijrah Ansar","Abyssinia Negus","Taif chiefs","Quraysh treaty","Madinah."],
+["Hijrah622 Prophet Abu Bakr Cave Thawr Ali bed:","Suraqah pursuit Quba mosque Madinah calendar","Abyssinia","Taif","Khandaq trench","Migration."],
+["Prophet qualities honesty mercy patience humility courage:","Forgiveness generosity justice simplicity leadership","Wealth pride revenge","Tribal arrogance","Cruelty","Uswah hasanah."],
+["Makkah dawah emphasis Tawhid resurrection morality patience:","No fighting permission persecution","Law zakah inheritance","State constitution","Jihad battles","Stage."],
+["Hamzah Umar conversion strengthened Muslims public prayer:","Dar Arqam secret to Kaaba courage","Abu Bakr first man","Ali child","Uthman wealth","Makkah."],
+["Islam reforms Jahiliyyah equality piety women inheritance:","Prohibit infanticide usury gambling alcohol gradual justice","Abolish trade poetry","No family","Tribal revenge","Reforms."]
+]);
+
+add("Prophet Muhammad Madinah Battles Farewell",[
+["Madinah Prophet built mosque Quba Nabawi brotherhood:","Muhajirun Ansar muakhah social unity","Kaaba rebuild","Market tax","Palace","Administration."],
+["Constitution Madinah Sahifah tribes Jews Muslims one ummah:","Rights defence religious freedom justice disputes Prophet","Expel Jews immediate","Arab only","No non-Muslim rights","Charter."],
+["Adhan Bilal qiblah Kaaba fasting Ramadan zakah laws:","Madinan community legislation","Makkah secret","Abyssinia asylum","Taif","Development."],
+["Badr2AH Ramadan 313 Muslims caravan Abu Sufyan Quraysh army:","Victory angels prisoners ransom Furqan","Uhud archers defeat","Khandaq trench Salman","Tabuk Romans","Battle."],
+["Badr causes Quraysh persecution confiscated property caravan:","Defence survival dawah prestige","Conquer Makkah","Jewish tribes","Persian empire","Causes effects."],
+["Uhud3AH Hamzah martyred archers left hill Khalid cavalry:","Disobedience lesson Prophet wounded rumour death","Victory Badr","Trench confederates","Hudaybiyyah peace","Battle."],
+["Khandaq5AH trench Salman Persian confederates Quraysh Ghatafan:","Banu Qurayzah betrayal wind Nuaym diplomacy withdrawal","Badr caravan","Uhud archers","Khaybar Jews","Battle."],
+["Hudaybiyyah6AH treaty Quraysh ten years peace return:","Umrah next year apparent disadvantage victory letters kings dawah","Conquest Makkah8","Badr2","Tabuk9","Diplomacy."],
+["Letters Heraclius Byzantine Khosrow Persia Muqawqis Egypt:","Negus Abyssinia universal dawah diplomacy","Quraysh boycott","Jewish Khaybar","Roman Tabuk","After Hudaybiyyah."],
+["Khaybar7AH Jewish fortresses Ali banner agriculture share:","Safiyyah marriage poison attempt","Banu Nadir exile","Qurayzah judgement","Fadak","Campaign."],
+["Conquest Makkah8AH Ramadan amnesty general who enters:","Abu Sufyan house mosque home safe idols destroyed Kaaba","Massacre Quraysh","Exile all","Tax jizyah Makkah","Fath Makkah."],
+["Hunayn Hawazin Thaqif ambush pride numbers lesson:","Allah help Prophet steadfast Abbas call victory","Badr angels","Uhud archers","Tabuk hardship","Battle."],
+["Tabuk9AH Romans Byzantine hardship army Usrah Uthman equipped:","Hypocrites excuses Kaab repentance no battle","Persia Qadisiyyah Umar","Yarmouk Abu Bakr Umar","Muta Zayd Jaafar","Expedition."],
+["Farewell Pilgrimage10AH Arafah sermon sanctity life property:","Women rights usury blood revenge abolished Quran Sunnah equality piety","Succession Ali explicit Sunni interpretation","Hajj abolished","Madinah constitution","Khutbah."],
+["Prophet died11AH Madinah Aisha room buried there Abu Bakr:","Who worshipped Muhammad dead Allah Living Quran3:144","Ali caliph immediate consensus","Umar revelation continued","Fatima successor","Death."],
+["Administration Madinah shura judges governors zakah collectors:","Muadh Yemen Ali judges scribes treaties market hisbah","Hereditary monarchy","Priesthood","Tribal revenge","Governance."],
+["Prophet family wives Mothers Believers Khadijah Aisha Hafsah:","Fatimah Ali Hasan Husayn grandchildren","Maryam mother Isa","Asiyah Pharaoh wife","Hajar Ismail","Household."],
+["Prophet mercy animals children servants Anas ten years:","Never struck insulted forgave Taif Makkah enemies","Revenge personal","Luxury palace","Harsh Bedouin","Character."],
+["Sunnah practical example worship family leadership social:","Uswah hasanah Q33:21 obey Messenger","Optional culture Arab only","Quran alone reject hadith","Saint worship","Lessons."],
+["Madinah stage state law jihad treaties hypocrites Ahl Kitab:","Community building defence justice","Secret individual dawah Makkah","No politics religion","Monarchy empire","Seerah."]
+]);
+
+add("Rightly Guided Caliphs",[
+["Khulafa Rashidun Abu Bakr Umar Uthman:","Ali rightly guided caliphs 632-661","Muawiyah Umayyad","Harun Abbasid","Salahuddin Ayyubid","History."],
+["Abu Bakr Siddiq first caliph Saqifah Banu Saidah:","Ansar Muhajirun allegiance unity Ridda wars","Ali nominated Ghadir Shia view","Umar appointed committee","Uthman shura six","Caliph."],
+["Abu Bakr fought Ridda apostasy false prophets Musaylimah:","Withheld zakah compilation Quran Yamama","Persia conquest Qadisiyyah Umar","Egypt Amr Umar","Naval Cyprus Uthman","Achievements."],
+["Abu Bakr qualities companion cave Hijrah wealth Tabuk:","Truthfulness gentleness firmness","Sword Allah Khalid","Compiler mushaf Uthman","Gate knowledge Ali","Siddiq."],
+["Umar ibn Khattab second caliph Faruq justice administration:","Diwan registers provinces judges calendar Hijri","Mushaf standard Uthman","Nahrawan Ali","Ridda Abu Bakr","Achievements."],
+["Umar conquests Syria Yarmouk Persia Qadisiyyah Egypt:","Jerusalem keys Sophronius assurance churches","Makkah conquest Prophet","Spain Tariq Umayyad","Constantinople Ottoman","Expansion."],
+["Umar reforms Bayt mal stipends land kharaj cities garrisons:","Accountability governors night patrol famine Ramada","Navy Muawiyah Uthman","Quran copies","Siffin arbitration Ali","Administration."],
+["Umar assassinated Abu Lulu Persian slave Fajr mosque:","Shura six choose Uthman","Ali Kharijite Ibn Muljam","Uthman rebels house","Husayn Karbala Yazid","Death."],
+["Uthman ibn Affan Dhun Nurayn married Prophet daughters:","Ruqayyah Umm Kulthum wealth Tabuk well Rumah","Aisha Hafsah","Fatimah Ali","Khadijah","Caliph."],
+["Uthman standard Quran copies provinces expansion:","Cyprus navy North Africa Armenia Khurasan","Ridda wars","Diwan Umar","Camel battle Ali Aisha","Achievements."],
+["Uthman grievances governors relatives Marwan land grants:","Rebels Egypt Kufa Basra siege martyred Quran reading","Kharijites Nahrawan","Muawiyah Siffin","Yazid Karbala","Fitnah."],
+["Ali ibn Abi Talib cousin son-in-law Fatimah first child Muslim:","Knowledge courage Khaybar gate Prophet bed Hijrah","Siddiq cave","Faruq justice","Dhun Nurayn","Caliph."],
+["Ali caliphate Camel Jamal Aisha Talha Zubayr Basra:","Siffin Muawiyah arbitration Amr Abu Musa Kharijites","Ridda Musaylimah","Yarmouk Romans","Qadisiyyah Persians","Civil war."],
+["Kharijites seceded arbitration la hukma illa lillah:","Takfir sinners Nahrawan Ali fought","Shia supporters Ali","Murjiah postponement","Mutazilah reason","Sect."],
+["Ali assassinated Ibn Muljam Kharijite Kufa mosque Ramadan:","Hasan abdication Muawiyah unity year","Umar Abu Lulu","Uthman rebels","Husayn Yazid","Death."],
+["Hasan ibn Ali peace treaty Muawiyah avoid bloodshed:","Year Unity Am al-Jamaah Umayyad begins","Karbala Husayn","Mukhtar revenge","Abbasid revolution","History."],
+["Caliphs selection shura allegiance bayah no hereditary:","Consultation competence piety accountability","Divine right kings","Priest election","Military coup ideal","Political lessons."],
+["Companions Sahabah met Prophet believed died Muslim:","Virtues Abu Bakr Umar Uthman Ali Asharah Mubashsharah","Tabiun successors","Taba Tabiun","Mujaddid reformers","Terminology."],
+["Asharah Mubashsharah ten promised Paradise includes Talha Zubayr:","Abdur Rahman Sad Said Abu Ubaydah","Muawiyah Amr Khalid","Hasan Husayn Hamzah","Bilal Salman","Hadith."],
+["Rightly guided period expansion administration law preservation:","Quran state justice consultation welfare","Empire luxury hereditary later","Colonial Europe","Ottoman caliphate","Contributions."],
+["Fitnah civil wars lessons unity justice avoid takfir:","Arbitration dialogue patience leadership accountability","Revenge tribe","Sectarian hatred","Assassination politics","Application."]
+]);
+
+add("Islam in Africa and West Africa",[
+["First Hijrah Abyssinia Ethiopia Negus Ashamah Christian:","Jaafar Maryam asylum justice no oppression","Egypt Amr Umar","Morocco Uqba","Sudan Funj","Africa."],
+["Islam Egypt Amr ibn As Umar conquest Fustat mosque:","Copts protection jizyah Alexandria library debate","Abyssinia Negus","Andalusia Tariq","Mali Mansa Musa","Spread."],
+["North Africa Uqba ibn Nafi Qayrawan Tunisia Umayyad:","Berber Islamisation Musa ibn Nusayr Spain711","Songhai Askia","Borno Kanem","Sokoto Danfodio","History."],
+["Trans-Saharan trade gold salt slaves books Islam West Africa:","Traders teachers preachers peaceful gradual","Crusaders","Portuguese ships first","Arab armies Ghana","Spread."],
+["Murabitun Almoravids Yusuf ibn Tashfin reform Sahara:","Ghana decline Islamisation Berber Sanhaja","Almohads Ibn Tumart","Fatimids Egypt Shia","Ottomans Algeria","Movement."],
+["Sufi orders Qadiriyya Tijaniyya spread West Africa:","Spiritual education brotherhoods local adaptation","Wahhabi Arabia","Deoband India","Nurcu Turkey","Islamisation."],
+["Mujaddidun renewers Usman Danfodio Sokoto jihad:","Shehu reform Hausaland education Fulani","Ahmad Baba Timbuktu scholar","Al-Maghili Kano advice","Askia Songhai hajj","West Africa."],
+["Ghana Empire Soninke gold trade Islam merchants capital:","Kumbi Saleh Muslim quarter king traditional","Mali Sundiata","Songhai Gao Askia","Borno Kanem Chad","Empire."],
+["Mali Empire Sundiata Keita Mansa Musa hajj1324:","Gold Cairo Timbuktu Sankore mosque scholars","Ghana Kumbi","Songhai Sunni Ali","Hausa Kano walls","Empire."],
+["Mansa Musa pilgrimage wealth charity architecture:","Ibrahim Saheli mosque Timbuktu Gao diplomacy Egypt","Askia Muhammad laws","Danfodio Sokoto","Ahmad Baba library","Mali."],
+["Songhai Sunni Ali expansion Niger Askia Muhammad:","Hajj administration provinces judges Islam Timbuktu scholarship","Mansa Musa gold","Ghana Soninke","Borno Idris Alooma","Empire."],
+["Timbuktu Sankore University manuscripts astronomy law medicine:","Ahmad Baba scholar library Moroccan invasion1591","Al-Azhar Cairo","Baghdad Wisdom","Fez Qarawiyyin","Education."],
+["Kanem-Borno Mai Idris Alooma Islam military administration:","Lake Chad trade slaves horses scholars diplomacy Ottoman","Mali gold","Ghana salt","Songhai Niger","Empire."],
+["Kano Hausa Islam Wangara traders Muhammad Rumfa:","Al-Maghili reforms market leather textiles scholarship","Sokoto Danfodio later","Borno Chad","Timbuktu Mali","City."],
+["Sokoto Caliphate Usman Danfodio1804 jihad Hausa states:","Abdullahi Bello scholarship administration emirates Shariah","Mali Mansa Musa","Songhai Askia","Ghana Almoravids","Nigeria."],
+["Sheikh al-Maghili North African scholar advised:","Kano Katsina Songhai Askia Islamic governance","Danfodio Sokoto","Ahmad Baba Timbuktu","Ibn Battuta travel","Scholar."],
+["Ibn Battuta Moroccan traveller Mali Delhi China:","Rihla observations Muslim world14th century","Ibn Khaldun Muqaddimah sociology","Ibn Sina medicine","Al-Ghazali Ihya","Traveller."],
+["Impact Islam West Africa Arabic literacy law courts:","Architecture dress calendar names trade trust urbanisation","Abolish all local culture","No women education","Only slavery","Civilisation."],
+["Economic impact Timbuktu Kano Borno trade networks:","Gold salt kola leather slaves books credit partnership","Oil petroleum","Cocoa Ghana","Groundnut colonial only","Trade."],
+["Challenges Islam West Africa syncretism colonialism slave trade:","Missionary education secularism extremism poverty ignorance","No scholars","No trade","Arab language only","Contemporary."]
+]);
+
+add("Islamic Education and Civilisation",[
+["First revelation Iqra read Lord taught pen:","Man knew not knowledge worship Allah Q96","Salah pillar","Zakah wealth","Hajj Makkah","Education."],
+["Q39:9 are those know equal not know people understanding:","Knowledge rank fear Allah scholars Fatir28","Wealth equal","Lineage","Age","Quran."],
+["Hadith seeking knowledge obligatory every Muslim:","Male female path Paradise angels wings student","Only scholars","Arabic only","Children only","Ibn Majah."],
+["Islamic education aim worship Allah character useful knowledge:","World hereafter balance spiritual moral intellectual","Job wealth only","Memorisation no understanding","Secular no religion","Objectives."],
+["House Wisdom Bayt al-Hikmah Baghdad Abbasid translation:","Greek Persian Indian science Hunayn ibn Ishaq","Al-Azhar Fatimid Cairo","Nizamiyyah Seljuk Baghdad","Sankore Timbuktu","Institution."],
+["Al-Azhar Cairo founded Fatimid970 Sunni scholarship:","Quran fiqh Arabic sciences global students","Baghdad Wisdom","Cordoba Umayyad Spain","Fez Qarawiyyin Fatima Fihri","University."],
+["Nizamiyyah Baghdad Nizam al-Mulk Seljuk madrasa:","Al-Ghazali taught theology law","Ibn Sina medicine Bukhara","Ahmad Baba Timbuktu","Danfodio Sokoto","Institution."],
+["Ibn Sina Avicenna Canon Medicine philosophy:","Qanun Europe centuries Bukhara Hamadan","Al-Razi smallpox measles Rhazes","Ibn Rushd Averroes Aristotle Cordoba","Al-Khwarizmi algebra Baghdad","Scholar."],
+["Al-Ghazali Ihya Ulumuddin revival religious sciences:","Tahafut philosophers Sufi ethics education child","Canon medicine","Muqaddimah sociology","Rihla travel","Scholar."],
+["Ibn Rushd Averroes Cordoba philosophy medicine law:","Commentaries Aristotle Europe Bidayat Mujtahid fiqh","Ibn Sina Canon","Al-Ghazali Ihya","Ibn Khaldun history","Scholar."],
+["Ar-Razi Rhazes medicine smallpox measles clinical:","Al-Hawi comprehensive hospital Baghdad Rayy","Algebra Khwarizmi","Optics Ibn Haytham","Astronomy Biruni","Scholar."],
+["Ibn Khaldun Muqaddimah sociology history asabiyyah:","Group solidarity dynasties economics civilisation cycles","Travel Rihla Battuta","Medicine Canon Sina","Theology Ghazali","Scholar."],
+["Al-Khwarizmi algebra algorithm House Wisdom Baghdad:","Mathematics astronomy geography","Optics Haytham","Chemistry Jabir","Medicine Razi","Science."],
+["Ahmad Baba Timbuktu scholar manuscripts law history:","Library seized Moroccan invasion Marrakesh exile","Danfodio Sokoto jihad","Maghili Kano","Bello Infaq Maysur","West Africa."],
+["Usman Danfodio works education women teachers Yan Taru:","Asma daughter poetry Hausa Fulfulde Arabic reform","Ahmad Baba","Askia Muhammad","Mansa Musa","Sokoto."],
+["Muhammad Bello Sultan Sokoto Infaq al-Maysur history:","Administration scholarship jihad state","Abdullahi brother Gwandu","Asma sister","Danfodio father","Scholar."],
+["Islamic civilisation contributions algebra optics medicine:","Astronomy chemistry architecture calligraphy hospitals libraries","Printing Gutenberg Europe","Steam engine Britain","Electricity Edison","Heritage."],
+["Waqf endowment funded mosques schools hospitals water:","Charitable trust perpetuity public welfare","Zakah recipients only","Jizyah tax","Ghanimah spoils","Institution."],
+["Madrasa curriculum Quran Hadith fiqh Arabic logic:","Astronomy medicine mathematics philosophy debate ijazah licence","Only memorise","No science","Greek prohibited all","Education."],
+["Contemporary Muslim education integrate revelation science character:","Technology ethics research women access critical thinking","Reject modern knowledge","Memorisation only","Secular immoral all","Application."]
+]);
+
+const notes={
+"Quran Revelation Preservation Tafsir Tajwid":`<h3>Quran Revelation Preservation</h3><p>Cave Hira tahannuth first Iqra Al-Alaq Jibril Khadijah Waraqah modes wahy Q42:51 piecemeal23 years strength gradual. Makkan Tawhid resurrection short, Madinan law community long. Scribes memorisation Abu Bakr compilation Yamama Zayd Hafsa Uthman standard copies Quraysh. Divine preservation Q15:9 ijaz no contradiction. Tafsir Quran Sunnah companions Arabic asbab nuzul, Tajwid makharij sifat madd ghunnah waqf.</p>`,
+"Selected Suwar and Ayat Lessons":`<h3>Selected Suwar</h3><p>Fatihah guidance worship, Adiyat ingratitude wealth, Qariah judgement scales, Takathur rivalry graves, Asr faith deeds truth patience, Humazah slander hoarding Hutamah, Maun orphan prayer show, Kawthar abundance sacrifice, Kafirun no compromise, Nasr victory forgiveness, Masad Abu Lahab, Ikhlas Tawhid, Falaq Nas refuge whisperer. Ala Duha Inshirah Tin Alaq Qadr Bayyinah Zalzalah, Ayat Kursi sovereignty, Amanar Rasul faith, Laqad Jaakum Messenger mercy.</p>`,
+"Hadith History Authentication Nawawi":`<h3>Hadith Nawawi</h3><p>Hadith saying action approval Sunnah explains Quran, isnad chain matn text sahih hasan daif mutawatir ahad narrator upright precision continuity defect. Six books Bukhari Muslim Abu Dawud Tirmidhi Nasai Ibn Majah, Malik Muwatta Madinah. Nawawi hadith intentions Jibril Islam iman ihsan pillars innovation halal doubtful sincerity prohibition anger love brother purity change evil.</p>`,
+"Moral Lessons Quran and Hadith":`<h3>Moral Lessons</h3><p>Luqman Tawhid parents prayer patience humility, parents uff mercy, honesty bribery alcohol gambling stealing short measure arrogance extravagance dignity labour modesty zina leadership justice trust taqwa patience unity enjoin good neighbour guest love brother character leave useless.</p>`,
+"Tawhid Shirk and Articles of Faith":`<h3>Tawhid Articles Faith</h3><p>Tawhid Oneness lordship worship names attributes Shahadah Ikhlas Muhammad servant final universal Messenger. Shirk idols ancestors Trinity atheism superstition fortune magic cult bidah unforgiven unrepentant. Articles Allah angels books prophets Ulul Azm Last Day Qadar qada, attributes unlike creation, ihsan worship seeing Allah.</p>`,
+"Ibadah Taharah and Salah":`<h3>Taharah Salah</h3><p>Ibadah comprehensive intention good deeds, taharah istinja wudu nullifiers ghusl tayammum purity half faith. Salah pillar remembrance prevents evil five times conditions pillars invalidators sahw Jumuah Eid janazah tarawih istikhara qiblah adhan iqamah Bilal.</p>`,
+"Zakah Sawm Hajj and Jihad":`<h3>Zakah Sawm Hajj Jihad</h3><p>Zakah nisab hawl2.5% livestock crops fitr recipients Q9:60 sadaqah voluntary. Sawm Ramadan taqwa exemptions invalidators qada kaffarah Laylat Qadr. Hajj Ifrad Qiran Tamattu ihram Arafah tawaf sai Mina sacrifice Umrah difference. Jihad striving self wealth tongue defensive fighting rules civilians treaties no compulsion.</p>`,
+"Family Marriage Divorce Inheritance":`<h3>Family Law</h3><p>Marriage sakinah love mercy consent wali witnesses mahr prohibited mahram milk combining sisters polygamy justice rights maintenance kindness arbitration. Divorce talaq khul faskh mubaraah lian iddah ila zihar custody best interest. Inheritance debts will third fixed shares son daughter wife husband parents siblings kalala faraid.</p>`,
+"Sources Law Economic and Political Systems":`<h3>Law Economics Politics</h3><p>Sources Quran Sunnah ijma qiyas schools Hanafi Maliki Shafii Hanbali founders methods. Riba tatfif ihtikar prohibited, revenue zakah jizyah kharaj ghanimah Bayt mal welfare private property trust social justice. Sovereignty Allah khalifah shura adala masuliyah rights non-Muslims no compulsion respect dialogue hisbah market.</p>`,
+"Jahiliyyah and Prophet Muhammad Makkah":`<h3>Jahiliyyah Makkah Seerah</h3><p>Idolatry infanticide gambling usury tribal revenge reforms equality women. Prophet birth Elephant Abdullah Aminah Halimah Abdul Muttalib Abu Talib Al-Amin Khadijah Black Stone, first believers secret public dawah persecution Bilal Sumayyah Abyssinia Negus Jaafar boycott Year Sorrow Taif Isra Miraj Aqabah Hijrah Thawr Quba.</p>`,
+"Prophet Muhammad Madinah Battles Farewell":`<h3>Madinah Seerah</h3><p>Mosque brotherhood Constitution Jews rights adhan qiblah Ramadan zakah, Badr Uhud archers Khandaq trench Salman Hudaybiyyah diplomacy letters kings Khaybar conquest Makkah amnesty idols Hunayn Tabuk, Farewell sermon life property women usury equality Quran Sunnah, death Aisha Abu Bakr, administration shura judges governors treaties mercy character.</p>`,
+"Rightly Guided Caliphs":`<h3>Khulafa Rashidun</h3><p>Abu Bakr Saqifah Ridda Quran compilation, Umar Faruq diwan calendar conquests Jerusalem Egypt Persia justice assassination, Uthman Dhun Nurayn mushaf expansion grievances martyrdom, Ali knowledge Khaybar Camel Siffin arbitration Kharijites assassination Hasan peace Muawiyah. Shura bayah accountability companions Asharah fitnah lessons unity.</p>`,
+"Islam in Africa and West Africa":`<h3>Islam Africa West Africa</h3><p>Abyssinia Negus Egypt Amr North Africa Uqba Berbers Spain, trans-Saharan traders teachers Murabitun Sufi Qadiriyya Tijaniyya mujaddidun Danfodio. Ghana Kumbi gold Mali Sundiata Mansa Musa Timbuktu Songhai Askia Kanem-Borno Idris Kano Rumfa Maghili Sokoto, impact Arabic law architecture trade urbanisation challenges syncretism colonialism.</p>`,
+"Islamic Education and Civilisation":`<h3>Education Civilisation</h3><p>Iqra pen knowledge obligatory worship character world hereafter, Bayt Hikmah Baghdad Azhar Cairo Nizamiyyah Sankore waqf madrasa ijazah. Ibn Sina medicine Ghazali Ihya Ibn Rushd Aristotle Razi smallpox Ibn Khaldun Muqaddimah Khwarizmi algebra Ahmad Baba Danfodio Asma Bello, integrate revelation science ethics women research.</p>`
+};
+
+registerSubject("Islamic Studies",{
+ topics:Object.keys(notes),
+ notes:notes,
+ questions:questions
+});
+})();
