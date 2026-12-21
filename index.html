@@ -24,7 +24,8 @@ nav button{background:transparent;border:1px solid var(--line);color:var(--muted
 nav button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 main{max-width:1180px;margin:25px auto;padding:0 18px 50px}
 .page{display:none}.page.active{display:block}
-h2{font-size:1.45rem;margin-bottom:8px}h3{font-size:1.05rem;margin-bottom:8px}
+h2{font-size:1.45rem;margin-bottom:8px}h3{font-size:1.05rem;margin:12px 0 8px}
+h4{font-size:.98rem;margin:12px 0 6px;color:var(--accent2)}
 .muted{color:var(--muted)}.small{font-size:.86rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:18px 0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:12px 0}
@@ -47,80 +48,51 @@ select,input,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid
 .topic-item{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--panel2);padding:11px;border-radius:9px;margin:7px 0}
 hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
+#noteContent p{margin:8px 0}
+#noteContent ul,#noteContent ol{margin:8px 0 8px 22px}
+#noteContent li{margin:5px 0}
+.example{background:#211a37;border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin:10px 0}
+.trap{background:#4b202d;border-left:4px solid var(--bad);padding:10px 12px;border-radius:8px;margin:10px 0}
 @media(max-width:600px){header h1{font-size:1.25rem}main{margin-top:17px}.card{padding:14px}}
-
-/* =========================================
-   LOGIN AND SIGN-UP DESIGN
-========================================= */
-
-.auth-container {
-    max-width: 450px;
-    margin: 25px auto;
-    padding: 22px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 15px;
-}
-
-.auth-container h2 {
-    color: var(--accent2);
-    margin-bottom: 8px;
-}
-
-.auth-container input {
-    margin-bottom: 12px;
-}
-
-.auth-message {
-    margin-top: 12px;
-    font-size: 14px;
-}
-
-.auth-buttons {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.auth-buttons button {
-    flex: 1;
-}
-
-.forgot-password {
-    width: 100%;
-    margin-top: 10px;
-    background: transparent;
-    border: 1px solid var(--line);
-    color: var(--accent2);
-}
-
+.auth-container{max-width:450px;margin:25px auto;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px}
+.auth-container h2{color:var(--accent2);margin-bottom:8px}
+.auth-container input{margin-bottom:12px}
+.auth-message{margin-top:12px;font-size:14px}
+.auth-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.auth-buttons button{flex:1}
+.forgot-password{width:100%;margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--accent2)}
+.subject-list{max-height:230px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:10px;background:#130f24;margin-bottom:12px}
+.subject-list label{display:flex;align-items:center;gap:9px;color:var(--text);margin:7px 0;cursor:pointer}
+.subject-list input{width:auto;margin:0}
 </style>
 </head>
 <body>
 <div class="auth-container" id="authContainer">
     <h2>Welcome to JAMB Study Hub</h2>
     <p class="muted">Sign in or create an account to continue.</p>
-
     <label for="authEmail">Email Address</label>
     <input type="email" id="authEmail" placeholder="Enter your email">
-
     <label for="authPassword">Password</label>
     <input type="password" id="authPassword" placeholder="Enter your password">
-
+    <label>Your subjects (new accounts: pick exactly 3)</label>
+    <p class="small muted">Use of English is compulsory for everybody.</p>
+    <div class="subject-list" id="signupSubjects"></div>
     <div class="auth-buttons">
         <button onclick="signUp()">Create Account</button>
         <button onclick="signIn()">Log In</button>
     </div>
-
-    <button class="forgot-password" onclick="forgotPassword()">
-        Forgot password?
-    </button>
-
-    <button class="secondary" onclick="signOut()" style="width:100%;margin-top:10px;">
-        Log Out
-    </button>
-
+    <button class="forgot-password" onclick="forgotPassword()">Forgot password?</button>
+    <button class="secondary" onclick="signOut()" style="width:100%;margin-top:10px;">Log Out</button>
     <p id="authMessage" class="auth-message"></p>
+</div>
+
+<div class="auth-container" id="subjectSetup" hidden>
+    <h2>Pick your 3 subjects</h2>
+    <p class="muted">Use of English is compulsory. Pick the other 3 subjects you are writing in JAMB. You can change them later.</p>
+    <div class="subject-list" id="setupSubjects" style="margin-top:14px"></div>
+    <button style="width:100%" onclick="saveSubjects()">Save my subjects</button>
+    <button class="secondary" id="cancelSubjectsBtn" style="width:100%;margin-top:10px" onclick="cancelSubjectChange()" hidden>Cancel</button>
+    <p id="setupMessage" class="auth-message"></p>
 </div>
 
 <div id="appContent" hidden>
@@ -128,7 +100,11 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 <h1>JAMB Study Hub</h1>
 <p>Learn by topic • Practise at your pace • Track your progress</p>
 <p class="small muted" id="userEmail"></p>
-<div class="actions"><button class="secondary" onclick="signOut()">Log Out</button></div>
+<p class="small muted" id="userSubjects"></p>
+<div class="actions">
+<button class="secondary" onclick="openSubjectChange()">Change Subjects</button>
+<button class="secondary" onclick="signOut()">Log Out</button>
+</div>
 <nav id="nav">
 <button class="active" data-page="home">Home</button>
 <button data-page="practice">Practice</button>
@@ -155,7 +131,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 <div class="actions"><button onclick="showPage('practice')">Start practice</button>
 <button class="secondary" onclick="showPage('notes')">Read notes</button></div></div>
 <div class="card"><h3>Important note</h3>
-<p class="small muted">The practice bank contains original JAMB-style revision questions. Check the current official JAMB IBASS syllabus for the final examinable wording.</p></div>
+<p class="small muted">The practice bank contains original JAMB-style revision questions. Check the current official JAMB IBASS syllabus for the final examinable wording and your correct subject combination.</p></div>
 </section>
 
 <section class="page" id="practice">
@@ -165,14 +141,13 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 <div><label>Subject</label><select id="pSubject"></select></div>
 <div><label>Topic</label><select id="pTopic"></select><p id="topicQuestionCount" class="small muted"></p></div>
 <div><label>Number of questions</label><select id="pAmount">
-<option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="all">All available</option>
+<option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="all">All available</option>
 </select></div>
 <div><label>Time (minutes)</label><input type="number" id="pTime" value="10" min="1" max="180">
 <p class="small muted">Set your own countdown time.</p></div>
 </div>
 <div class="actions"><button onclick="startPractice()">Start practice</button>
 <button class="secondary" onclick="startMixedPractice()">Mixed-subject practice</button></div></div>
-
 <div id="quizArea" class="card" hidden>
 <div class="row"><div class="muted" id="qCounter"></div>
 <div style="text-align:right"><div class="muted small">TIME LEFT</div>
@@ -198,14 +173,13 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 <p id="mockAttemptInfo" class="small muted"></p>
 <div class="actions"><button id="mockStartBtn" onclick="startScheduledMock()">Start CBT mock</button></div>
 <hr>
-<p class="small muted"><b>Exam rules:</b> one attempt per day. The timer is fixed at 120 minutes and cannot be changed. English: 60 questions. Biology, Chemistry and Physics: 40 questions each. Total: 180 questions. Once submitted or the timer expires, that day's attempt is used.</p>
-<p class="small muted"><b>Question bank status:</b> <span id="mockBankCount">0</span> questions available. Each mock selects 180 questions from the bank, grouped subject by subject.</p>
+<p class="small muted"><b>Exam rules:</b> one attempt per day. The timer is fixed at 120 minutes and cannot be changed. English: 60 questions. Your other 3 subjects: 40 questions each. Total: 180 questions.</p>
+<p class="small muted"><b>Your subjects:</b> <span id="mockSubjects"></span></p>
 </div>
-
 <div id="cbtExamArea" class="card" hidden>
 <div class="row">
 <div><span class="pill">CBT EXAM</span><p class="muted" id="cbtCounter"></p></div>
-<div style="text-align:right"><div class="muted small">TIME LEFT</div><div id="mockTimer">02:40:00</div></div>
+<div style="text-align:right"><div class="muted small">TIME LEFT</div><div id="mockTimer">02:00:00</div></div>
 </div>
 <div class="progress"><span id="cbtProgress"></span></div>
 <div class="actions" id="cbtSubjectTabs" style="margin:10px 0"></div>
@@ -216,7 +190,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 <button class="success" onclick="finishCBTExam(false)">Submit exam</button>
 </div>
 <hr><h3>Question navigator</h3>
-<p class="small muted">Green means answered. Select a number to jump to that question. Use the subject buttons above to switch between English, Biology, Chemistry and Physics.</p>
+<p class="small muted">Green means answered. Use the subject buttons above to switch subjects.</p>
 <div class="mock-grid" id="cbtPalette"></div>
 </div>
 <div id="cbtResult" class="card" hidden></div>
@@ -230,7 +204,10 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 <div><label>Topic</label><select id="nTopic"></select></div>
 </div>
 <div id="noteContent" class="card"></div>
+<div class="actions">
 <button class="success" id="completeBtn" onclick="markTopicComplete()">Mark topic as completed</button>
+<button class="secondary" onclick="practiseThisTopic()">Practise this topic</button>
+</div>
 </div>
 </section>
 
@@ -262,330 +239,177 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 
 <script>
 "use strict";
-/* =========================================
-   FIREBASE CONNECTION
-========================================= */
+const firebaseConfig={apiKey:"AIzaSyDPn7lVrpYcfmryesVXLikRcm6mEksOyvc",authDomain:"jamb-study-hub-b2913.firebaseapp.com",projectId:"jamb-study-hub-b2913",storageBucket:"jamb-study-hub-b2913.firebasestorage.app",messagingSenderId:"369908296656",appId:"1:369908296656:web:8547b4afd8d2ea414a27d5",measurementId:"G-E8HZYWFYVG"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+let currentUser=null,cloudReady=false,cloudSaveTimer=null,pendingSubjects=null;
 
-const firebaseConfig = {
-    apiKey: "AIzaSyDPn7lVrpYcfmryesVXLikRcm6mEksOyvc",
-    authDomain: "jamb-study-hub-b2913.firebaseapp.com",
-    projectId: "jamb-study-hub-b2913",
-    storageBucket: "jamb-study-hub-b2913.firebasestorage.app",
-    messagingSenderId: "369908296656",
-    appId: "1:369908296656:web:8547b4afd8d2ea414a27d5",
-    measurementId: "G-E8HZYWFYVG"
+
+const ALL_SUBJECTS=["English","Biology","Chemistry","Physics","Mathematics","Literature-in-English","Government","Economics","Christian Religious Studies","Islamic Studies","Commerce","Principles of Accounts","Geography","Agricultural Science","History","Computer Studies","French","Hausa","Igbo","Yoruba","Arabic","Music","Art","Home Economics","Physical and Health Education"];
+const PICKABLE=ALL_SUBJECTS.filter(s=>s!=="English");
+const SUBJECT_FILES={
+"English":"english","Biology":"biology","Chemistry":"chemistry","Physics":"physics",
+"Mathematics":"mathematics","Literature-in-English":"literature-in-english",
+"Government":"government","Economics":"economics",
+"Christian Religious Studies":"crs","Islamic Studies":"islamic-studies",
+"Commerce":"commerce","Principles of Accounts":"principles-of-accounts",
+"Geography":"geography","Agricultural Science":"agricultural-science",
+"History":"history","Computer Studies":"computer-studies",
+"French":"french","Hausa":"hausa","Igbo":"igbo","Yoruba":"yoruba",
+"Arabic":"arabic","Music":"music","Art":"art","Home Economics":"home-economics","Physical and Health Education":"physical-and-health-education",
 };
 
-firebase.initializeApp(firebaseConfig);
-
-const auth = firebase.auth();
-const db = firebase.firestore();
-let currentUser = null;
-let cloudReady = false;
-let cloudSaveTimer = null;
-/* =========================================
-   USER AUTHENTICATION
-========================================= */
-
-function signUp() {
-    const email = document.getElementById("authEmail").value.trim();
-    const password = document.getElementById("authPassword").value;
-    const message = document.getElementById("authMessage");
-
-    if (!email || !password) {
-        message.textContent = "Please enter your email and password.";
-        return;
-    }
-
-    if (password.length < 6) {
-        message.textContent = "Password must contain at least 6 characters.";
-        return;
-    }
-
-    auth.createUserWithEmailAndPassword(email, password)
-        .then(() => {
-            message.textContent = "Account created successfully!";
-        })
-        .catch(error => {
-            message.textContent = error.message;
-        });
+const SUBJECT_DATA={};
+const loadedSubjects=new Set();
+function registerSubject(name,data){SUBJECT_DATA[name]=data;}
+function loadSubjectFile(subject){
+ return new Promise(resolve=>{
+  if(loadedSubjects.has(subject)){resolve();return;}
+  if(loadedSubjects.has(subject)){resolve();return;}
+  const script=document.createElement("script");
+  script.src="./subjects/"+SUBJECT_FILES[subject]+".js";
+  script.onload=()=>{loadedSubjects.add(subject);resolve();};
+  script.onerror=()=>{
+   console.log("Subject file not found yet:",subject);
+   loadedSubjects.add(subject);
+   if(!SUBJECT_DATA[subject])SUBJECT_DATA[subject]={topics:[],notes:{},questions:[]};
+   resolve();
+  };
+  document.head.appendChild(script);
+ });
+}
+async function loadMySubjectFiles(){
+ await Promise.all(mySubjects().map(loadSubjectFile));
+}
+function mySubjects(){
+ const chosen=(appData.subjects||[]).filter(s=>PICKABLE.includes(s));
+ return ["English"].concat(chosen.length===3?chosen:["Biology","Chemistry","Physics"]);
+}
+function renderSubjectCheckboxes(containerId,selected){
+ document.getElementById(containerId).innerHTML=
+  '<label><input type="checkbox" checked disabled> Use of English (compulsory)</label>'+
+  PICKABLE.map(s=>'<label><input type="checkbox" class="'+containerId+'-box" value="'+s+'"'+(selected.includes(s)?" checked":"")+'> '+s+'</label>').join("");
+}
+function getCheckedSubjects(containerId){
+ return Array.from(document.querySelectorAll("."+containerId+"-box:checked")).map(b=>b.value);
 }
 
-function signIn() {
-    const email = document.getElementById("authEmail").value.trim();
-    const password = document.getElementById("authPassword").value;
-    const message = document.getElementById("authMessage");
 
-    if (!email || !password) {
-        message.textContent = "Please enter your email and password.";
-        return;
-    }
-
-    auth.signInWithEmailAndPassword(email, password)
-        .then(() => {
-            message.textContent = "Login successful!";
-        })
-        .catch(error => {
-            message.textContent = error.message;
-        });
+function signUp(){
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+ const message=document.getElementById("authMessage");
+ const subjects=getCheckedSubjects("signupSubjects");
+ if(!email||!password){message.textContent="Please enter your email and password.";return;}
+ if(password.length<6){message.textContent="Password must contain at least 6 characters.";return;}
+ if(subjects.length!==3){message.textContent="Please pick exactly 3 subjects. You picked "+subjects.length+".";return;}
+ pendingSubjects=subjects;
+ auth.createUserWithEmailAndPassword(email,password)
+  .then(()=>{message.textContent="Account created successfully!";})
+  .catch(error=>{pendingSubjects=null;message.textContent=error.message;});
 }
-
-function forgotPassword() {
-    const email = document.getElementById("authEmail").value.trim();
-    const message = document.getElementById("authMessage");
-
-    if (!email) {
-        message.textContent = "Please enter your email address first, then tap Forgot password.";
-        return;
-    }
-
-    auth.sendPasswordResetEmail(email)
-        .then(() => {
-            message.textContent =
-                "Password reset email sent to " + email +
-                ". Check your inbox and spam folder, then click the link to set a new password.";
-        })
-        .catch(error => {
-            message.textContent = error.message;
-        });
+function signIn(){
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+ const message=document.getElementById("authMessage");
+ if(!email||!password){message.textContent="Please enter your email and password.";return;}
+ auth.signInWithEmailAndPassword(email,password)
+  .then(()=>{message.textContent="Login successful!";})
+  .catch(error=>{message.textContent=error.message;});
 }
-
-function signOut() {
-    auth.signOut()
-        .then(() => {
-            document.getElementById("authMessage").textContent =
-                "You have logged out.";
-        })
-        .catch(error => {
-            document.getElementById("authMessage").textContent =
-                error.message;
-        });
+function forgotPassword(){
+ const email=document.getElementById("authEmail").value.trim();
+ const message=document.getElementById("authMessage");
+ if(!email){message.textContent="Please enter your email address first, then tap Forgot password.";return;}
+ auth.sendPasswordResetEmail(email)
+  .then(()=>{message.textContent="Password reset email sent to "+email+". Check your inbox and spam folder, then click the link to set a new password.";})
+  .catch(error=>{message.textContent=error.message;});
 }
-
-/* Load this user's saved progress from Firestore */
-async function loadCloudData(user) {
-    cloudReady = false;
-    try {
-        const snap = await db.collection("users").doc(user.uid).get();
-        if (snap.exists && snap.data().appData) {
-            appData = normalizeData(snap.data().appData);
-        } else {
-            const owner = localStorage.getItem(STORAGE_KEY + "_owner");
-            if (owner && owner !== user.uid) {
-                appData = freshData();
-            }
-            /* No owner yet: keep existing local progress and upload it */
-        }
-        localStorage.setItem(STORAGE_KEY + "_owner", user.uid);
-        cloudReady = true;
-        saveData();
-        refreshAll();
-    } catch (error) {
-        console.log("Cloud load failed:", error);
-        document.getElementById("userEmail").textContent =
-            "Logged in as " + user.email + " (cloud saving not working: " + error.message + ")";
-    }
+function signOut(){
+ auth.signOut().then(()=>{
+  document.getElementById("authMessage").textContent="You have logged out.";
+ }).catch(error=>{
+  document.getElementById("authMessage").textContent=error.message;
+ });
 }
-
-/* Check the user's login status */
-
-auth.onAuthStateChanged(user => {
-    const message = document.getElementById("authMessage");
-    const authBox = document.getElementById("authContainer");
-    const app = document.getElementById("appContent");
-
-    if (user) {
-        currentUser = user;
-        message.textContent = "Logged in as " + user.email;
-        document.getElementById("userEmail").textContent = "Logged in as " + user.email;
-        authBox.hidden = true;
-        app.hidden = false;
-        loadCloudData(user);
-    } else {
-        currentUser = null;
-        cloudReady = false;
-        message.textContent = "You are not logged in.";
-        authBox.hidden = false;
-        app.hidden = true;
-    }
+async function saveSubjects(){
+ const subjects=getCheckedSubjects("setupSubjects");
+ const message=document.getElementById("setupMessage");
+ if(subjects.length!==3){message.textContent="Please pick exactly 3 subjects. You picked "+subjects.length+".";return;}
+ appData.subjects=subjects;
+ saveData();
+ message.textContent="Loading your subjects...";
+ await loadMySubjectFiles();
+ document.getElementById("subjectSetup").hidden=true;
+ document.getElementById("appContent").hidden=false;
+ refreshAll();
+}
+function openSubjectChange(){
+ renderSubjectCheckboxes("setupSubjects",appData.subjects||[]);
+ document.getElementById("setupMessage").textContent="";
+ document.getElementById("cancelSubjectsBtn").hidden=false;
+ document.getElementById("appContent").hidden=true;
+ document.getElementById("subjectSetup").hidden=false;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function cancelSubjectChange(){
+ document.getElementById("subjectSetup").hidden=true;
+ document.getElementById("appContent").hidden=false;
+}
+async function loadCloudData(user){
+ cloudReady=false;
+ try{
+  const snap=await db.collection("users").doc(user.uid).get();
+  if(snap.exists&&snap.data().appData){
+   appData=normalizeData(snap.data().appData);
+  }else{
+   const owner=localStorage.getItem(STORAGE_KEY+"_owner");
+   if(owner&&owner!==user.uid)appData=freshData();
+  }
+  if(pendingSubjects){appData.subjects=pendingSubjects;pendingSubjects=null;}
+  localStorage.setItem(STORAGE_KEY+"_owner",user.uid);
+  cloudReady=true;
+  saveData();
+  if(!appData.subjects||appData.subjects.length!==3){
+   renderSubjectCheckboxes("setupSubjects",appData.subjects||[]);
+   document.getElementById("cancelSubjectsBtn").hidden=true;
+   document.getElementById("appContent").hidden=true;
+   document.getElementById("subjectSetup").hidden=false;
+  }else{
+   await loadMySubjectFiles();
+   document.getElementById("subjectSetup").hidden=true;
+   document.getElementById("appContent").hidden=false;
+  }
+  refreshAll();
+ }catch(error){
+  console.log("Cloud load failed:",error);
+  document.getElementById("userEmail").textContent="Logged in as "+user.email+" (cloud saving not working: "+error.message+")";
+  await loadMySubjectFiles();
+  document.getElementById("appContent").hidden=false;
+  refreshAll();
+ }
+}
+auth.onAuthStateChanged(user=>{
+ const message=document.getElementById("authMessage");
+ const authBox=document.getElementById("authContainer");
+ if(user){
+  currentUser=user;
+  message.textContent="Logged in as "+user.email;
+  document.getElementById("userEmail").textContent="Logged in as "+user.email;
+  authBox.hidden=true;
+  loadCloudData(user);
+ }else{
+  currentUser=null;cloudReady=false;
+  message.textContent="You are not logged in.";
+  authBox.hidden=false;
+  document.getElementById("appContent").hidden=true;
+  document.getElementById("subjectSetup").hidden=true;
+ }
 });
 
-const SUBJECTS=["English","Biology","Chemistry","Physics"];
-const SYLLABUS={
-English:["Comprehension and Summary","Lexis and Structure","Oral Forms","Synonyms","Antonyms"],
-Biology:["Living Organisms","Evolution among Monera, Protista, Fungi, Plantae and Animalia","Structural, Functional and Behavioural Adaptations","Internal Structure of a Flowering Plant and a Mammal","Nutrition","Transport","Respiration","Excretion","Support and Movement","Reproduction","Growth","Coordination and Control","Factors Affecting the Distribution of Organisms","Symbiotic Interactions of Plants and Animals","Natural Habitats","Local Nigerian Biomes","Ecology of Populations","Soil","Humans and the Environment","Variation in Population","Heredity","Biotechnology","Theories of Evolution","Evidence of Evolution"],
-Chemistry:["Separation of Mixtures and Purification of Chemical Substances","Chemical Combination","Kinetic Theory of Matter and Gas Laws","Atomic Structure and Bonding","Nuclear Chemistry","Solubility","Environmental Pollution","Acids, Bases and Salts","Oxidation and Reduction","Electrolysis","Energy Changes","Rates of Chemical Reaction","Chemical Equilibria","Non-metals and Their Compounds","Metals and Their Compounds","Organic Compounds","Chemistry and Industry","Astronomical Chemistry"],
-Physics:["Measurements and Units","Scalars and Vectors","Position, Distance and Displacement","Motion","Gravitational Field","Equilibrium of Forces","Friction","Work, Energy and Power","Simple Machines","Elasticity","Pressure","Liquids at Rest","Temperature and Its Measurement","Quantity of Heat","Change of State","Thermal Expansion","Gas Laws","Vapours","Structure of Matter and Kinetic Theory","Heat Transfer","Waves","Propagation of Sound Waves","Characteristics of Sound Waves","Light Energy","Reflection of Light","Refraction of Light","Optical Instruments","Dispersion of Light and Colours","Electromagnetic Spectrum","Electrostatics","Capacitors","Electric Cells","Current Electricity","Electrical Energy and Power","Magnets and Magnetic Fields","Force on a Current-Carrying Conductor","Electromagnetic Induction","Simple A.C. Circuits","Conduction of Electricity Through Liquids and Gases","Elementary Modern Physics","Introductory Electronics","Fibre Optics and Lasers"]
-};
-const NOTES={
-English:{
-"Comprehension and Summary":"<h3>Comprehension and Summary</h3><ul><li>Read the passage carefully before answering.</li><li>Identify the main idea of each paragraph.</li><li>Understand words using their context.</li><li>Distinguish facts from opinions.</li><li>For summary, give main points without examples.</li></ul>",
-"Lexis and Structure":"<h3>Lexis and Structure</h3><ul><li>Synonyms have similar meanings; antonyms have opposite meanings.</li><li>Idioms are not always literal.</li><li>Concord is agreement between subject and verb.</li><li>Tenses show the time of an action.</li></ul><p>She <b>has completed</b> her assignment: present perfect tense.</p>",
-"Oral Forms":"<h3>Oral Forms</h3><ul><li>Vowels are produced without significant obstruction of airflow.</li><li>Stress is emphasis on a syllable or word.</li><li>Intonation is the rise and fall of the voice.</li><li>Homophones sound alike but differ in meaning or spelling.</li></ul>"},
-Biology:{
-"Living Organisms":"<h3>Living Organisms</h3><p>Movement, respiration, sensitivity, growth, reproduction, excretion and nutrition are characteristics of living things. Growth is a permanent increase in size and dry mass.</p>",
-"Nutrition":"<h3>Nutrition</h3><p>Autotrophs manufacture food; heterotrophs obtain food from other organisms. Chloroplasts carry out photosynthesis. Proteins are needed for growth and repair.</p>",
-"Transport":"<h3>Transport</h3><p>Red blood cells contain haemoglobin and transport oxygen. Arteries carry blood away from the heart, veins towards it, capillaries allow exchange. Xylem transports water; phloem transports manufactured food.</p>",
-"Respiration":"<h3>Respiration</h3><p>Aerobic: Glucose + Oxygen → Carbon dioxide + Water + Energy. Anaerobic respiration in muscles can produce lactic acid. Breathing is not the same as cellular respiration.</p>",
-"Excretion":"<h3>Excretion</h3><p>Kidneys remove urea, excess salts and water. Lungs remove carbon dioxide. Excretion is removal of metabolic waste; egestion is removal of undigested food.</p>",
-"Heredity":"<h3>Heredity</h3><p>Genes are units of heredity found on chromosomes. Alleles are alternative forms of a gene. Genotype is genetic makeup; phenotype is observable characteristics.</p>"},
-Chemistry:{
-"Atomic Structure and Bonding":"<h3>Atomic Structure and Bonding</h3><p>Protons are positive, neutrons neutral, electrons negative. Atomic number = protons. Mass number = protons + neutrons. Ionic bonding transfers electrons; covalent bonding shares electron pairs; metallic bonding involves delocalised electrons.</p>",
-"Kinetic Theory of Matter and Gas Laws":"<h3>Kinetic Theory and Gas Laws</h3><p>Boyle's law: P1V1 = P2V2 at constant temperature. Charles's law: V1/T1 = V2/T2 at constant pressure. Use kelvin for temperature.</p>",
-"Acids, Bases and Salts":"<h3>Acids, Bases and Salts</h3><p>Acids turn blue litmus red; alkalis turn red litmus blue. Neutralisation produces salt and water. pH below 7 is acidic, 7 neutral, above 7 alkaline.</p>",
-"Electrolysis":"<h3>Electrolysis</h3><p>Cations move to the negative cathode; anions move to the positive anode. Used in metal extraction, electroplating and purification.</p>",
-"Organic Compounds":"<h3>Organic Compounds</h3><p>Alkanes: single bonds, CnH2n+2. Alkenes: C=C. Alkynes: C≡C. Alcohols contain –OH. Carboxylic acids contain –COOH.</p>"},
-Physics:{
-"Motion":"<h3>Motion</h3><p>Speed = distance/time. Velocity = displacement/time. Acceleration = change in velocity/time.</p>",
-"Waves":"<h3>Waves</h3><p>Transverse waves vibrate perpendicular to travel; longitudinal waves vibrate parallel. Wave speed v = fλ. Longitudinal waves cannot be polarised.</p>",
-"Current Electricity":"<h3>Current Electricity</h3><p>I = Q/t. Ohm's law V = IR. Series current is the same throughout; parallel voltage is the same across branches.</p>",
-"Work, Energy and Power":"<h3>Work, Energy and Power</h3><p>Work = force × distance. Kinetic energy = ½mv². Potential energy = mgh. Power = work/time.</p>"}
-};
-const BANK={English:[],Biology:[],Chemistry:[],Physics:[]};
-function addQ(subject,topic,q,o,a,e){BANK[subject].push({subject,topic,q,o,a,e,question:q,options:o,answer:a,explanation:e});}
 
-/* ENGLISH */
-addQ("English","Lexis and Structure","Choose the word nearest in meaning to 'diligent'.",["Careless","Hardworking","Impatient","Stubborn"],1,"Diligent means showing care and consistent effort.");
-addQ("English","Lexis and Structure","Choose the word opposite in meaning to 'scarce'.",["Rare","Limited","Abundant","Insufficient"],2,"Scarce means insufficient; abundant means plentiful.");
-addQ("English","Lexis and Structure","Neither the teacher nor the students _____ absent.",["was","is","were","has"],2,"The verb agrees with the nearer subject, students.");
-addQ("English","Lexis and Structure","Choose the correct sentence.",["She have completed her work.","She has completed her work.","She having completed her work.","She were completed her work."],1,"She is singular: has completed.");
-addQ("English","Comprehension and Summary","The main idea of a passage is best described as:",["The meaning of its most difficult word","The central point the passage communicates","The final sentence only","The number of paragraphs"],1,"The main idea is the central message.");
-addQ("English","Oral Forms","The rise and fall of the voice during speech is called:",["Stress","Intonation","Rhythm","Articulation"],1,"Intonation is change in pitch during speech.");
-addQ("English","Antonyms","Choose the option opposite in meaning to 'illustrious'.",["Remarkable","Obscure","Infamous","Unrewarding"],1,"Obscure means not well-known.");
-addQ("English","Antonyms","Choose the option opposite in meaning to 'culpable'.",["Guilty","Sincere","Innocent","Honest"],2,"Culpable means deserving blame.");
-addQ("English","Antonyms","Choose the option opposite in meaning to 'altruistic'.",["Benevolent","Selfish","Arrogant","Honest"],1,"Altruistic means selfless.");
-addQ("English","Synonyms","Choose the option nearest in meaning to 'adulation'.",["Condemnation","Admiration","Expectation","Visitation"],1,"Adulation is excessive praise or admiration.");
-addQ("English","Synonyms","Choose the option nearest in meaning to 'frantic'.",["Rewarding","Chaotic","Hectic","Sudden"],2,"Frantic describes extreme activity or worry.");
-
-/* BIOLOGY */
-addQ("Biology","Living Organisms","Which is a characteristic of all living organisms?",["Photosynthesis","Locomotion","Respiration","Having a backbone"],2,"All living organisms respire to release energy.");
-addQ("Biology","Living Organisms","The permanent increase in size and dry mass is called:",["Nutrition","Growth","Excretion","Sensitivity"],1,"That is growth.");
-addQ("Biology","Nutrition","Which organelle is mainly responsible for photosynthesis?",["Mitochondrion","Nucleus","Chloroplast","Ribosome"],2,"Chloroplasts contain chlorophyll.");
-addQ("Biology","Nutrition","Which nutrient is mainly required for growth and repair?",["Protein","Water","Vitamin C","Carbohydrate"],0,"Proteins supply amino acids for growth and repair.");
-addQ("Biology","Transport","Which blood component mainly transports oxygen?",["Platelets","Red blood cells","White blood cells","Plasma proteins"],1,"Red blood cells contain haemoglobin.");
-addQ("Biology","Transport","The tissue transporting water in flowering plants is:",["Phloem","Xylem","Epidermis","Cortex"],1,"Xylem transports water and mineral salts.");
-addQ("Biology","Respiration","The main purpose of cellular respiration is to:",["Produce chlorophyll","Release energy","Absorb sunlight","Produce soil minerals"],1,"It releases usable energy from food.");
-addQ("Biology","Excretion","Which organ removes urea from the blood?",["Heart","Lungs","Kidneys","Stomach"],2,"Kidneys filter blood and remove urea in urine.");
-addQ("Biology","Reproduction","Transfer of pollen from anther to stigma is:",["Fertilisation","Germination","Pollination","Transpiration"],2,"That is pollination.");
-addQ("Biology","Heredity","The basic unit of heredity is the:",["Tissue","Gene","Organ","Cell membrane"],1,"A gene is a unit of hereditary information.");
-addQ("Biology","Ecology of Populations","Number of individuals per unit area is:",["Population density","Birth rate","Community size","Biomass"],0,"That is population density.");
-addQ("Biology","Variation in Population","Which is continuous variation?",["Blood group","Tongue rolling","Human height","Earlobes"],2,"Height varies across a continuous range.");
-addQ("Biology","Support and Movement","The longest bone in the human body is the:",["Humerus","Femur","Scapula","Tibia"],1,"The femur is the longest bone.");
-addQ("Biology","Soil","Which soil generally has the largest particles?",["Clay","Silt","Sand","Loam"],2,"Sand has large particles and drains quickly.");
-
-/* CHEMISTRY */
-addQ("Chemistry","Atomic Structure and Bonding","Which particle has a negative charge?",["Proton","Neutron","Electron","Nucleus"],2,"An electron is negatively charged.");
-addQ("Chemistry","Atomic Structure and Bonding","An atom has 11 protons and 12 neutrons. Its mass number is:",["11","12","23","24"],2,"11 + 12 = 23.");
-addQ("Chemistry","Atomic Structure and Bonding","An ionic bond is formed mainly through:",["Sharing electron pairs","Transfer of electrons","Sharing protons","Transfer of neutrons"],1,"Ionic bonding involves electron transfer.");
-addQ("Chemistry","Separation of Mixtures and Purification of Chemical Substances","Best method to separate an insoluble solid from a liquid:",["Filtration","Fractional distillation","Chromatography","Sublimation"],0,"Filtration separates insoluble solid from liquid.");
-addQ("Chemistry","Chemical Combination","Empirical formula represents:",["Actual atoms in a molecule","Simplest whole-number ratio of atoms","Total mass","Number of ions"],1,"It is the simplest ratio.");
-addQ("Chemistry","Kinetic Theory of Matter and Gas Laws","Boyle's law: at constant temperature, pressure is:",["Directly proportional to volume","Inversely proportional to volume","Equal to volume","Independent of volume"],1,"Pressure is inversely proportional to volume.");
-addQ("Chemistry","Kinetic Theory of Matter and Gas Laws","A gas occupies 200 cm³ at 100 kPa. Volume at 200 kPa, same temperature:",["50 cm³","100 cm³","200 cm³","400 cm³"],1,"V2 = 100 × 200 / 200 = 100 cm³.");
-addQ("Chemistry","Solubility","A solution with maximum dissolved solute at a given temperature is:",["Dilute","Unsaturated","Saturated","Colloidal"],2,"That is saturated.");
-addQ("Chemistry","Acids, Bases and Salts","Blue litmus in acid turns:",["Blue","Red","Green","Yellow"],1,"Acids turn blue litmus red.");
-addQ("Chemistry","Acids, Bases and Salts","Reaction between acid and base is:",["Combustion","Neutralisation","Polymerisation","Cracking"],1,"Neutralisation forms salt and water.");
-addQ("Chemistry","Oxidation and Reduction","Oxidation can be defined as:",["Gain of electrons","Loss of electrons","Gain of neutrons","Loss of protons"],1,"Oxidation is loss of electrons.");
-addQ("Chemistry","Electrolysis","Positive ions move towards the:",["Anode","Cathode","Electrolyte surface","Salt bridge"],1,"Cations move to the negative cathode.");
-addQ("Chemistry","Energy Changes","A reaction releasing heat is:",["Endothermic","Exothermic","Reversible","Neutral"],1,"Exothermic reactions release heat.");
-addQ("Chemistry","Rates of Chemical Reaction","Which generally increases rate between solids?",["Reducing surface area","Increasing surface area","Reducing temperature","Removing contact"],1,"More surface area means more effective collisions.");
-addQ("Chemistry","Chemical Equilibria","A catalyst at equilibrium:",["Changes equilibrium constant","Shifts right","Shifts left","Does not change equilibrium position"],3,"It speeds both directions equally.");
-addQ("Chemistry","Organic Compounds","Which series contains a carbon-carbon triple bond?",["Alkanes","Alkenes","Alkynes","Alcohols"],2,"Alkynes contain C≡C.");
-addQ("Chemistry","Organic Compounds","Functional group of alcohols is:",["–COOH","–OH","–CHO","–COO–"],1,"Alcohols contain –OH.");
-addQ("Chemistry","Environmental Pollution","Acid rain is mainly associated with:",["Oxygen and hydrogen","Sulphur dioxide and nitrogen oxides","Helium and neon","Argon and nitrogen"],1,"These gases form acids in the atmosphere.");
-addQ("Chemistry","Environmental Pollution","Water is chlorinated mainly to remove:",["Bad odour","Bacteria","Temporary hardness","Permanent hardness"],1,"Chlorination disinfects water.");
-
-/* PHYSICS */
-addQ("Physics","Measurements and Units","SI unit of force is:",["Joule","Watt","Newton","Pascal"],2,"Force is measured in newtons.");
-addQ("Physics","Scalars and Vectors","Which is a vector?",["Mass","Time","Speed","Velocity"],3,"Velocity has magnitude and direction.");
-addQ("Physics","Position, Distance and Displacement","Walk 5 m east then 5 m west. Displacement is:",["0 m","5 m east","10 m west","10 m east"],0,"You return to the start.");
-addQ("Physics","Motion","A car travels 100 m in 5 s. Average speed:",["5 m/s","10 m/s","20 m/s","50 m/s"],2,"100/5 = 20 m/s.");
-addQ("Physics","Gravitational Field","Mass 5 kg, g = 10 m/s². Weight:",["0.5 N","5 N","15 N","50 N"],3,"W = mg = 50 N.");
-addQ("Physics","Friction","A useful effect of friction is:",["Always causes damage","Enables walking without slipping","Prevents all motion","Removes gravity"],1,"Friction helps walking.");
-addQ("Physics","Work, Energy and Power","Force 10 N moves object 4 m. Work done:",["2.5 J","14 J","40 J","400 J"],2,"10 × 4 = 40 J.");
-addQ("Physics","Pressure","Force 100 N on 2 m². Pressure:",["20 Pa","50 Pa","100 Pa","200 Pa"],1,"100/2 = 50 Pa.");
-addQ("Physics","Temperature and Its Measurement","27°C in kelvin is about:",["246 K","273 K","300 K","310 K"],2,"27 + 273 = 300 K.");
-addQ("Physics","Change of State","Solid directly to gas is:",["Condensation","Sublimation","Freezing","Melting"],1,"That is sublimation.");
-addQ("Physics","Gas Laws","Gas volume 300 cm³ at 300 K. At 600 K, constant pressure:",["150 cm³","300 cm³","450 cm³","600 cm³"],3,"Volume doubles with absolute temperature.");
-addQ("Physics","Heat Transfer","Heat transfer through a vacuum is by:",["Conduction","Convection","Radiation","All equally"],2,"Radiation needs no medium.");
-addQ("Physics","Waves","Frequency 5 Hz, wavelength 2 m. Speed:",["2.5 m/s","5 m/s","7 m/s","10 m/s"],3,"v = fλ = 10 m/s.");
-addQ("Physics","Waves","Longitudinal waves do not exhibit:",["Refraction","Polarization","Diffraction","Reflection"],1,"Polarization is for transverse waves.");
-addQ("Physics","Propagation of Sound Waves","Sound cannot travel through:",["Water","Steel","Air","Vacuum"],3,"Sound needs a material medium.");
-addQ("Physics","Characteristics of Sound Waves","Pitch depends mainly on:",["Frequency","Amplitude","Speed only","Distance"],0,"Frequency determines pitch.");
-addQ("Physics","Reflection of Light","Angle of incidence equals angle of:",["Refraction","Reflection","Deviation","Dispersion"],1,"Law of reflection.");
-addQ("Physics","Refraction of Light","Light from air into glass bends:",["Away from normal","Towards normal","Along surface","Back into air"],1,"Glass is optically denser.");
-addQ("Physics","Electromagnetic Spectrum","Highest frequency electromagnetic wave:",["Radio","Microwave","Visible light","Gamma ray"],3,"Gamma rays have highest frequency.");
-addQ("Physics","Electrostatics","Two like charges:",["Attract","Repel","Neutralise","Become magnetic"],1,"Like charges repel.");
-addQ("Physics","Capacitors","SI unit of capacitance:",["Ohm","Farad","Ampere","Tesla"],1,"Capacitance is in farads.");
-addQ("Physics","Current Electricity","4 Ω across 12 V. Current:",["2 A","3 A","4 A","48 A"],1,"I = V/R = 3 A.");
-addQ("Physics","Electrical Energy and Power","12 V, 2 A. Power:",["6 W","10 W","14 W","24 W"],3,"P = VI = 24 W.");
-addQ("Physics","Electromagnetic Induction","Induced EMF from changing magnetic flux is:",["Electrolysis","Electromagnetic induction","Static charging","Conduction"],1,"That is electromagnetic induction.");
-addQ("Physics","Elementary Modern Physics","Splitting a heavy nucleus is:",["Fusion","Fission","Ionisation","Reflection"],1,"That is nuclear fission.");
-addQ("Physics","Introductory Electronics","Device allowing current mainly one way:",["Resistor","Diode","Capacitor","Transformer"],1,"A diode conducts mainly one way.");
-addQ("Physics","Fibre Optics and Lasers","Optical fibres transmit light by:",["Diffraction","Total internal reflection","Polarisation only","Magnetic induction"],1,"By total internal reflection.");
-
-/* EXTRA QUESTIONS: added per subject and topic to expand the bank past 300 */
-function addGenerated(subject,topic,items,makeQ){
- items.forEach((item,i)=>{
-  const parts=item.split("|"),a=parts[0],b=parts[1];
-  const ds=[1,2,3].map(k=>items[(i+k)%items.length].split("|")[1]);
-  let opts=[b].concat(ds);
-  const shift=i%4;
-  opts=opts.slice(shift).concat(opts.slice(0,shift));
-  addQ(subject,topic,makeQ(a),opts,opts.indexOf(b),a+": "+b+".");
- });
-}
-
-/* ENGLISH: synonyms */
-addGenerated("English","Synonyms",
-"Abundant|Plentiful;Brief|Short;Candid|Frank;Diligent|Hardworking;Eager|Keen;Fragile|Delicate;Genuine|Real;Humble|Modest;Idle|Lazy;Jovial|Cheerful;Keen|Sharp;Lucid|Clear;Meticulous|Careful;Novel|New;Obvious|Clear to see;Precise|Exact;Quaint|Old-fashioned;Rapid|Fast;Scarce|Rare;Tranquil|Peaceful;Urgent|Pressing;Vivid|Bright;Wary|Cautious;Yield|Produce;Zealous|Enthusiastic;Ancient|Very old;Bold|Brave;Calm|Relaxed;Dense|Thick;Essential|Necessary;Famous|Well-known;Generous|Giving;Honest|Truthful;Immense|Huge;Joyful|Happy;Kind|Caring;Lazy|Idle;Mighty|Powerful;Neat|Tidy;Odd|Strange".split(";"),
-w=>"Choose the word nearest in meaning to '"+w+"'.");
-
-/* ENGLISH: antonyms */
-addGenerated("English","Antonyms",
-"Ancient|Modern;Brave|Cowardly;Create|Destroy;Deep|Shallow;Expand|Contract;Flexible|Rigid;Generous|Stingy;Hollow|Solid;Include|Exclude;Junior|Senior;Kind|Cruel;Local|Foreign;Major|Minor;Narrow|Wide;Obey|Disobey;Permanent|Temporary;Quick|Slow;Rigid|Flexible;Scarce|Abundant;Transparent|Opaque;Urban|Rural;Victory|Defeat;Weak|Strong;Young|Old;Accept|Reject;Arrive|Depart;Begin|End;Bright|Dull;Cheap|Expensive;Danger|Safety".split(";"),
-w=>"Choose the word opposite in meaning to '"+w+"'.");
-
-/* BIOLOGY: key terms */
-addGenerated("Biology","Living Organisms",
-"Photosynthesis|Making food using light energy;Respiration|Releasing energy from food;Excretion|Removal of metabolic waste;Nutrition|Obtaining and using food;Growth|Permanent increase in size and dry mass;Reproduction|Production of offspring;Sensitivity|Responding to stimuli;Movement|Change of position;Habitat|Place where an organism lives;Population|Group of same species in an area;Community|All populations in an area;Ecosystem|Living things and their environment;Producer|Organism that makes its own food;Consumer|Organism that feeds on others;Decomposer|Organism that breaks down dead matter;Predator|Animal that hunts other animals;Prey|Animal hunted by a predator;Parasite|Organism living on or in a host;Host|Organism a parasite lives on;Mutualism|Both organisms benefit;Commensalism|One benefits, other unaffected;Parasitism|One benefits, host is harmed;Chloroplast|Site of photosynthesis;Mitochondrion|Site of respiration;Nucleus|Controls cell activities;Ribosome|Site of protein synthesis;Vacuole|Stores cell sap;Cell membrane|Controls entry and exit of substances;Cytoplasm|Jelly-like substance in the cell;Gene|Unit of heredity;Allele|Alternative form of a gene;Genotype|Genetic makeup of an organism;Phenotype|Observable characteristics;Dominant|Allele expressed in heterozygote;Recessive|Allele hidden in heterozygote;Fossil|Preserved remains of past organisms;Adaptation|Feature aiding survival;Camouflage|Blending with surroundings;Migration|Seasonal movement of animals;Hibernation|Deep sleep in winter;Pollination|Transfer of pollen to stigma;Fertilisation|Fusion of gametes;Germination|Growth of a seed into a plant;Transpiration|Loss of water vapour from leaves;Diffusion|Movement from high to low concentration;Osmosis|Movement of water through a membrane;Enzyme|Biological catalyst;Hormone|Chemical messenger;Neuron|Nerve cell;Nephron|Filtering unit of the kidney".split(";"),
-w=>"Which best describes '"+w+"'?");
-
-/* CHEMISTRY: key terms */
-addGenerated("Chemistry","Atomic Structure and Bonding",
-"Proton|Positively charged particle;Neutron|Neutral particle in nucleus;Electron|Negatively charged particle;Atomic number|Number of protons;Mass number|Protons plus neutrons;Isotope|Same protons, different neutrons;Ion|Charged atom or group;Anion|Negatively charged ion;Cation|Positively charged ion;Molecule|Two or more atoms bonded;Compound|Elements chemically combined;Mixture|Substances not chemically combined;Element|Pure substance of one atom type;Acid|Produces hydrogen ions in solution;Base|Neutralises an acid;Alkali|Soluble base;Salt|Product of acid and base;Neutralisation|Acid reacting with base;Oxidation|Loss of electrons;Reduction|Gain of electrons;Catalyst|Speeds reaction, not used up;Electrolysis|Decomposition using electricity;Anode|Positive electrode in electrolysis;Cathode|Negative electrode in electrolysis;Exothermic|Releases heat;Endothermic|Absorbs heat;Saturated solution|Maximum solute dissolved;Solubility|Amount that dissolves at a temperature;Filtration|Separates insoluble solid from liquid;Distillation|Separates by boiling point;Chromatography|Separates by rate of movement;Crystallisation|Obtaining crystals from solution;Sublimation|Solid directly to gas;Alloy|Mixture containing a metal;Corrosion|Gradual deterioration of metal;Rusting|Iron reacting with oxygen and water;Alkane|Single carbon bonds;Alkene|Carbon-carbon double bond;Alkyne|Carbon-carbon triple bond;Alcohol|Contains hydroxyl group;Ester|Formed from alcohol and acid;Polymer|Large molecule of repeating units;Monomer|Small unit of a polymer;Hydrocarbon|Carbon and hydrogen only;Combustion|Burning in oxygen;Precipitate|Insoluble solid formed in solution;Indicator|Changes colour in acid or alkali;Titration|Measuring reacting volumes;Mole|6.02 x 10^23 particles;Molar mass|Mass of one mole".split(";"),
-w=>"Which best describes '"+w+"'?");
-
-/* PHYSICS: quantities, units and laws */
-addGenerated("Physics","Measurements and Units",
-"Force|Newton;Energy|Joule;Power|Watt;Pressure|Pascal;Current|Ampere;Voltage|Volt;Resistance|Ohm;Capacitance|Farad;Frequency|Hertz;Charge|Coulomb;Mass|Kilogram;Length|Metre;Time|Second;Temperature|Kelvin;Speed|Metre per second;Acceleration|Metre per second squared;Work|Force times distance;Kinetic energy|Half mass times velocity squared;Potential energy|Mass times gravity times height;Weight|Mass times gravity;Density|Mass divided by volume;Moment|Force times perpendicular distance;Ohm law|Voltage equals current times resistance;Wave speed|Frequency times wavelength;Refraction|Bending of light between media;Reflection|Bouncing of light off a surface;Dispersion|Splitting white light into colours;Diffraction|Spreading of waves through a gap;Interference|Waves combining;Echo|Reflected sound;Pitch|Determined by frequency;Loudness|Related to amplitude;Friction|Opposes relative motion;Upthrust|Upward force from a fluid;Conduction|Heat through a material;Convection|Heat by fluid movement;Radiation|Heat by electromagnetic waves;Magnet pole|Region of strongest field;Diode|Current mainly one direction;Transistor|Switching and amplification".split(";"),
-w=>"Which is correct for '"+w+"'?");
-
-/* PHYSICS: calculation questions */
-(function(){
- const sets=[
-  ["Motion",[10,20,30,40,50],function(d){return{q:"A body travels "+d+" m in 5 s. Its average speed is:",ans:(d/5)+" m/s"};}],
-  ["Work, Energy and Power",[2,4,5,10,20],function(f){return{q:"A force of "+f+" N moves an object 3 m. Work done is:",ans:(f*3)+" J"};}],
-  ["Pressure",[50,100,150,200,250],function(f){return{q:"Force "+f+" N acts on 2 m². Pressure is:",ans:(f/2)+" Pa"};}],
-  ["Current Electricity",[6,12,18,24,30],function(v){return{q:"A 3 Ω resistor is across "+v+" V. Current is:",ans:(v/3)+" A"};}],
-  ["Electrical Energy and Power",[2,3,4,5,6],function(i){return{q:"A device at 10 V draws "+i+" A. Its power is:",ans:(10*i)+" W"};}],
-  ["Gravitational Field",[1,2,3,4,5],function(m){return{q:"Mass "+m+" kg, g = 10 m/s². Weight is:",ans:(m*10)+" N"};}]
- ];
- sets.forEach(function(set){
-  const topic=set[0],values=set[1],make=set[2];
-  values.forEach(function(v,i){
-   const item=make(v);
-   const num=parseFloat(item.ans),unit=item.ans.replace(/[0-9.]/g,"").trim();
-   let opts=[num,num+2,num*2,Math.max(1,num-1)].map(n=>n+" "+unit);
-   const shift=i%4;
-   opts=opts.slice(shift).concat(opts.slice(0,shift));
-   addQ("Physics",topic,item.q,opts,opts.indexOf(item.ans),"Answer: "+item.ans+".");
-  });
- });
-})();
-
-/* DATA */
 const STORAGE_KEY="jambHubData_v3";
-function freshData(){return{history:[],tasks:[],completed:[],completedTopics:[],mockAttempts:{}};}
+function freshData(){return{history:[],tasks:[],completed:[],completedTopics:[],mockAttempts:{},subjects:[]};}
 function normalizeData(s){
  if(!s||typeof s!=="object")return freshData();
  const d=freshData();
@@ -594,16 +418,13 @@ function normalizeData(s){
  d.completed=Array.isArray(s.completed)?s.completed:[];
  d.completedTopics=Array.isArray(s.completedTopics)?s.completedTopics:[];
  d.mockAttempts=s.mockAttempts&&typeof s.mockAttempts==="object"?s.mockAttempts:{};
+ d.subjects=Array.isArray(s.subjects)?s.subjects.filter(x=>PICKABLE.includes(x)):[];
  if(!d.completedTopics.length&&d.completed.length){
   d.completedTopics=d.completed.map(k=>{const p=k.split("|");return{subject:p[0],topic:p.slice(1).join("|")};});
  }
  return d;
 }
-function loadData(){
- try{
-  return normalizeData(JSON.parse(localStorage.getItem(STORAGE_KEY)));
- }catch(e){return freshData();}
-}
+function loadData(){try{return normalizeData(JSON.parse(localStorage.getItem(STORAGE_KEY)));}catch(e){return freshData();}}
 let appData=loadData();
 function saveData(){
  appData.completed=appData.completedTopics.map(x=>x.subject+"|"+x.topic);
@@ -612,44 +433,30 @@ function saveData(){
  if(!currentUser||!cloudReady)return;
  clearTimeout(cloudSaveTimer);
  cloudSaveTimer=setTimeout(()=>{
-  db.collection("users").doc(currentUser.uid).set({
-   email:currentUser.email,
-   appData:appData,
-   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-  },{merge:true}).catch(error=>{
-   console.log("Cloud save failed:",error);
-  });
+  db.collection("users").doc(currentUser.uid).set({email:currentUser.email,appData:appData,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
+  .catch(error=>console.log("Cloud save failed:",error));
  },800);
 }
 function refreshAll(){
- updateHome();
- renderTasks();
- renderProgress();
- renderAnalytics();
- updateMockAvailability();
- renderNote();
+ fillSubjectSelectors();
+ document.getElementById("userSubjects").textContent="Your subjects: "+mySubjects().join(", ");
+ updateHome();renderTasks();renderProgress();renderAnalytics();updateMockAvailability();
 }
 
-/* HELPERS */
+
 function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function shuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
-function normalizeQuestion(q,subject){
- const text=q.q||q.question||q.text||"Question unavailable.";
- const opts=q.o||q.options||[];
- const ans=typeof q.a==="number"?q.a:(typeof q.answer==="number"?q.answer:-1);
- const exp=q.e||q.explanation||q.explain||"Review this topic in your study notes.";
- return{subject:subject||q.subject,topic:q.topic||"General",q:text,o:opts,a:ans,e:exp,question:text,options:opts,answer:ans,explanation:exp};
-}
+function subjectData(subject){return SUBJECT_DATA[subject]||{topics:[],notes:{},questions:[]};}
 function allTopics(subject){
- return[...new Set([...(SYLLABUS[subject]||[]),...Object.keys(NOTES[subject]||{}),...(BANK[subject]||[]).map(q=>q.topic)])];
+ const d=subjectData(subject);
+ return[...new Set([...(d.topics||[]),...Object.keys(d.notes||{}),...(d.questions||[]).map(q=>q.topic)])];
 }
 function getQuestionBank(subject){
- if(subject==="All Subjects")return SUBJECTS.flatMap(s=>(BANK[s]||[]).map(q=>normalizeQuestion(q,s)));
- return(BANK[subject]||[]).map(q=>normalizeQuestion(q,subject));
+ if(subject==="All Subjects")return mySubjects().flatMap(s=>getQuestionBank(s));
+ return(subjectData(subject).questions||[]).map(q=>({subject,topic:q.topic||"General",q:q.q,o:q.o,a:q.a,e:q.e||"Review this topic in your study notes."}));
 }
-function getAllBankQuestions(){return getQuestionBank("All Subjects");}
 function countQuestions(subject,topic){
- return(BANK[subject]||[]).filter(q=>!topic||topic==="All Topics"||q.topic===topic).length;
+ return(subjectData(subject).questions||[]).filter(q=>!topic||topic==="All Topics"||q.topic===topic).length;
 }
 function showPage(page){
  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active",s.id===page));
@@ -663,10 +470,11 @@ function showPage(page){
 }
 document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
-/* SELECTORS */
+
 function fillSubjectSelectors(){
+ const subs=mySubjects();
  ["pSubject","nSubject","taskSubject"].forEach(id=>{
-  document.getElementById(id).innerHTML=SUBJECTS.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("");
+  document.getElementById(id).innerHTML=subs.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join("");
  });
  document.getElementById("pSubject").insertAdjacentHTML("afterbegin",'<option value="All Subjects">All Subjects</option>');
  document.getElementById("pSubject").value="English";
@@ -677,22 +485,18 @@ function fillSubjectSelectors(){
 function updatePracticeTopics(){
  const subject=document.getElementById("pSubject").value;
  const topics=subject==="All Subjects"?[]:allTopics(subject);
- document.getElementById("pTopic").innerHTML='<option value="All Topics">All Topics</option>'+
-  topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
+ document.getElementById("pTopic").innerHTML='<option value="All Topics">All Topics</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("");
  updateTopicQuestionCount();
 }
 function updateTopicQuestionCount(){
  const subject=document.getElementById("pSubject").value;
  const topic=document.getElementById("pTopic").value;
- const count=subject==="All Subjects"
-  ?SUBJECTS.reduce((n,s)=>n+countQuestions(s),0)
-  :countQuestions(subject,topic);
+ const count=subject==="All Subjects"?mySubjects().reduce((n,s)=>n+countQuestions(s),0):countQuestions(subject,topic);
  document.getElementById("topicQuestionCount").textContent=count+" question"+(count===1?"":"s")+" currently available in this selection.";
 }
 function updateNoteTopics(){
  const subject=document.getElementById("nSubject").value;
- document.getElementById("nTopic").innerHTML=allTopics(subject)
-  .map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
+ document.getElementById("nTopic").innerHTML=allTopics(subject).map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("");
  renderNote();
 }
 document.getElementById("pSubject").addEventListener("change",updatePracticeTopics);
@@ -700,32 +504,41 @@ document.getElementById("pTopic").addEventListener("change",updateTopicQuestionC
 document.getElementById("nSubject").addEventListener("change",updateNoteTopics);
 document.getElementById("nTopic").addEventListener("change",renderNote);
 
-/* NOTES */
-function topicIsCompleted(subject,topic){
- return appData.completedTopics.some(x=>x.subject===subject&&x.topic===topic);
-}
+
+function topicIsCompleted(subject,topic){return appData.completedTopics.some(x=>x.subject===subject&&x.topic===topic);}
 function renderNote(){
  const subject=document.getElementById("nSubject").value;
  const topic=document.getElementById("nTopic").value;
- const content=NOTES[subject]&&NOTES[subject][topic];
- document.getElementById("noteContent").innerHTML=content||(
-  "<h3>"+esc(topic)+"</h3><p>This topic is included in the JAMB study syllabus.</p>"+
-  "<p class='muted'>Detailed notes for this topic have not yet been added. Use your recommended textbook and the official JAMB syllabus to guide your revision, then practise questions on this topic.</p>");
- document.getElementById("completeBtn").textContent=
-  topicIsCompleted(subject,topic)?"Mark as not completed":"Mark topic as completed";
+ const box=document.getElementById("noteContent");
+ if(!topic){
+  box.innerHTML="<h3>"+esc(subject)+"</h3><p class='muted'>Notes for this subject are coming soon.</p>";
+  return;
+ }
+ const content=(subjectData(subject).notes||{})[topic];
+ box.innerHTML=content||("<h3>"+esc(topic)+"</h3><p class='muted'>Detailed notes for this topic are coming soon. You can still practise questions on it below.</p>");
+ document.getElementById("completeBtn").textContent=topicIsCompleted(subject,topic)?"Mark as not completed":"Mark topic as completed";
 }
 function markTopicComplete(){
  const subject=document.getElementById("nSubject").value;
  const topic=document.getElementById("nTopic").value;
+ if(!topic)return;
  if(topicIsCompleted(subject,topic)){
   appData.completedTopics=appData.completedTopics.filter(x=>!(x.subject===subject&&x.topic===topic));
- }else{
-  appData.completedTopics.push({subject,topic});
- }
+ }else{appData.completedTopics.push({subject,topic});}
  saveData();renderNote();renderProgress();updateHome();
 }
+function practiseThisTopic(){
+ const subject=document.getElementById("nSubject").value;
+ const topic=document.getElementById("nTopic").value;
+ showPage("practice");
+ document.getElementById("pSubject").value=subject;
+ updatePracticeTopics();
+ document.getElementById("pTopic").value=topic;
+ updateTopicQuestionCount();
+ startPractice();
+}
 
-/* PRACTICE */
+
 let practiceQuestions=[],practiceAnswers=[],practiceChecked=[],practiceIndex=0,practiceStarted=false;
 let practiceTimeLeft=0,practiceTimerInterval=null;
 function startPracticeTimer(){
@@ -734,23 +547,16 @@ function startPracticeTimer(){
  practiceTimeLeft=Math.max(1,mins)*60;
  updatePracticeTimerDisplay();
  practiceTimerInterval=setInterval(()=>{
-  practiceTimeLeft--;
-  updatePracticeTimerDisplay();
-  if(practiceTimeLeft<=0){
-   clearInterval(practiceTimerInterval);
-   alert("Time is up! Your practice will be submitted now.");
-   finishPractice(true);
-  }
+  practiceTimeLeft--;updatePracticeTimerDisplay();
+  if(practiceTimeLeft<=0){clearInterval(practiceTimerInterval);alert("Time is up! Your practice will be submitted now.");finishPractice(true);}
  },1000);
 }
 function updatePracticeTimerDisplay(){
  const t=Math.max(0,practiceTimeLeft);
- const m=Math.floor(t/60),s=t%60;
  const el=document.getElementById("practiceTimer");
- el.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+ el.textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
  el.style.color=t<=60?"var(--bad)":"var(--accent2)";
 }
-function stopPracticeTimer(){clearInterval(practiceTimerInterval);}
 function startPractice(){
  const subject=document.getElementById("pSubject").value;
  const topic=document.getElementById("pTopic").value;
@@ -763,7 +569,7 @@ function startPractice(){
  beginPractice(qs);
 }
 function startMixedPractice(){
- const qs=shuffle(getAllBankQuestions()).slice(0,20);
+ const qs=shuffle(getQuestionBank("All Subjects")).slice(0,20);
  if(!qs.length){alert("No questions are currently available.");return;}
  beginPractice(qs);
 }
@@ -774,8 +580,7 @@ function beginPractice(qs){
  practiceIndex=0;practiceStarted=true;
  document.getElementById("quizArea").hidden=false;
  document.getElementById("resultArea").hidden=true;
- renderPracticeQuestion();
- startPracticeTimer();
+ renderPracticeQuestion();startPracticeTimer();
  document.getElementById("quizArea").scrollIntoView({behavior:"smooth"});
 }
 function renderPracticeQuestion(){
@@ -787,15 +592,12 @@ function renderPracticeQuestion(){
  document.getElementById("qText").textContent=q.q;
  document.getElementById("quizProgress").style.width=((practiceIndex+1)/practiceQuestions.length*100)+"%";
  document.getElementById("prevBtn").disabled=practiceIndex===0;
- document.getElementById("qOptions").innerHTML=q.o.map((opt,i)=>
-  `<button class="option ${practiceAnswers[practiceIndex]===i?"selected":""}" onclick="selectPracticeAnswer(${i})">${String.fromCharCode(65+i)}. ${esc(opt)}</button>`
- ).join("");
+ document.getElementById("qOptions").innerHTML=q.o.map((opt,i)=>'<button class="option '+(practiceAnswers[practiceIndex]===i?"selected":"")+'" onclick="selectPracticeAnswer('+i+')">'+String.fromCharCode(65+i)+". "+esc(opt)+"</button>").join("");
  const fb=document.getElementById("feedback");
  if(practiceChecked[practiceIndex]){
   const ok=practiceAnswers[practiceIndex]===q.a;
   fb.className="feedback "+(ok?"correct":"incorrect");
-  fb.innerHTML="<strong>"+(ok?"Correct!":"Not quite.")+"</strong><p>Correct answer: "+
-   String.fromCharCode(65+q.a)+". "+esc(q.o[q.a])+"</p><p>"+esc(q.e)+"</p>";
+  fb.innerHTML="<strong>"+(ok?"Correct!":"Not quite.")+"</strong><p>Correct answer: "+String.fromCharCode(65+q.a)+". "+esc(q.o[q.a])+"</p><p>"+esc(q.e)+"</p>";
  }else{fb.className="";fb.innerHTML="";}
 }
 function selectPracticeAnswer(i){practiceAnswers[practiceIndex]=i;renderPracticeQuestion();}
@@ -812,61 +614,52 @@ function finishPractice(timeExpired){
  if(!practiceStarted||!practiceQuestions.length)return;
  const answered=practiceAnswers.filter(a=>a!==null).length;
  if(!answered&&!timeExpired){alert("You have not answered any questions yet.");return;}
- stopPracticeTimer();
+ clearInterval(practiceTimerInterval);
  const correct=practiceQuestions.reduce((n,q,i)=>n+(practiceAnswers[i]===q.a?1:0),0);
  const score=Math.round(correct/practiceQuestions.length*100);
  appData.history.push({date:new Date().toISOString(),subject:"Practice",total:practiceQuestions.length,answered,correct,score});
  saveData();
  const result=document.getElementById("resultArea");
  result.hidden=false;
- result.innerHTML="<h3>Practice completed</h3><div class='stat'>"+score+"%</div>"+
-  "<p>You scored "+correct+" out of "+practiceQuestions.length+".</p>"+
-  "<p class='muted'>Answered: "+answered+" | Unanswered: "+(practiceQuestions.length-answered)+"</p><hr><h3>Answer review</h3>"+
+ result.innerHTML="<h3>Practice completed</h3><div class='stat'>"+score+"%</div><p>You scored "+correct+" out of "+practiceQuestions.length+".</p><p class='muted'>Answered: "+answered+" | Unanswered: "+(practiceQuestions.length-answered)+"</p><hr><h3>Answer review</h3>"+
   practiceQuestions.map((q,i)=>{
    const ua=practiceAnswers[i],ok=ua===q.a;
-   return "<div class='card'><p class='pill'>"+esc(q.subject)+"</p><p class='pill'>"+esc(q.topic)+"</p>"+
-    "<p><b>"+(i+1)+". "+esc(q.q)+"</b></p>"+
-    "<p>Your answer: "+(ua===null?"Not answered":esc(q.o[ua]))+"</p>"+
-    "<p>Correct answer: <b>"+esc(q.o[q.a])+"</b></p>"+
-    "<p class='feedback "+(ok?"correct":"incorrect")+"'>"+(ok?"Correct":"Incorrect")+" — "+esc(q.e)+"</p></div>";
-  }).join("")+
-  "<button onclick=\"showPage('home')\">Return home</button>";
+   return "<div class='card'><p class='pill'>"+esc(q.subject)+"</p><p class='pill'>"+esc(q.topic)+"</p><p><b>"+(i+1)+". "+esc(q.q)+"</b></p><p>Your answer: "+(ua===null?"Not answered":esc(q.o[ua]))+"</p><p>Correct answer: <b>"+esc(q.o[q.a])+"</b></p><p class='feedback "+(ok?"correct":"incorrect")+"'>"+(ok?"Correct":"Incorrect")+" — "+esc(q.e)+"</p></div>";
+  }).join("")+"<button onclick=\"showPage('home')\">Return home</button>";
  document.getElementById("quizArea").hidden=true;
  practiceStarted=false;
  updateHome();renderAnalytics();
  result.scrollIntoView({behavior:"smooth"});
 }
 
-/* CBT */
+
 let cbtQuestions=[],cbtCurrentIndex=0,cbtAnswers={},cbtTimeLeft=0,cbtTimerInterval=null,cbtStarted=false;
-const CBT_DURATION=120*60; 
+const CBT_DURATION=120*60;
 function dateKey(){
  const n=new Date();
  return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
 }
 function updateMockAvailability(){
  const attempted=!!appData.mockAttempts[dateKey()];
- document.getElementById("mockStatusTitle").textContent=
-  attempted?"Today's attempt completed":"Your mock exam is available!";
- document.getElementById("mockStatusText").textContent=
-  attempted?"You have already completed today's mock exam. Come back tomorrow.":
-  "You can take today's CBT mock exam.";
+ document.getElementById("mockStatusTitle").textContent=attempted?"Today's attempt completed":"Your mock exam is available!";
+ document.getElementById("mockStatusText").textContent=attempted?"You have already completed today's mock exam. Come back tomorrow.":"You can take today's CBT mock exam.";
  const btn=document.getElementById("mockStartBtn");
  btn.disabled=attempted;
  btn.textContent=attempted?"Attempt completed":"Start CBT mock";
- document.getElementById("mockAttemptInfo").textContent=
-  "Completed mock attempts: "+Object.keys(appData.mockAttempts).length;
- document.getElementById("mockBankCount").textContent=getAllBankQuestions().length;
+ document.getElementById("mockAttemptInfo").textContent="Completed mock attempts: "+Object.keys(appData.mockAttempts).length;
+ document.getElementById("mockSubjects").textContent=mySubjects().join(", ");
 }
 function startScheduledMock(){
  if(appData.mockAttempts[dateKey()]){alert("You have already completed today's mock exam.");return;}
- const quotas={English:60,Biology:40,Chemistry:40,Physics:40};
  cbtQuestions=[];
- SUBJECTS.forEach(subject=>{
-  const pool=shuffle(getQuestionBank(subject));
-  cbtQuestions=cbtQuestions.concat(pool.slice(0,quotas[subject]));
+ mySubjects().forEach(subject=>{
+  const quota=subject==="English"?60:40;
+  cbtQuestions=cbtQuestions.concat(shuffle(getQuestionBank(subject)).slice(0,quota));
  });
- if(!cbtQuestions.length){alert("No questions are currently available.");return;}
+ if(cbtQuestions.length<180){
+  alert("CBT needs 180 questions but only "+cbtQuestions.length+" are available for your subjects right now. This subject combination is not ready for CBT yet.");
+  return;
+ }
  cbtAnswers={};cbtCurrentIndex=0;cbtTimeLeft=CBT_DURATION;cbtStarted=true;
  document.getElementById("mockAccessCard").hidden=true;
  document.getElementById("cbtExamArea").hidden=false;
@@ -878,8 +671,7 @@ function cbtSubjectRanges(){
  const ranges={};
  cbtQuestions.forEach((q,i)=>{
   if(!ranges[q.subject])ranges[q.subject]={start:i,end:i,total:0,answered:0};
-  ranges[q.subject].end=i;
-  ranges[q.subject].total++;
+  ranges[q.subject].end=i;ranges[q.subject].total++;
   if(cbtAnswers[i]!==undefined)ranges[q.subject].answered++;
  });
  return ranges;
@@ -887,13 +679,10 @@ function cbtSubjectRanges(){
 function renderCBTSubjectTabs(){
  const ranges=cbtSubjectRanges();
  const current=cbtQuestions[cbtCurrentIndex].subject;
- document.getElementById("cbtSubjectTabs").innerHTML=SUBJECTS
-  .filter(s=>ranges[s])
-  .map(s=>{
-   const r=ranges[s];
-   const done=r.answered===r.total;
-   return `<button class="${s===current?"":done?"success":"secondary"}" onclick="jumpCBT(${r.start})">${s} (${r.answered}/${r.total})</button>`;
-  }).join("");
+ document.getElementById("cbtSubjectTabs").innerHTML=mySubjects().filter(s=>ranges[s]).map(s=>{
+  const r=ranges[s],done=r.answered===r.total;
+  return '<button class="'+(s===current?"":done?"success":"secondary")+'" onclick="jumpCBT('+r.start+')">'+esc(s)+" ("+r.answered+"/"+r.total+")</button>";
+ }).join("");
 }
 function renderCBTQuestion(){
  if(!cbtQuestions.length)return;
@@ -902,19 +691,14 @@ function renderCBTQuestion(){
  document.getElementById("cbtSubject").textContent=q.subject+" • "+q.topic;
  document.getElementById("cbtQuestion").textContent=q.q;
  document.getElementById("cbtProgress").style.width=((cbtCurrentIndex+1)/cbtQuestions.length*100)+"%";
- document.getElementById("cbtOptions").innerHTML=q.o.map((opt,i)=>
-  `<button class="option ${cbtAnswers[cbtCurrentIndex]===i?"selected":""}" onclick="selectCBTAnswer(${i})">${String.fromCharCode(65+i)}. ${esc(opt)}</button>`
- ).join("");
+ document.getElementById("cbtOptions").innerHTML=q.o.map((opt,i)=>'<button class="option '+(cbtAnswers[cbtCurrentIndex]===i?"selected":"")+'" onclick="selectCBTAnswer('+i+')">'+String.fromCharCode(65+i)+". "+esc(opt)+"</button>").join("");
  document.getElementById("cbtPrev").disabled=cbtCurrentIndex===0;
- document.getElementById("cbtNext").textContent=
-  cbtCurrentIndex===cbtQuestions.length-1?"Submit exam":"Next";
+ document.getElementById("cbtNext").textContent=cbtCurrentIndex===cbtQuestions.length-1?"Submit exam":"Next";
  renderCBTSubjectTabs();
 }
 function selectCBTAnswer(i){cbtAnswers[cbtCurrentIndex]=i;renderCBTQuestion();renderCBTPalette();}
 function renderCBTPalette(){
- document.getElementById("cbtPalette").innerHTML=cbtQuestions.map((q,i)=>
-  `<button class="${cbtAnswers[i]!==undefined?"done":""} ${i===cbtCurrentIndex?"current":""}" onclick="jumpCBT(${i})">${i+1}</button>`
- ).join("");
+ document.getElementById("cbtPalette").innerHTML=cbtQuestions.map((q,i)=>'<button class="'+(cbtAnswers[i]!==undefined?"done":"")+" "+(i===cbtCurrentIndex?"current":"")+'" onclick="jumpCBT('+i+')">'+(i+1)+"</button>").join("");
 }
 function jumpCBT(i){cbtCurrentIndex=i;renderCBTQuestion();renderCBTPalette();}
 function moveCBTQuestion(dir){
@@ -933,9 +717,7 @@ function startCBTTimer(){
 }
 function updateCBTTimerDisplay(){
  const t=Math.max(0,cbtTimeLeft);
- const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;
- document.getElementById("mockTimer").textContent=
-  [h,m,s].map(x=>String(x).padStart(2,"0")).join(":");
+ document.getElementById("mockTimer").textContent=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(x=>String(x).padStart(2,"0")).join(":");
 }
 function finishCBTExam(timeExpired){
  if(!cbtStarted)return;
@@ -951,27 +733,15 @@ function finishCBTExam(timeExpired){
  document.getElementById("cbtExamArea").hidden=true;
  const result=document.getElementById("cbtResult");
  result.hidden=false;
- result.innerHTML="<h2>Mock Exam Completed!</h2><div class='stat'>"+score+"%</div>"+
-  "<p>You answered "+answered+" out of "+total+" questions.</p>"+
-  "<p>Correct answers: "+correct+"</p><p>Incorrect or unanswered: "+(total-correct)+"</p>"+
-  (timeExpired?"<p>Time is up. Your exam was submitted automatically.</p>":"")+
-  "<div class='actions'><button onclick='reviewCBTAnswers()'>Review Answers</button>"+
-  "<button class='secondary' onclick='closeCBTResult()'>Close Result</button></div>";
+ result.innerHTML="<h2>Mock Exam Completed!</h2><div class='stat'>"+score+"%</div><p>You answered "+answered+" out of "+total+" questions.</p><p>Correct answers: "+correct+"</p><p>Incorrect or unanswered: "+(total-correct)+"</p>"+(timeExpired?"<p>Time is up. Your exam was submitted automatically.</p>":"")+"<div class='actions'><button onclick='reviewCBTAnswers()'>Review Answers</button><button class='secondary' onclick='closeCBTResult()'>Close Result</button></div>";
  updateHome();renderProgress();renderAnalytics();updateMockAvailability();
 }
 function reviewCBTAnswers(){
  const result=document.getElementById("cbtResult");
- result.innerHTML="<h2>Mock Exam Review</h2>"+
-  cbtQuestions.map((q,i)=>{
-   const ua=cbtAnswers[i];
-   return "<div class='card'><h3>Question "+(i+1)+"</h3>"+
-    "<p class='pill'>"+esc(q.subject)+"</p><p class='pill'>"+esc(q.topic)+"</p>"+
-    "<p>"+esc(q.q)+"</p>"+
-    "<p>Your answer: <strong>"+(ua===undefined?"Not answered":esc(q.o[ua]))+"</strong></p>"+
-    "<p>Correct answer: <strong>"+esc(q.o[q.a])+"</strong></p>"+
-    "<p>"+esc(q.e)+"</p></div>";
-  }).join("")+
-  "<button onclick='closeCBTResult()'>Close Review</button>";
+ result.innerHTML="<h2>Mock Exam Review</h2>"+cbtQuestions.map((q,i)=>{
+  const ua=cbtAnswers[i];
+  return "<div class='card'><h3>Question "+(i+1)+"</h3><p class='pill'>"+esc(q.subject)+"</p><p class='pill'>"+esc(q.topic)+"</p><p>"+esc(q.q)+"</p><p>Your answer: <strong>"+(ua===undefined?"Not answered":esc(q.o[ua]))+"</strong></p><p>Correct answer: <strong>"+esc(q.o[q.a])+"</strong></p><p>"+esc(q.e)+"</p></div>";
+ }).join("")+"<button onclick='closeCBTResult()'>Close Review</button>";
  result.scrollIntoView({behavior:"smooth"});
 }
 function closeCBTResult(){
@@ -982,109 +752,184 @@ function closeCBTResult(){
  updateMockAvailability();
 }
 
-/* PLANNER */
+
 function renderTasks(){
  const list=document.getElementById("taskList");
- if(!appData.tasks.length){
-  list.innerHTML="<div class='card'><p class='muted'>You have no study tasks yet. Add one above.</p></div>";
-  return;
- }
- const sorted=appData.tasks.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||""));
- list.innerHTML=sorted.map(t=>
-  "<div class='card'><h3>"+(t.completed?"<s>":"")+esc(t.title)+(t.completed?"</s>":"")+"</h3>"+
-  "<p class='muted'>"+esc(t.subject||"General")+"</p>"+
-  "<p class='small muted'>"+esc(t.date||"No date selected")+"</p>"+
-  "<div class='actions'><button class='secondary' onclick=\"toggleTask('"+t.id+"')\">"+(t.completed?"Undo":"Complete")+"</button>"+
-  "<button class='danger' onclick=\"deleteTask('"+t.id+"')\">Delete</button></div></div>"
+ if(!appData.tasks.length){list.innerHTML="<div class='card'><p class='muted'>You have no study tasks yet. Add one above.</p></div>";return;}
+ list.innerHTML=appData.tasks.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(t=>
+  "<div class='card'><h3>"+(t.completed?"<s>":"")+esc(t.title)+(t.completed?"</s>":"")+"</h3><p class='muted'>"+esc(t.subject||"General")+"</p><p class='small muted'>"+esc(t.date||"No date selected")+"</p><div class='actions'><button class='secondary' onclick=\"toggleTask('"+t.id+"')\">"+(t.completed?"Undo":"Complete")+"</button><button class='danger' onclick=\"deleteTask('"+t.id+"')\">Delete</button></div></div>"
  ).join("");
 }
 function addTask(){
  const input=document.getElementById("taskInput");
  const title=input.value.trim();
  if(!title){alert("Please enter a study task.");return;}
- appData.tasks.push({
-  id:Date.now().toString(),title,
-  subject:document.getElementById("taskSubject").value,
-  date:document.getElementById("taskDate").value,
-  completed:false
- });
+ appData.tasks.push({id:Date.now().toString(),title,subject:document.getElementById("taskSubject").value,date:document.getElementById("taskDate").value,completed:false});
  saveData();input.value="";document.getElementById("taskDate").value="";
  renderTasks();updateHome();
 }
-function toggleTask(id){
- const t=appData.tasks.find(x=>x.id===id);
- if(!t)return;
- t.completed=!t.completed;saveData();renderTasks();updateHome();
-}
-function deleteTask(id){
- if(!confirm("Delete this study task?"))return;
- appData.tasks=appData.tasks.filter(x=>x.id!==id);
- saveData();renderTasks();updateHome();
-}
-document.getElementById("taskInput").addEventListener("keydown",e=>{
- if(e.key==="Enter")addTask();
-});
+function toggleTask(id){const t=appData.tasks.find(x=>x.id===id);if(!t)return;t.completed=!t.completed;saveData();renderTasks();updateHome();}
+function deleteTask(id){if(!confirm("Delete this study task?"))return;appData.tasks=appData.tasks.filter(x=>x.id!==id);saveData();renderTasks();updateHome();}
+document.getElementById("taskInput").addEventListener("keydown",e=>{if(e.key==="Enter")addTask();});
 
-/* PROGRESS + ANALYTICS + HOME */
+
 function renderProgress(){
- document.getElementById("progressContent").innerHTML=SUBJECTS.map(subject=>{
+ document.getElementById("progressContent").innerHTML=mySubjects().map(subject=>{
   const topics=allTopics(subject);
   const done=topics.filter(t=>topicIsCompleted(subject,t)).length;
   const pct=topics.length?Math.round(done/topics.length*100):0;
-  return "<div class='card'><h3>"+esc(subject)+"</h3>"+
-   "<p class='muted'>"+done+" / "+topics.length+" topics • "+pct+"% completed</p>"+
-   "<div class='progress'><span style='width:"+pct+"%'></span></div>"+
-   topics.map(t=>"<div class='topic-item'><span>"+esc(t)+"</span><span class='pill'>"+
-    (topicIsCompleted(subject,t)?"Completed":"Not completed")+"</span></div>").join("")+
-   "</div>";
+  return "<div class='card'><h3>"+esc(subject)+"</h3><p class='muted'>"+done+" / "+topics.length+" topics • "+pct+"% completed</p><div class='progress'><span style='width:"+pct+"%'></span></div>"+
+   (topics.length?topics.map(t=>"<div class='topic-item'><span>"+esc(t)+"</span><span class='pill'>"+(topicIsCompleted(subject,t)?"Completed":"Not completed")+"</span></div>").join(""):"<p class='muted small'>Topics coming soon.</p>")+"</div>";
  }).join("");
 }
 function renderAnalytics(){
  const box=document.getElementById("analyticsContent");
  const h=appData.history;
- if(!h.length){
-  box.innerHTML="<div class='card'><p class='muted'>Your analytics will appear here after you complete practice sessions or mock exams.</p></div>";
-  return;
- }
+ if(!h.length){box.innerHTML="<div class='card'><p class='muted'>Your analytics will appear here after you complete practice sessions or mock exams.</p></div>";return;}
  const totalQ=h.reduce((n,x)=>n+(Number(x.total)||0),0);
  const totalC=h.reduce((n,x)=>n+(Number(x.correct)||0),0);
  const avg=Math.round(h.reduce((n,x)=>n+(Number(x.score)||0),0)/h.length);
- box.innerHTML="<div class='grid'>"+
-  "<div class='card'><div class='stat'>"+h.length+"</div><p class='muted'>Sessions completed</p></div>"+
-  "<div class='card'><div class='stat'>"+totalQ+"</div><p class='muted'>Questions attempted</p></div>"+
-  "<div class='card'><div class='stat'>"+totalC+"</div><p class='muted'>Correct answers</p></div>"+
-  "<div class='card'><div class='stat'>"+avg+"%</div><p class='muted'>Average score</p></div></div>"+
-  "<h3>Recent Activity</h3>"+
-  h.slice().reverse().map(x=>
-   "<div class='card'><h3>"+esc(x.subject||"Practice")+" — "+(Number(x.score)||0)+"%</h3>"+
-   "<p class='small muted'>"+(x.date?new Date(x.date).toLocaleDateString():"Date unavailable")+
-   " • "+(Number(x.correct)||0)+" correct / "+(Number(x.total)||0)+" questions</p></div>"
-  ).join("");
+ box.innerHTML="<div class='grid'><div class='card'><div class='stat'>"+h.length+"</div><p class='muted'>Sessions completed</p></div><div class='card'><div class='stat'>"+totalQ+"</div><p class='muted'>Questions attempted</p></div><div class='card'><div class='stat'>"+totalC+"</div><p class='muted'>Correct answers</p></div><div class='card'><div class='stat'>"+avg+"%</div><p class='muted'>Average score</p></div></div><h3>Recent Activity</h3>"+
+  h.slice().reverse().map(x=>"<div class='card'><h3>"+esc(x.subject||"Practice")+" — "+(Number(x.score)||0)+"%</h3><p class='small muted'>"+(x.date?new Date(x.date).toLocaleDateString():"Date unavailable")+" • "+(Number(x.correct)||0)+" correct / "+(Number(x.total)||0)+" questions</p></div>").join("");
 }
 function updateHome(){
  const h=appData.history;
  document.getElementById("statSessions").textContent=h.length;
- document.getElementById("statAnswered").textContent=
-  h.reduce((n,x)=>n+(Number(x.answered)||0),0);
- document.getElementById("statAverage").textContent=
-  (h.length?Math.round(h.reduce((n,x)=>n+(Number(x.score)||0),0)/h.length):0)+"%";
+ document.getElementById("statAnswered").textContent=h.reduce((n,x)=>n+(Number(x.answered)||0),0);
+ document.getElementById("statAverage").textContent=(h.length?Math.round(h.reduce((n,x)=>n+(Number(x.score)||0),0)/h.length):0)+"%";
  document.getElementById("statTopics").textContent=appData.completedTopics.length;
 }
 
-/* START */
+
+renderSubjectCheckboxes("signupSubjects",[]);
 fillSubjectSelectors();
-updateHome();
-renderTasks();
-renderProgress();
-renderAnalytics();
-updateMockAvailability();
+updateHome();renderTasks();renderProgress();renderAnalytics();updateMockAvailability();
 setInterval(updateMockAvailability,60000);
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./service-worker.js")
-   .catch(err=>console.log("Service worker registration failed:",err));
+  navigator.serviceWorker.register("./service-worker.js").catch(err=>console.log("Service worker registration failed:",err));
  });
 }
 </script>
+
+<style>
+#calcBtn{position:fixed;right:16px;bottom:16px;z-index:9999;width:56px;height:56px;border:none;border-radius:50%;background:#6c3df4;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none}
+#calcBox{position:fixed;right:16px;bottom:84px;z-index:9999;width:280px;max-width:calc(100vw - 32px);background:#1e1e2f;color:#fff;border-radius:16px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,.45);display:none;font-family:Arial,sans-serif}
+#calcTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#calcTop b{font-size:16px}
+#calcClose{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;padding:0}
+#calcDisplay{width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:none;border-radius:10px;background:#11111c;color:#fff;font-size:22px;text-align:right;outline:none}
+.calcGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calcGrid button{padding:13px 0;border:none;border-radius:10px;cursor:pointer;background:#33334d;color:#fff;font-size:17px}
+.calcGrid button:active{transform:scale(.96)}
+.calcGrid .op{background:#6c3df4}
+.calcGrid .equal{background:#16a34a;grid-column:span 2}
+.calcGrid .clear{background:#dc2626}
+</style>
+
+<button id="calcBtn" type="button" title="Calculator">🧮</button>
+
+<div id="calcBox">
+  <div id="calcTop">
+    <b>Calculator</b>
+    <button id="calcClose" type="button">✕</button>
+  </div>
+  <input id="calcDisplay" type="text" placeholder="0" autocomplete="off">
+  <div class="calcGrid">
+    <button type="button" class="clear" onclick="calcClear()">C</button>
+    <button type="button" onclick="calcBack()">⌫</button>
+    <button type="button" class="op" onclick="calcAdd('(')">(</button>
+    <button type="button" class="op" onclick="calcAdd(')')">)</button>
+    <button type="button" onclick="calcAdd('7')">7</button>
+    <button type="button" onclick="calcAdd('8')">8</button>
+    <button type="button" onclick="calcAdd('9')">9</button>
+    <button type="button" class="op" onclick="calcAdd('/')">÷</button>
+    <button type="button" onclick="calcAdd('4')">4</button>
+    <button type="button" onclick="calcAdd('5')">5</button>
+    <button type="button" onclick="calcAdd('6')">6</button>
+    <button type="button" class="op" onclick="calcAdd('*')">×</button>
+    <button type="button" onclick="calcAdd('1')">1</button>
+    <button type="button" onclick="calcAdd('2')">2</button>
+    <button type="button" onclick="calcAdd('3')">3</button>
+    <button type="button" class="op" onclick="calcAdd('-')">−</button>
+    <button type="button" onclick="calcAdd('0')">0</button>
+    <button type="button" onclick="calcAdd('.')">.</button>
+    <button type="button" onclick="calcAdd('^')">xʸ</button>
+    <button type="button" class="op" onclick="calcAdd('+')">+</button>
+    <button type="button" onclick="calcAdd('sqrt(')">√</button>
+    <button type="button" onclick="calcAdd('^2')">x²</button>
+    <button type="button" onclick="calcAdd('pi')">π</button>
+    <button type="button" onclick="calcAdd('%')">%</button>
+    <button type="button" onclick="calcAdd('sin(')">sin</button>
+    <button type="button" onclick="calcAdd('cos(')">cos</button>
+    <button type="button" onclick="calcAdd('tan(')">tan</button>
+    <button type="button" onclick="calcAdd('log(')">log</button>
+    <button type="button" class="equal" onclick="calcEquals()">=</button>
+    <button type="button" onclick="calcAns()">ANS</button>
+    <button type="button" onclick="calcAdd('e')">e</button>
+  </div>
+</div>
+
+<script>
+let calcAnswer="";
+setInterval(function(){
+  const app=document.getElementById("appContent");
+  const btn=document.getElementById("calcBtn");
+  const box=document.getElementById("calcBox");
+  const loggedIn=app && !app.hidden;
+  btn.style.display=loggedIn?"block":"none";
+  if(!loggedIn)box.style.display="none";
+},500);
+document.getElementById("calcBtn").onclick=function(){
+  const box=document.getElementById("calcBox");
+  box.style.display=box.style.display==="block"?"none":"block";
+  if(box.style.display==="block")document.getElementById("calcDisplay").focus();
+};
+document.getElementById("calcClose").onclick=function(){
+  document.getElementById("calcBox").style.display="none";
+};
+function calcAdd(value){
+  const display=document.getElementById("calcDisplay");
+  if(display.value==="Error")display.value="";
+  display.value+=value;
+  display.focus();
+}
+function calcClear(){document.getElementById("calcDisplay").value="";}
+function calcBack(){
+  const display=document.getElementById("calcDisplay");
+  display.value=display.value.slice(0,-1);
+}
+function calcAns(){calcAdd(calcAnswer);}
+function calcEquals(){
+  const display=document.getElementById("calcDisplay");
+  let expr=display.value.trim();
+  if(!expr)return;
+  try{
+    expr=expr.replace(/÷/g,"/").replace(/×/g,"*").replace(/\^/g,"**")
+      .replace(/pi/g,"Math.PI").replace(/\be\b/g,"Math.E")
+      .replace(/sqrt\(/g,"Math.sqrt(")
+      .replace(/sin\(/g,"Math.sin(Math.PI/180*(")
+      .replace(/cos\(/g,"Math.cos(Math.PI/180*(")
+      .replace(/tan\(/g,"Math.tan(Math.PI/180*(")
+      .replace(/log\(/g,"Math.log10(");
+    const open=(expr.match(/\(/g)||[]).length;
+    const close=(expr.match(/\)/g)||[]).length;
+    if(open>close)expr+=")".repeat(open-close);
+    if(!/^[0-9+\-*/.()% MathPIEsqrtincostanlog10]+$/.test(expr))throw new Error("Invalid");
+    let result=Function('"use strict"; return ('+expr+')')();
+    if(!isFinite(result))throw new Error("Invalid");
+    result=Math.round(result*10000000000)/10000000000;
+    calcAnswer=String(result);
+    display.value=calcAnswer;
+  }catch(err){
+    display.value="Error";
+  }
+}
+document.getElementById("calcDisplay").addEventListener("keydown",function(event){
+  if(event.key==="Enter"){event.preventDefault();calcEquals();}
+});
+</script>
+
+
 </body>
 </html>
