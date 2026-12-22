@@ -765,7 +765,7 @@ if("serviceWorker" in navigator){
  });
 }
 </script>
-
+<!-- CALCULATOR START -->
 <style>
 #calcBtn{position:fixed;right:16px;bottom:16px;z-index:9999;width:56px;height:56px;border:none;border-radius:50%;background:#6c3df4;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none}
 #calcBox{position:fixed;right:16px;bottom:84px;z-index:9999;width:280px;max-width:calc(100vw - 32px);background:#1e1e2f;color:#fff;border-radius:16px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,.45);display:none;font-family:Arial,sans-serif}
@@ -1080,6 +1080,97 @@ async function renderLeaderboard(){
    "<span class='pill'>"+u.score+" / "+maxScore+"</span></div>";
  }).join("");
 }
+</script>
+
+<style>
+#rateBtn{position:fixed;right:16px;bottom:150px;z-index:9998;border:none;border-radius:999px;background:#ffd166;color:#241d3d;padding:12px 16px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none}
+#rateBox{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px}
+#rateCard{width:100%;max-width:420px;background:#1b1630;color:#f5f2ff;border:1px solid #393052;border-radius:16px;padding:20px}
+#rateCard h3{margin-bottom:6px}
+#rateStars{font-size:38px;letter-spacing:5px;cursor:pointer;text-align:center;margin:12px 0}
+#rateCard select,#rateCard textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #393052;background:#130f24;color:#f5f2ff;margin:8px 0 12px}
+.rateActions{display:flex;gap:9px}
+.rateActions button{flex:1}
+</style>
+<button id="rateBtn" type="button">⭐ Rate us</button>
+<div id="rateBox">
+  <div id="rateCard">
+    <h3>Rate JAMB Study Hub</h3>
+    <p class="small muted">How is the app helping you?</p>
+    <div id="rateStars"></div>
+    <label>I want to send:</label>
+    <select id="rateType">
+      <option value="Feedback">Feedback</option>
+      <option value="Suggestion">Suggestion</option>
+      <option value="Problem / bug">Problem / bug</option>
+      <option value="Something I like">Something I like</option>
+      <option value="Wrong question / answer">Wrong question / answer</option>
+    </select>
+    <label>Write it here</label>
+    <textarea id="rateText" rows="4" maxlength="500" placeholder="e.g. I like the CBT mock. Please add more Chemistry questions."></textarea>
+    <div class="rateActions">
+      <button type="button" onclick="sendRating()">Send</button>
+      <button type="button" class="secondary" onclick="closeRateBox()">Cancel</button>
+    </div>
+    <p id="rateMessage" class="small muted"></p>
+  </div>
+</div>
+<script>
+let myRating=5;
+function drawRateStars(){
+  document.getElementById("rateStars").innerHTML=[1,2,3,4,5].map(n=>
+    `<span onclick="myRating=${n};drawRateStars()" style="color:${n<=myRating?"#ffd166":"#555"}">★</span>`
+  ).join("");
+}
+function closeRateBox(){
+  document.getElementById("rateBox").style.display="none";
+}
+document.getElementById("rateBtn").onclick=function(){
+  document.getElementById("rateMessage").textContent="";
+  document.getElementById("rateBox").style.display="flex";
+  drawRateStars();
+};
+document.getElementById("rateBox").onclick=function(e){
+  if(e.target===this)closeRateBox();
+};
+setInterval(function(){
+  const app=document.getElementById("appContent");
+  document.getElementById("rateBtn").style.display=
+    app&&!app.hidden ? "block" : "none";
+},500);
+async function sendRating(){
+  const msg=document.getElementById("rateMessage");
+  const text=document.getElementById("rateText").value.trim();
+  const type=document.getElementById("rateType").value;
+  if(!currentUser){
+    msg.textContent="Please log in first.";
+    return;
+  }
+  if(text.length<3){
+    msg.textContent="Please write your feedback or suggestion first.";
+    return;
+  }
+  msg.textContent="Sending...";
+  try{
+    await db.collection("reviews").add({
+      uid:currentUser.uid,
+      name:typeof myDisplayName==="function"
+        ? myDisplayName()
+        : currentUser.email.split("@")[0].slice(0,4)+"****",
+      stars:myRating,
+      type:type,
+      text:text,
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+    document.getElementById("rateText").value="";
+    msg.textContent="Thank you! Sent successfully.";
+    setTimeout(closeRateBox,1200);
+  }catch(e){
+    console.log("Rating failed:",e);
+    msg.textContent="It did not send. The reviews rule may not be added in Firebase yet.";
+  }
+}
+drawRateStars();
 </script>
 
 </body>
