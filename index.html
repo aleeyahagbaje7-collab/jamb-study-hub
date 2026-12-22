@@ -85,7 +85,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
     <button class="secondary" onclick="signOut()" style="width:100%;margin-top:10px;">Log Out</button>
     <p id="authMessage" class="auth-message"></p>
 </div>
-
 <div class="auth-container" id="subjectSetup" hidden>
     <h2>Pick your 3 subjects</h2>
     <p class="muted">Use of English is compulsory. Pick the other 3 subjects you are writing in JAMB. You can change them later.</p>
@@ -94,7 +93,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
     <button class="secondary" id="cancelSubjectsBtn" style="width:100%;margin-top:10px" onclick="cancelSubjectChange()" hidden>Cancel</button>
     <p id="setupMessage" class="auth-message"></p>
 </div>
-
 <div id="appContent" hidden>
 <header>
 <h1>JAMB Study Hub</h1>
@@ -116,7 +114,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 <button data-page="leaderboard">Leaderboard</button>
 </nav>
 </header>
-
 <main>
 <section class="page active" id="home">
 <h2>Welcome back!</h2>
@@ -134,7 +131,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 <div class="card"><h3>Important note</h3>
 <p class="small muted">The practice bank contains original JAMB-style revision questions. Check the current official JAMB IBASS syllabus for the final examinable wording and your correct subject combination.</p></div>
 </section>
-
 <section class="page" id="practice">
 <h2>Practice questions</h2>
 <p class="muted">Practise a whole subject or focus on one topic.</p>
@@ -164,7 +160,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 </div></div>
 <div id="resultArea" class="card" hidden></div>
 </section>
-
 <section class="page" id="cbt">
 <h2>JAMB CBT Mock Examination</h2>
 <p class="muted">A timed exam-style session with question navigation and a final submission.</p>
@@ -196,7 +191,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 </div>
 <div id="cbtResult" class="card" hidden></div>
 </section>
-
 <section class="page" id="notes">
 <h2>Study notes</h2>
 <p class="muted">Select a subject and syllabus topic.</p>
@@ -211,7 +205,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 </div>
 </div>
 </section>
-
 <section class="page" id="planner">
 <h2>Study planner</h2>
 <div class="card"><h3>Add a study task</h3>
@@ -223,18 +216,15 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 <div class="actions"><button onclick="addTask()">Add task</button></div></div>
 <div id="taskList"></div>
 </section>
-
 <section class="page" id="progress">
 <h2>Topic progress</h2>
 <p class="muted">Mark topics as completed after studying them.</p>
 <div id="progressContent"></div>
 </section>
-
 <section class="page" id="analytics">
 <h2>Your performance</h2>
 <div id="analyticsContent"></div>
 </section>
-
 <section class="page" id="leaderboard">
 <h2>Leaderboard</h2>
 <p class="muted">Only CBT mock scores count here. Your score is over 400, like real JAMB.</p>
@@ -261,7 +251,6 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 </main>
 <footer>JAMB Study Hub • Keep learning consistently.</footer>
 </div>
-
 <script>
 "use strict";
 const firebaseConfig={apiKey:"AIzaSyDPn7lVrpYcfmryesVXLikRcm6mEksOyvc",authDomain:"jamb-study-hub-b2913.firebaseapp.com",projectId:"jamb-study-hub-b2913",storageBucket:"jamb-study-hub-b2913.firebasestorage.app",messagingSenderId:"369908296656",appId:"1:369908296656:web:8547b4afd8d2ea414a27d5",measurementId:"G-E8HZYWFYVG"};
@@ -278,7 +267,7 @@ function loadSubjectFile(subject){
  return new Promise(resolve=>{
   if(loadedSubjects.has(subject)){resolve();return;}
   const script=document.createElement("script");
-  script.src="./subjects/"+SUBJECT_FILES[subject]+".js";
+  script.src="./subjects/"+SUBJECT_FILES[subject]+".js?v="+Date.now();
   script.onload=()=>{loadedSubjects.add(subject);resolve();};
   script.onerror=()=>{console.log("Subject file not found yet:",subject);loadedSubjects.add(subject);if(!SUBJECT_DATA[subject])SUBJECT_DATA[subject]={topics:[],notes:{},questions:[]};resolve();};
   document.head.appendChild(script);
@@ -608,8 +597,18 @@ function updateMockAvailability(){
  document.getElementById("mockAttemptInfo").textContent="Completed mock attempts: "+Object.keys(appData.mockAttempts).length;
  document.getElementById("mockSubjects").textContent=mySubjects().join(", ");
 }
-function startScheduledMock(){
+async function startScheduledMock(){
  if(appData.mockAttempts[dateKey()]){alert("You have already completed today's mock exam.");return;}
+ if(mySubjects().some(s=>countQuestions(s)===0)){
+  mySubjects().forEach(s=>{
+   if(countQuestions(s)===0){
+    loadedSubjects.delete(s);
+    delete SUBJECT_DATA[s];
+   }
+  });
+  await loadMySubjectFiles();
+  refreshAll();
+ }
  cbtQuestions=[];
  mySubjects().forEach(subject=>{
   const quota=subject==="English"?60:40;
@@ -767,7 +766,6 @@ if("serviceWorker" in navigator){
 }
 </script>
 
-
 <style>
 #calcBtn{position:fixed;right:16px;bottom:16px;z-index:9999;width:56px;height:56px;border:none;border-radius:50%;background:#6c3df4;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none}
 #calcBox{position:fixed;right:16px;bottom:84px;z-index:9999;width:280px;max-width:calc(100vw - 32px);background:#1e1e2f;color:#fff;border-radius:16px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,.45);display:none;font-family:Arial,sans-serif}
@@ -873,9 +871,8 @@ document.getElementById("calcDisplay").addEventListener("keydown",function(event
   if(event.key==="Enter"){event.preventDefault();calcEquals();}
 });
 </script>
-
-
-    
+<!-- CALCULATOR END -->
+<!-- INSTALL APP START -->
 <style>
 #installBtn{position:fixed;left:16px;bottom:16px;z-index:9999;border:none;border-radius:999px;background:#16a34a;color:#fff;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none}
 #installBtn:active{transform:scale(.97)}
@@ -916,6 +913,7 @@ document.getElementById("installBtn").onclick=async function(){
 setInterval(updateInstallButton,500);
 updateInstallButton();
 </script>
+
 
 <script>
 let leaderboardTab="daily";
@@ -1083,7 +1081,6 @@ async function renderLeaderboard(){
  }).join("");
 }
 </script>
-
 
 </body>
 </html>
