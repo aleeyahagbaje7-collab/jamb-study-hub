@@ -113,6 +113,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 <button data-page="planner">Planner</button>
 <button data-page="progress">Progress</button>
 <button data-page="analytics">Analytics</button>
+<button data-page="leaderboard">Leaderboard</button>
 </nav>
 </header>
 
@@ -233,6 +234,30 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 <h2>Your performance</h2>
 <div id="analyticsContent"></div>
 </section>
+
+<section class="page" id="leaderboard">
+<h2>Leaderboard</h2>
+<p class="muted">Only CBT mock scores count here. Your score is over 400, like real JAMB.</p>
+<div class="card">
+<h3>Your nickname</h3>
+<p class="small muted">Pick a nickname to show on the board. If you do not pick one, we will show only the first 4 letters of your email, like alee****.</p>
+<div class="row">
+<div><input id="nicknameInput" placeholder="e.g. FutureDoctor" maxlength="20"></div>
+<div><button onclick="saveNickname()">Save nickname</button></div>
+</div>
+<p id="nicknameMessage" class="small muted"></p>
+</div>
+<div class="actions">
+<button id="dailyTabBtn" onclick="setLeaderboardTab('daily')">Daily</button>
+<button id="weeklyTabBtn" class="secondary" onclick="setLeaderboardTab('weekly')">Weekly</button>
+<button class="secondary" onclick="renderLeaderboard()">Refresh</button>
+</div>
+<div class="card">
+<h3 id="leaderboardTitle">Today's best</h3>
+<p class="small muted" id="leaderboardInfo"></p>
+<div id="leaderboardList"></div>
+</div>
+</section>
 </main>
 <footer>JAMB Study Hub • Keep learning consistently.</footer>
 </div>
@@ -243,58 +268,31 @@ const firebaseConfig={apiKey:"AIzaSyDPn7lVrpYcfmryesVXLikRcm6mEksOyvc",authDomai
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.firestore();
 let currentUser=null,cloudReady=false,cloudSaveTimer=null,pendingSubjects=null;
-
-
 const ALL_SUBJECTS=["English","Biology","Chemistry","Physics","Mathematics","Literature-in-English","Government","Economics","Christian Religious Studies","Islamic Studies","Commerce","Principles of Accounts","Geography","Agricultural Science","History","Computer Studies","French","Hausa","Igbo","Yoruba","Arabic","Music","Art","Home Economics","Physical and Health Education"];
 const PICKABLE=ALL_SUBJECTS.filter(s=>s!=="English");
-const SUBJECT_FILES={
-"English":"english","Biology":"biology","Chemistry":"chemistry","Physics":"physics",
-"Mathematics":"mathematics","Literature-in-English":"literature-in-english",
-"Government":"government","Economics":"economics",
-"Christian Religious Studies":"crs","Islamic Studies":"islamic-studies",
-"Commerce":"commerce","Principles of Accounts":"principles-of-accounts",
-"Geography":"geography","Agricultural Science":"agricultural-science",
-"History":"history","Computer Studies":"computer-studies",
-"French":"french","Hausa":"hausa","Igbo":"igbo","Yoruba":"yoruba",
-"Arabic":"arabic","Music":"music","Art":"art","Home Economics":"home-economics","Physical and Health Education":"physical-and-health-education",
-};
-
+const SUBJECT_FILES={"English":"english","Biology":"biology","Chemistry":"chemistry","Physics":"physics","Mathematics":"mathematics","Literature-in-English":"literature-in-english","Government":"government","Economics":"economics","Christian Religious Studies":"crs","Islamic Studies":"islamic-studies","Commerce":"commerce","Principles of Accounts":"principles-of-accounts","Geography":"geography","Agricultural Science":"agricultural-science","History":"history","Computer Studies":"computer-studies","French":"french","Hausa":"hausa","Igbo":"igbo","Yoruba":"yoruba","Arabic":"arabic","Music":"music","Art":"art","Home Economics":"home-economics","Physical and Health Education":"physical-and-health-education"};
 const SUBJECT_DATA={};
 const loadedSubjects=new Set();
 function registerSubject(name,data){SUBJECT_DATA[name]=data;}
 function loadSubjectFile(subject){
  return new Promise(resolve=>{
   if(loadedSubjects.has(subject)){resolve();return;}
-  if(loadedSubjects.has(subject)){resolve();return;}
   const script=document.createElement("script");
   script.src="./subjects/"+SUBJECT_FILES[subject]+".js";
   script.onload=()=>{loadedSubjects.add(subject);resolve();};
-  script.onerror=()=>{
-   console.log("Subject file not found yet:",subject);
-   loadedSubjects.add(subject);
-   if(!SUBJECT_DATA[subject])SUBJECT_DATA[subject]={topics:[],notes:{},questions:[]};
-   resolve();
-  };
+  script.onerror=()=>{console.log("Subject file not found yet:",subject);loadedSubjects.add(subject);if(!SUBJECT_DATA[subject])SUBJECT_DATA[subject]={topics:[],notes:{},questions:[]};resolve();};
   document.head.appendChild(script);
  });
 }
-async function loadMySubjectFiles(){
- await Promise.all(mySubjects().map(loadSubjectFile));
-}
+async function loadMySubjectFiles(){await Promise.all(mySubjects().map(loadSubjectFile));}
 function mySubjects(){
  const chosen=(appData.subjects||[]).filter(s=>PICKABLE.includes(s));
  return ["English"].concat(chosen.length===3?chosen:["Biology","Chemistry","Physics"]);
 }
 function renderSubjectCheckboxes(containerId,selected){
- document.getElementById(containerId).innerHTML=
-  '<label><input type="checkbox" checked disabled> Use of English (compulsory)</label>'+
-  PICKABLE.map(s=>'<label><input type="checkbox" class="'+containerId+'-box" value="'+s+'"'+(selected.includes(s)?" checked":"")+'> '+s+'</label>').join("");
+ document.getElementById(containerId).innerHTML='<label><input type="checkbox" checked disabled> Use of English (compulsory)</label>'+PICKABLE.map(s=>'<label><input type="checkbox" class="'+containerId+'-box" value="'+s+'"'+(selected.includes(s)?" checked":"")+'> '+s+'</label>').join("");
 }
-function getCheckedSubjects(containerId){
- return Array.from(document.querySelectorAll("."+containerId+"-box:checked")).map(b=>b.value);
-}
-
-
+function getCheckedSubjects(containerId){return Array.from(document.querySelectorAll("."+containerId+"-box:checked")).map(b=>b.value);}
 function signUp(){
  const email=document.getElementById("authEmail").value.trim();
  const password=document.getElementById("authPassword").value;
@@ -304,41 +302,29 @@ function signUp(){
  if(password.length<6){message.textContent="Password must contain at least 6 characters.";return;}
  if(subjects.length!==3){message.textContent="Please pick exactly 3 subjects. You picked "+subjects.length+".";return;}
  pendingSubjects=subjects;
- auth.createUserWithEmailAndPassword(email,password)
-  .then(()=>{message.textContent="Account created successfully!";})
-  .catch(error=>{pendingSubjects=null;message.textContent=error.message;});
+ auth.createUserWithEmailAndPassword(email,password).then(()=>{message.textContent="Account created successfully!";}).catch(error=>{pendingSubjects=null;message.textContent=error.message;});
 }
 function signIn(){
  const email=document.getElementById("authEmail").value.trim();
  const password=document.getElementById("authPassword").value;
  const message=document.getElementById("authMessage");
  if(!email||!password){message.textContent="Please enter your email and password.";return;}
- auth.signInWithEmailAndPassword(email,password)
-  .then(()=>{message.textContent="Login successful!";})
-  .catch(error=>{message.textContent=error.message;});
+ auth.signInWithEmailAndPassword(email,password).then(()=>{message.textContent="Login successful!";}).catch(error=>{message.textContent=error.message;});
 }
 function forgotPassword(){
  const email=document.getElementById("authEmail").value.trim();
  const message=document.getElementById("authMessage");
  if(!email){message.textContent="Please enter your email address first, then tap Forgot password.";return;}
- auth.sendPasswordResetEmail(email)
-  .then(()=>{message.textContent="Password reset email sent to "+email+". Check your inbox and spam folder, then click the link to set a new password.";})
-  .catch(error=>{message.textContent=error.message;});
+ auth.sendPasswordResetEmail(email).then(()=>{message.textContent="Password reset email sent to "+email+". Check your inbox and spam folder, then click the link to set a new password.";}).catch(error=>{message.textContent=error.message;});
 }
 function signOut(){
- auth.signOut().then(()=>{
-  document.getElementById("authMessage").textContent="You have logged out.";
- }).catch(error=>{
-  document.getElementById("authMessage").textContent=error.message;
- });
+ auth.signOut().then(()=>{document.getElementById("authMessage").textContent="You have logged out.";}).catch(error=>{document.getElementById("authMessage").textContent=error.message;});
 }
 async function saveSubjects(){
  const subjects=getCheckedSubjects("setupSubjects");
  const message=document.getElementById("setupMessage");
  if(subjects.length!==3){message.textContent="Please pick exactly 3 subjects. You picked "+subjects.length+".";return;}
- appData.subjects=subjects;
- saveData();
- message.textContent="Loading your subjects...";
+ appData.subjects=subjects;saveData();message.textContent="Loading your subjects...";
  await loadMySubjectFiles();
  document.getElementById("subjectSetup").hidden=true;
  document.getElementById("appContent").hidden=false;
@@ -360,16 +346,11 @@ async function loadCloudData(user){
  cloudReady=false;
  try{
   const snap=await db.collection("users").doc(user.uid).get();
-  if(snap.exists&&snap.data().appData){
-   appData=normalizeData(snap.data().appData);
-  }else{
-   const owner=localStorage.getItem(STORAGE_KEY+"_owner");
-   if(owner&&owner!==user.uid)appData=freshData();
-  }
+  if(snap.exists&&snap.data().appData){appData=normalizeData(snap.data().appData);}
+  else{const owner=localStorage.getItem(STORAGE_KEY+"_owner");if(owner&&owner!==user.uid)appData=freshData();}
   if(pendingSubjects){appData.subjects=pendingSubjects;pendingSubjects=null;}
   localStorage.setItem(STORAGE_KEY+"_owner",user.uid);
-  cloudReady=true;
-  saveData();
+  cloudReady=true;saveData();
   if(!appData.subjects||appData.subjects.length!==3){
    renderSubjectCheckboxes("setupSubjects",appData.subjects||[]);
    document.getElementById("cancelSubjectsBtn").hidden=true;
@@ -396,8 +377,7 @@ auth.onAuthStateChanged(user=>{
   currentUser=user;
   message.textContent="Logged in as "+user.email;
   document.getElementById("userEmail").textContent="Logged in as "+user.email;
-  authBox.hidden=true;
-  loadCloudData(user);
+  authBox.hidden=true;loadCloudData(user);
  }else{
   currentUser=null;cloudReady=false;
   message.textContent="You are not logged in.";
@@ -406,8 +386,6 @@ auth.onAuthStateChanged(user=>{
   document.getElementById("subjectSetup").hidden=true;
  }
 });
-
-
 const STORAGE_KEY="jambHubData_v3";
 function freshData(){return{history:[],tasks:[],completed:[],completedTopics:[],mockAttempts:{},subjects:[]};}
 function normalizeData(s){
@@ -419,9 +397,7 @@ function normalizeData(s){
  d.completedTopics=Array.isArray(s.completedTopics)?s.completedTopics:[];
  d.mockAttempts=s.mockAttempts&&typeof s.mockAttempts==="object"?s.mockAttempts:{};
  d.subjects=Array.isArray(s.subjects)?s.subjects.filter(x=>PICKABLE.includes(x)):[];
- if(!d.completedTopics.length&&d.completed.length){
-  d.completedTopics=d.completed.map(k=>{const p=k.split("|");return{subject:p[0],topic:p.slice(1).join("|")};});
- }
+ if(!d.completedTopics.length&&d.completed.length){d.completedTopics=d.completed.map(k=>{const p=k.split("|");return{subject:p[0],topic:p.slice(1).join("|")};});}
  return d;
 }
 function loadData(){try{return normalizeData(JSON.parse(localStorage.getItem(STORAGE_KEY)));}catch(e){return freshData();}}
@@ -433,8 +409,7 @@ function saveData(){
  if(!currentUser||!cloudReady)return;
  clearTimeout(cloudSaveTimer);
  cloudSaveTimer=setTimeout(()=>{
-  db.collection("users").doc(currentUser.uid).set({email:currentUser.email,appData:appData,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})
-  .catch(error=>console.log("Cloud save failed:",error));
+  db.collection("users").doc(currentUser.uid).set({email:currentUser.email,appData:appData,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(error=>console.log("Cloud save failed:",error));
  },800);
 }
 function refreshAll(){
@@ -442,8 +417,6 @@ function refreshAll(){
  document.getElementById("userSubjects").textContent="Your subjects: "+mySubjects().join(", ");
  updateHome();renderTasks();renderProgress();renderAnalytics();updateMockAvailability();
 }
-
-
 function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function shuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
 function subjectData(subject){return SUBJECT_DATA[subject]||{topics:[],notes:{},questions:[]};}
@@ -455,9 +428,7 @@ function getQuestionBank(subject){
  if(subject==="All Subjects")return mySubjects().flatMap(s=>getQuestionBank(s));
  return(subjectData(subject).questions||[]).map(q=>({subject,topic:q.topic||"General",q:q.q,o:q.o,a:q.a,e:q.e||"Review this topic in your study notes."}));
 }
-function countQuestions(subject,topic){
- return(subjectData(subject).questions||[]).filter(q=>!topic||topic==="All Topics"||q.topic===topic).length;
-}
+function countQuestions(subject,topic){return(subjectData(subject).questions||[]).filter(q=>!topic||topic==="All Topics"||q.topic===topic).length;}
 function showPage(page){
  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active",s.id===page));
  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
@@ -466,11 +437,10 @@ function showPage(page){
  if(page==="progress")renderProgress();
  if(page==="analytics")renderAnalytics();
  if(page==="cbt")updateMockAvailability();
+ if(page==="leaderboard"&&typeof renderLeaderboard==="function")renderLeaderboard();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-
-
 function fillSubjectSelectors(){
  const subs=mySubjects();
  ["pSubject","nSubject","taskSubject"].forEach(id=>{
@@ -503,17 +473,12 @@ document.getElementById("pSubject").addEventListener("change",updatePracticeTopi
 document.getElementById("pTopic").addEventListener("change",updateTopicQuestionCount);
 document.getElementById("nSubject").addEventListener("change",updateNoteTopics);
 document.getElementById("nTopic").addEventListener("change",renderNote);
-
-
 function topicIsCompleted(subject,topic){return appData.completedTopics.some(x=>x.subject===subject&&x.topic===topic);}
 function renderNote(){
  const subject=document.getElementById("nSubject").value;
  const topic=document.getElementById("nTopic").value;
  const box=document.getElementById("noteContent");
- if(!topic){
-  box.innerHTML="<h3>"+esc(subject)+"</h3><p class='muted'>Notes for this subject are coming soon.</p>";
-  return;
- }
+ if(!topic){box.innerHTML="<h3>"+esc(subject)+"</h3><p class='muted'>Notes for this subject are coming soon.</p>";return;}
  const content=(subjectData(subject).notes||{})[topic];
  box.innerHTML=content||("<h3>"+esc(topic)+"</h3><p class='muted'>Detailed notes for this topic are coming soon. You can still practise questions on it below.</p>");
  document.getElementById("completeBtn").textContent=topicIsCompleted(subject,topic)?"Mark as not completed":"Mark topic as completed";
@@ -522,9 +487,8 @@ function markTopicComplete(){
  const subject=document.getElementById("nSubject").value;
  const topic=document.getElementById("nTopic").value;
  if(!topic)return;
- if(topicIsCompleted(subject,topic)){
-  appData.completedTopics=appData.completedTopics.filter(x=>!(x.subject===subject&&x.topic===topic));
- }else{appData.completedTopics.push({subject,topic});}
+ if(topicIsCompleted(subject,topic)){appData.completedTopics=appData.completedTopics.filter(x=>!(x.subject===subject&&x.topic===topic));}
+ else{appData.completedTopics.push({subject,topic});}
  saveData();renderNote();renderProgress();updateHome();
 }
 function practiseThisTopic(){
@@ -534,11 +498,8 @@ function practiseThisTopic(){
  document.getElementById("pSubject").value=subject;
  updatePracticeTopics();
  document.getElementById("pTopic").value=topic;
- updateTopicQuestionCount();
- startPractice();
+ updateTopicQuestionCount();startPractice();
 }
-
-
 let practiceQuestions=[],practiceAnswers=[],practiceChecked=[],practiceIndex=0,practiceStarted=false;
 let practiceTimeLeft=0,practiceTimerInterval=null;
 function startPracticeTimer(){
@@ -631,8 +592,6 @@ function finishPractice(timeExpired){
  updateHome();renderAnalytics();
  result.scrollIntoView({behavior:"smooth"});
 }
-
-
 let cbtQuestions=[],cbtCurrentIndex=0,cbtAnswers={},cbtTimeLeft=0,cbtTimerInterval=null,cbtStarted=false;
 const CBT_DURATION=120*60;
 function dateKey(){
@@ -727,13 +686,15 @@ function finishCBTExam(timeExpired){
  const correct=cbtQuestions.reduce((n,q,i)=>n+(cbtAnswers[i]===q.a?1:0),0);
  const total=cbtQuestions.length;
  const score=Math.round(correct/total*100);
- appData.history.push({subject:"CBT Mock",date:new Date().toISOString(),total,answered,correct,score});
+ const score400=typeof calculateCBTScore400==="function"?calculateCBTScore400():Math.round(score*4);
+ appData.history.push({subject:"CBT Mock",date:new Date().toISOString(),total,answered,correct,score,score400});
  appData.mockAttempts[dateKey()]=true;
  saveData();
+ if(typeof saveLeaderboardScore==="function")saveLeaderboardScore();
  document.getElementById("cbtExamArea").hidden=true;
  const result=document.getElementById("cbtResult");
  result.hidden=false;
- result.innerHTML="<h2>Mock Exam Completed!</h2><div class='stat'>"+score+"%</div><p>You answered "+answered+" out of "+total+" questions.</p><p>Correct answers: "+correct+"</p><p>Incorrect or unanswered: "+(total-correct)+"</p>"+(timeExpired?"<p>Time is up. Your exam was submitted automatically.</p>":"")+"<div class='actions'><button onclick='reviewCBTAnswers()'>Review Answers</button><button class='secondary' onclick='closeCBTResult()'>Close Result</button></div>";
+ result.innerHTML="<h2>Mock Exam Completed!</h2><div class='stat'>"+score400+" / 400</div><p class='muted'>"+score+"% • Like real JAMB score</p><p>You answered "+answered+" out of "+total+" questions.</p><p>Correct answers: "+correct+"</p><p>Incorrect or unanswered: "+(total-correct)+"</p>"+(timeExpired?"<p>Time is up. Your exam was submitted automatically.</p>":"")+"<div class='actions'><button onclick='reviewCBTAnswers()'>Review Answers</button><button class='secondary' onclick=\"showPage('leaderboard')\">View Leaderboard</button><button class='secondary' onclick='closeCBTResult()'>Close Result</button></div>";
  updateHome();renderProgress();renderAnalytics();updateMockAvailability();
 }
 function reviewCBTAnswers(){
@@ -751,8 +712,6 @@ function closeCBTResult(){
  document.getElementById("cbtExamArea").hidden=true;
  updateMockAvailability();
 }
-
-
 function renderTasks(){
  const list=document.getElementById("taskList");
  if(!appData.tasks.length){list.innerHTML="<div class='card'><p class='muted'>You have no study tasks yet. Add one above.</p></div>";return;}
@@ -771,8 +730,6 @@ function addTask(){
 function toggleTask(id){const t=appData.tasks.find(x=>x.id===id);if(!t)return;t.completed=!t.completed;saveData();renderTasks();updateHome();}
 function deleteTask(id){if(!confirm("Delete this study task?"))return;appData.tasks=appData.tasks.filter(x=>x.id!==id);saveData();renderTasks();updateHome();}
 document.getElementById("taskInput").addEventListener("keydown",e=>{if(e.key==="Enter")addTask();});
-
-
 function renderProgress(){
  document.getElementById("progressContent").innerHTML=mySubjects().map(subject=>{
   const topics=allTopics(subject);
@@ -790,7 +747,7 @@ function renderAnalytics(){
  const totalC=h.reduce((n,x)=>n+(Number(x.correct)||0),0);
  const avg=Math.round(h.reduce((n,x)=>n+(Number(x.score)||0),0)/h.length);
  box.innerHTML="<div class='grid'><div class='card'><div class='stat'>"+h.length+"</div><p class='muted'>Sessions completed</p></div><div class='card'><div class='stat'>"+totalQ+"</div><p class='muted'>Questions attempted</p></div><div class='card'><div class='stat'>"+totalC+"</div><p class='muted'>Correct answers</p></div><div class='card'><div class='stat'>"+avg+"%</div><p class='muted'>Average score</p></div></div><h3>Recent Activity</h3>"+
-  h.slice().reverse().map(x=>"<div class='card'><h3>"+esc(x.subject||"Practice")+" — "+(Number(x.score)||0)+"%</h3><p class='small muted'>"+(x.date?new Date(x.date).toLocaleDateString():"Date unavailable")+" • "+(Number(x.correct)||0)+" correct / "+(Number(x.total)||0)+" questions</p></div>").join("");
+  h.slice().reverse().map(x=>"<div class='card'><h3>"+esc(x.subject||"Practice")+" — "+(x.score400?x.score400+" / 400":(Number(x.score)||0)+"%")+"</h3><p class='small muted'>"+(x.date?new Date(x.date).toLocaleDateString():"Date unavailable")+" • "+(Number(x.correct)||0)+" correct / "+(Number(x.total)||0)+" questions</p></div>").join("");
 }
 function updateHome(){
  const h=appData.history;
@@ -799,8 +756,6 @@ function updateHome(){
  document.getElementById("statAverage").textContent=(h.length?Math.round(h.reduce((n,x)=>n+(Number(x.score)||0),0)/h.length):0)+"%";
  document.getElementById("statTopics").textContent=appData.completedTopics.length;
 }
-
-
 renderSubjectCheckboxes("signupSubjects",[]);
 fillSubjectSelectors();
 updateHome();renderTasks();renderProgress();renderAnalytics();updateMockAvailability();
@@ -811,6 +766,7 @@ if("serviceWorker" in navigator){
  });
 }
 </script>
+
 
 <style>
 #calcBtn{position:fixed;right:16px;bottom:16px;z-index:9999;width:56px;height:56px;border:none;border-radius:50%;background:#6c3df4;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none}
@@ -826,14 +782,9 @@ if("serviceWorker" in navigator){
 .calcGrid .equal{background:#16a34a;grid-column:span 2}
 .calcGrid .clear{background:#dc2626}
 </style>
-
 <button id="calcBtn" type="button" title="Calculator">🧮</button>
-
 <div id="calcBox">
-  <div id="calcTop">
-    <b>Calculator</b>
-    <button id="calcClose" type="button">✕</button>
-  </div>
+  <div id="calcTop"><b>Calculator</b><button id="calcClose" type="button">✕</button></div>
   <input id="calcDisplay" type="text" placeholder="0" autocomplete="off">
   <div class="calcGrid">
     <button type="button" class="clear" onclick="calcClear()">C</button>
@@ -869,14 +820,13 @@ if("serviceWorker" in navigator){
     <button type="button" onclick="calcAdd('e')">e</button>
   </div>
 </div>
-
 <script>
 let calcAnswer="";
 setInterval(function(){
   const app=document.getElementById("appContent");
   const btn=document.getElementById("calcBtn");
   const box=document.getElementById("calcBox");
-  const loggedIn=app && !app.hidden;
+  const loggedIn=app&&!app.hidden;
   btn.style.display=loggedIn?"block":"none";
   if(!loggedIn)box.style.display="none";
 },500);
@@ -885,14 +835,11 @@ document.getElementById("calcBtn").onclick=function(){
   box.style.display=box.style.display==="block"?"none":"block";
   if(box.style.display==="block")document.getElementById("calcDisplay").focus();
 };
-document.getElementById("calcClose").onclick=function(){
-  document.getElementById("calcBox").style.display="none";
-};
+document.getElementById("calcClose").onclick=function(){document.getElementById("calcBox").style.display="none";};
 function calcAdd(value){
   const display=document.getElementById("calcDisplay");
   if(display.value==="Error")display.value="";
-  display.value+=value;
-  display.focus();
+  display.value+=value;display.focus();
 }
 function calcClear(){document.getElementById("calcDisplay").value="";}
 function calcBack(){
@@ -919,15 +866,222 @@ function calcEquals(){
     let result=Function('"use strict"; return ('+expr+')')();
     if(!isFinite(result))throw new Error("Invalid");
     result=Math.round(result*10000000000)/10000000000;
-    calcAnswer=String(result);
-    display.value=calcAnswer;
-  }catch(err){
-    display.value="Error";
-  }
+    calcAnswer=String(result);display.value=calcAnswer;
+  }catch(err){display.value="Error";}
 }
 document.getElementById("calcDisplay").addEventListener("keydown",function(event){
   if(event.key==="Enter"){event.preventDefault();calcEquals();}
 });
+</script>
+
+
+    
+<style>
+#installBtn{position:fixed;left:16px;bottom:16px;z-index:9999;border:none;border-radius:999px;background:#16a34a;color:#fff;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none}
+#installBtn:active{transform:scale(.97)}
+</style>
+<button id="installBtn" type="button">⬇ Install App</button>
+<script>
+let deferredInstallPrompt=null;
+function isAppInstalled(){
+  return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+}
+function updateInstallButton(){
+  const app=document.getElementById("appContent");
+  const btn=document.getElementById("installBtn");
+  const loggedIn=app&&!app.hidden;
+  btn.style.display=(loggedIn&&!isAppInstalled())?"block":"none";
+}
+window.addEventListener("beforeinstallprompt",function(event){
+  event.preventDefault();deferredInstallPrompt=event;updateInstallButton();
+});
+window.addEventListener("appinstalled",function(){
+  deferredInstallPrompt=null;updateInstallButton();
+  alert("JAMB Study Hub has been installed successfully.");
+});
+document.getElementById("installBtn").onclick=async function(){
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    const choice=await deferredInstallPrompt.userChoice;
+    if(choice.outcome==="accepted")deferredInstallPrompt=null;
+    updateInstallButton();return;
+  }
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(isIOS){
+    alert("To install on iPhone:\n\n1. Tap the Share button in Safari\n2. Tap Add to Home Screen\n3. Tap Add");
+  }else{
+    alert("To install:\n\n1. Tap the ⋮ menu in Chrome\n2. Tap Install app or Add to Home screen\n3. Tap Install");
+  }
+};
+setInterval(updateInstallButton,500);
+updateInstallButton();
+</script>
+
+<script>
+let leaderboardTab="daily";
+let realLeaderboardUsers=[];
+const GENERATED_PROFILES=[
+ {name:"Jude",base:342},
+ {name:"FutureDoctor",base:318},
+ {name:"grac***",base:295},
+ {name:"QuietMIMI",base:271},
+ {name:"BookWorm",base:248},
+ {name:"Queen",base:226},
+ {name:"Adeola",base:204},
+ {name:"ScholarBoy",base:183},
+ {name:"mose***",base:161},
+ {name:"Sara***",base:139},
+ {name:"Shadow",base:112},
+ {name:"Chiamaka",base:86}
+];
+function weekKey(){
+ const now=new Date();
+ const day=now.getDay();
+ const diff=day===0?-6:1-day;
+ const monday=new Date(now.getFullYear(),now.getMonth(),now.getDate()+diff);
+ return monday.getFullYear()+"-"+String(monday.getMonth()+1).padStart(2,"0")+"-"+String(monday.getDate()).padStart(2,"0");
+}
+function seededNumber(seed){
+ let x=0;
+ for(let i=0;i<seed.length;i++)x=(x*31+seed.charCodeAt(i))%100000;
+ return x;
+}
+function generatedScore(profile,tab){
+ const seed=profile.name+(tab==="daily"?dateKey():weekKey());
+ const change=(seededNumber(seed)%41)-20;
+ if(tab==="daily")return Math.max(40,Math.min(385,profile.base+change));
+ const daysPlayed=3+(seededNumber(seed+"days")%5);
+ return Math.max(120,Math.min(2600,(profile.base+change)*daysPlayed));
+}
+function myDisplayName(){
+ const nick=localStorage.getItem("jambNickname");
+ if(nick)return nick;
+ if(currentUser&&currentUser.email){
+  const prefix=currentUser.email.split("@")[0];
+  return prefix.slice(0,4)+"****";
+ }
+ return "You";
+}
+function saveNickname(){
+ const input=document.getElementById("nicknameInput");
+ const name=input.value.trim().replace(/\s+/g,"");
+ const msg=document.getElementById("nicknameMessage");
+ if(name.length<3){msg.textContent="Nickname must be at least 3 letters.";return;}
+ localStorage.setItem("jambNickname",name);
+ msg.textContent="Saved. You will show as "+name+" on the leaderboard.";
+ updateMyLeaderboardName();renderLeaderboard();
+}
+async function updateMyLeaderboardName(){
+ if(!currentUser)return;
+ try{
+  await db.collection("leaderboard").doc(currentUser.uid).set({
+   name:myDisplayName(),
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true});
+ }catch(e){console.log("Nickname save failed:",e);}
+}
+function calculateCBTScore400(){
+ const bySubject={};
+ cbtQuestions.forEach((q,i)=>{
+  if(!bySubject[q.subject])bySubject[q.subject]={correct:0,total:0};
+  bySubject[q.subject].total++;
+  if(cbtAnswers[i]===q.a)bySubject[q.subject].correct++;
+ });
+ let total=0;
+ Object.values(bySubject).forEach(s=>{
+  total+=s.total?Math.round(s.correct/s.total*100):0;
+ });
+ return total;
+}
+async function saveLeaderboardScore(){
+ if(!currentUser)return;
+ const score=calculateCBTScore400();
+ const today=dateKey();
+ const week=weekKey();
+ localStorage.setItem("myDailyScore_"+today,score);
+ try{
+  const ref=db.collection("leaderboard").doc(currentUser.uid);
+  const snap=await ref.get();
+  const old=snap.exists?snap.data():{};
+  const daily=old.daily||{};
+  const weekly=old.weekly||{};
+  if(daily[today]===undefined){
+   daily[today]=score;
+   weekly[week]=(weekly[week]||0)+score;
+  }
+  await ref.set({
+   name:myDisplayName(),
+   daily:daily,
+   weekly:weekly,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true});
+ }catch(e){console.log("Leaderboard save failed:",e);}
+}
+function setLeaderboardTab(tab){
+ leaderboardTab=tab;
+ document.getElementById("dailyTabBtn").className=tab==="daily"?"":"secondary";
+ document.getElementById("weeklyTabBtn").className=tab==="weekly"?"":"secondary";
+ renderLeaderboard();
+}
+async function loadRealLeaderboard(){
+ realLeaderboardUsers=[];
+ try{
+  const snap=await db.collection("leaderboard").get();
+  snap.forEach(doc=>{
+   const d=doc.data();
+   realLeaderboardUsers.push({
+    uid:doc.id,
+    name:d.name||"Student",
+    daily:d.daily||{},
+    weekly:d.weekly||{},
+    isMe:currentUser&&doc.id===currentUser.uid
+   });
+  });
+ }catch(e){console.log("Leaderboard load failed:",e);}
+ if(currentUser&&!realLeaderboardUsers.some(u=>u.isMe)){
+  const today=dateKey(),week=weekKey();
+  const myScore=Number(localStorage.getItem("myDailyScore_"+today)||0);
+  realLeaderboardUsers.push({
+   uid:currentUser.uid,
+   name:myDisplayName(),
+   daily:myScore?{[today]:myScore}:{},
+   weekly:myScore?{[week]:myScore}:{},
+   isMe:true
+  });
+ }
+}
+async function renderLeaderboard(){
+ const list=document.getElementById("leaderboardList");
+ if(!list)return;
+ const nickInput=document.getElementById("nicknameInput");
+ if(nickInput&&!nickInput.value)nickInput.value=localStorage.getItem("jambNickname")||"";
+ list.innerHTML="<p class='muted'>Loading leaderboard...</p>";
+ await loadRealLeaderboard();
+ const key=leaderboardTab==="daily"?dateKey():weekKey();
+ const maxScore=leaderboardTab==="daily"?400:2800;
+ document.getElementById("leaderboardTitle").textContent=leaderboardTab==="daily"?"Today's best":"This week's best";
+ document.getElementById("leaderboardInfo").textContent=
+  leaderboardTab==="daily"
+  ?"Daily board resets tomorrow. Maximum score is 400."
+  :"Weekly board adds Monday to Sunday scores. Maximum is 2800. It renews next week.";
+ const generated=GENERATED_PROFILES.map(p=>({
+  name:p.name,
+  score:generatedScore(p,leaderboardTab),
+  isMe:false
+ }));
+ const real=realLeaderboardUsers.map(u=>({
+  name:u.name,
+  score:Number((leaderboardTab==="daily"?u.daily:u.weekly)[key]||0),
+  isMe:u.isMe
+ })).filter(u=>u.score>0||u.isMe);
+ const rows=generated.concat(real).sort((a,b)=>b.score-a.score);
+ list.innerHTML=rows.map((u,i)=>{
+  const medal=i===0?"🥇":i===1?"🥈":i===2?"🥉":(i+1)+".";
+  return "<div class='topic-item' style='"+(u.isMe?"border:2px solid var(--accent2)":"")+"'>"+
+   "<span><b>"+medal+" "+esc(u.name)+"</b>"+(u.isMe?" <span class='pill'>You</span>":"")+"</span>"+
+   "<span class='pill'>"+u.score+" / "+maxScore+"</span></div>";
+ }).join("");
+}
 </script>
 
 
