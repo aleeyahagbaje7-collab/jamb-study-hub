@@ -267,7 +267,7 @@ function loadSubjectFile(subject){
  return new Promise(resolve=>{
   if(loadedSubjects.has(subject)){resolve();return;}
   const script=document.createElement("script");
-  script.src="./subjects/"+SUBJECT_FILES[subject]+".js?v="+Date.now();
+  script.src="./"+SUBJECT_FILES[subject]+".js?v="+Date.now();
   script.onload=()=>{loadedSubjects.add(subject);resolve();};
   script.onerror=()=>{console.log("Subject file not found yet:",subject);loadedSubjects.add(subject);if(!SUBJECT_DATA[subject])SUBJECT_DATA[subject]={topics:[],notes:{},questions:[]};resolve();};
   document.head.appendChild(script);
@@ -765,7 +765,7 @@ if("serviceWorker" in navigator){
  });
 }
 </script>
-<!-- CALCULATOR START -->
+
 <style>
 #calcBtn{position:fixed;right:16px;bottom:16px;z-index:9999;width:56px;height:56px;border:none;border-radius:50%;background:#6c3df4;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none}
 #calcBox{position:fixed;right:16px;bottom:84px;z-index:9999;width:280px;max-width:calc(100vw - 32px);background:#1e1e2f;color:#fff;border-radius:16px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,.45);display:none;font-family:Arial,sans-serif}
@@ -871,8 +871,8 @@ document.getElementById("calcDisplay").addEventListener("keydown",function(event
   if(event.key==="Enter"){event.preventDefault();calcEquals();}
 });
 </script>
-<!-- CALCULATOR END -->
-<!-- INSTALL APP START -->
+
+    
 <style>
 #installBtn{position:fixed;left:16px;bottom:16px;z-index:9999;border:none;border-radius:999px;background:#16a34a;color:#fff;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none}
 #installBtn:active{transform:scale(.97)}
