@@ -10,193 +10,389 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
-:root{--bg:#100d20;--panel:#1b1630;--panel2:#241d3d;--text:#f5f2ff;--muted:#aaa2c4;--accent:#8b6cf0;--accent2:#b49cff;--good:#50d6a0;--bad:#ff777f;--line:#393052}
+:root{--bg:#f7f5ff;--panel:#ffffff;--panel2:#efeaff;--text:#241d3d;--muted:#6f6890;--accent:#7856e8;--accent2:#5b3df0;--good:#50d6a0;--bad:#e5484d;--line:#e3dcff;--header:#ffffff;--input:#ffffff;--option:#f7f5ff;--pill:#efeaff;--shadow:0 8px 28px rgba(91,61,240,.10)}
+body.dark{--bg:#100d20;--panel:#1b1630;--panel2:#241d3d;--text:#f5f2ff;--muted:#aaa2c4;--accent:#8b6cf0;--accent2:#b49cff;--line:#393052;--header:#17122a;--input:#130f24;--option:#211a37;--pill:#302650;--shadow:0 8px 28px rgba(0,0,0,.35)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;transition:background .25s,color .25s}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;background:var(--accent);color:#fff;font-weight:700}
-button:hover{filter:brightness(1.1)}button:disabled{opacity:.4;cursor:not-allowed}
-.secondary{background:var(--panel2);border:1px solid var(--line)}.danger{background:#7b3446}.success{background:#187c60}
-header{padding:22px max(18px,calc((100% - 1180px)/2));background:#17122a;border-bottom:1px solid var(--line)}
-header h1{font-size:1.5rem}header p{color:var(--muted);font-size:.92rem}
+button:hover{filter:brightness(1.07)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.danger{background:#c92a3a}
+.success{background:#12805c}
+header{position:relative;padding:20px max(18px,calc((100% - 1180px)/2));background:var(--header);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+header h1{font-size:1.55rem;color:var(--accent2)}
+header p{color:var(--muted);font-size:.92rem}
+.icon-btn{width:46px;height:46px;padding:0;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-size:21px;flex:0 0 auto}
+#menuBtn{display:none}
+.top-actions{display:flex;gap:9px;align-items:center}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
 nav button{background:transparent;border:1px solid var(--line);color:var(--muted)}
 nav button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-main{max-width:1180px;margin:25px auto;padding:0 18px 50px}
-.page{display:none}.page.active{display:block}
-h2{font-size:1.45rem;margin-bottom:8px}h3{font-size:1.05rem;margin:12px 0 8px}
+#quickNav{display:none;gap:8px;margin-top:14px}
+#quickNav button{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:11px 6px}
+#quickNav button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{max-width:1180px;margin:25px auto;padding:0 18px 70px}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:1.45rem;margin-bottom:8px}
+h3{font-size:1.05rem;margin:12px 0 8px}
 h4{font-size:.98rem;margin:12px 0 6px;color:var(--accent2)}
-.muted{color:var(--muted)}.small{font-size:.86rem}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:18px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:12px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
 .stat{font-size:1.8rem;font-weight:800;color:var(--accent2)}
 label{display:block;color:var(--muted);font-size:.9rem;margin:10px 0 5px}
-select,input,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#130f24;color:var(--text)}
+select,input,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:var(--input);color:var(--text)}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#302650;color:#d9ceff;font-size:.78rem;margin:3px}
-.option{display:block;width:100%;text-align:left;margin:9px 0;background:#211a37;border:1px solid var(--line);font-weight:500}
-.option.selected{border:2px solid var(--accent2);background:#34265a}
+.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:var(--pill);color:var(--accent2);font-size:.78rem;margin:3px;font-weight:700}
+.option{display:block;width:100%;text-align:left;margin:9px 0;background:var(--option);border:1px solid var(--line);color:var(--text);font-weight:500}
+.option.selected{border:2px solid var(--accent);background:var(--panel2)}
 .feedback{padding:12px;border-radius:9px;margin-top:12px}
-.correct{background:#123d32;color:#a8f2d4}.incorrect{background:#4b202d;color:#ffc0c5}
-.progress{height:9px;background:#332b48;border-radius:20px;overflow:hidden;margin:10px 0}
+.correct{background:#d9f7ea;color:#075e43}
+.incorrect{background:#ffe1e3;color:#8f1d2c}
+body.dark .correct{background:#123d32;color:#a8f2d4}
+body.dark .incorrect{background:#4b202d;color:#ffc0c5}
+.progress{height:9px;background:var(--panel2);border-radius:20px;overflow:hidden;margin:10px 0}
 .progress span{display:block;height:100%;background:var(--accent);width:0}
 #mockTimer{font-size:1.5rem;font-weight:800;color:var(--accent2)}
 .mock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px;margin-top:14px}
-.mock-grid button{padding:9px 4px;background:#302650}
-.mock-grid button.done{background:#187c60}.mock-grid button.current{outline:2px solid var(--accent2)}
-.topic-item{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--panel2);padding:11px;border-radius:9px;margin:7px 0}
+.mock-grid button{padding:9px 4px;background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.mock-grid button.done{background:#12805c;color:#fff}
+.mock-grid button.current{outline:2px solid var(--accent)}
+.topic-item{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--option);border:1px solid var(--line);padding:11px;border-radius:10px;margin:7px 0}
 hr{border:0;border-top:1px solid var(--line);margin:14px 0}
-footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:.85rem}
 #noteContent p{margin:8px 0}
 #noteContent ul,#noteContent ol{margin:8px 0 8px 22px}
 #noteContent li{margin:5px 0}
-.example{background:#211a37;border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin:10px 0}
-.trap{background:#4b202d;border-left:4px solid var(--bad);padding:10px 12px;border-radius:8px;margin:10px 0}
-@media(max-width:600px){header h1{font-size:1.25rem}main{margin-top:17px}.card{padding:14px}}
-.auth-container{max-width:450px;margin:25px auto;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px}
+.example{background:var(--option);border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin:10px 0}
+.trap{background:#fff0f1;border-left:4px solid var(--bad);padding:10px 12px;border-radius:8px;margin:10px 0;color:#5c1a22}
+body.dark .trap{background:#4b202d;color:#ffc0c5}
+.auth-container{max-width:450px;margin:25px auto;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
 .auth-container h2{color:var(--accent2);margin-bottom:8px}
 .auth-container input{margin-bottom:12px}
 .auth-message{margin-top:12px;font-size:14px}
 .auth-buttons{display:flex;gap:10px;flex-wrap:wrap}
 .auth-buttons button{flex:1}
 .forgot-password{width:100%;margin-top:10px;background:transparent;border:1px solid var(--line);color:var(--accent2)}
-.subject-list{max-height:230px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:10px;background:#130f24;margin-bottom:12px}
+.subject-list{max-height:320px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--input);margin-bottom:12px}
 .subject-list label{display:flex;align-items:center;gap:9px;color:var(--text);margin:7px 0;cursor:pointer}
 .subject-list input{width:auto;margin:0}
+.subject-list input[type="text"]{width:100%}
+.passage-box{background:var(--option);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px;margin:12px 0;white-space:pre-wrap}
+.passage-btn{background:var(--panel2);border:1px solid var(--line);color:var(--accent2);margin:10px 0}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--option);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.toggle-row input{width:22px;height:22px;flex:0 0 auto}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.preset-row button{padding:8px 12px}
+.breakdown{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.whatsapp-btn{
+ display:inline-block;
+ background:#25D366;
+ color:#ffffff;
+ text-decoration:none;
+ font-weight:700;
+ padding:12px 18px;
+ border-radius:999px;
+}
+.whatsapp-btn:hover{
+ filter:brightness(1.07);
+}
+@media(max-width:700px){
+header{padding:16px}
+header h1{font-size:1.28rem}
+main{margin-top:17px;padding:0 14px 80px}
+.card{padding:14px}
+#menuBtn{display:block}
+#quickNav{display:flex}
+nav{display:none;position:absolute;left:14px;right:14px;top:calc(100% + 8px);z-index:9000;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow);flex-direction:column}
+nav.open{display:flex}
+nav button{width:100%;text-align:left;padding:13px 14px}
+}
 </style>
 </head>
 <body>
+
+<script>
+if(localStorage.getItem("jambTheme")==="dark")document.body.classList.add("dark");
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ const dark=document.body.classList.contains("dark");
+ localStorage.setItem("jambTheme",dark?"dark":"light");
+ document.querySelectorAll(".themeBtn").forEach(b=>b.textContent=dark?"☀":"🌙");
+}
+function toggleMenu(){
+ document.getElementById("nav").classList.toggle("open");
+}
+</script>
+
 <div class="auth-container" id="authContainer">
-    <h2>Welcome to JAMB Study Hub</h2>
-    <p class="muted">Sign in or create an account to continue.</p>
-    <label for="authEmail">Email Address</label>
-    <input type="email" id="authEmail" placeholder="Enter your email">
-    <label for="authPassword">Password</label>
-    <input type="password" id="authPassword" placeholder="Enter your password">
-    <label>Your subjects (new accounts: pick exactly 3)</label>
-    <p class="small muted">Use of English is compulsory for everybody.</p>
-    <div class="subject-list" id="signupSubjects"></div>
-    <div class="auth-buttons">
-        <button onclick="signUp()">Create Account</button>
-        <button onclick="signIn()">Log In</button>
-    </div>
-    <button class="forgot-password" onclick="forgotPassword()">Forgot password?</button>
-    <button class="secondary" onclick="signOut()" style="width:100%;margin-top:10px;">Log Out</button>
-    <p id="authMessage" class="auth-message"></p>
+<div class="topbar">
+<h2>Welcome to JAMB Study Hub</h2>
+<button class="icon-btn themeBtn" type="button" onclick="toggleTheme()">🌙</button>
 </div>
+<p class="muted">Sign in or create an account to continue.</p>
+<label>Email Address</label>
+<input type="email" id="authEmail" placeholder="Enter your email">
+<label>Password</label>
+<input type="password" id="authPassword" placeholder="Enter your password">
+<label>Your subjects (new accounts: pick exactly 3)</label>
+<p class="small muted">Use of English is compulsory for everybody.</p>
+<div class="subject-list" id="signupSubjects"></div>
+<div class="auth-buttons">
+<button onclick="signUp()">Create Account</button>
+<button onclick="signIn()">Log In</button>
+</div>
+<button class="forgot-password" onclick="forgotPassword()">Forgot password?</button>
+<button class="secondary" onclick="signOut()" style="width:100%;margin-top:10px;">Log Out</button>
+<p id="authMessage" class="auth-message"></p>
+</div>
+
 <div class="auth-container" id="subjectSetup" hidden>
-    <h2>Pick your 3 subjects</h2>
-    <p class="muted">Use of English is compulsory. Pick the other 3 subjects you are writing in JAMB. You can change them later.</p>
-    <div class="subject-list" id="setupSubjects" style="margin-top:14px"></div>
-    <button style="width:100%" onclick="saveSubjects()">Save my subjects</button>
-    <button class="secondary" id="cancelSubjectsBtn" style="width:100%;margin-top:10px" onclick="cancelSubjectChange()" hidden>Cancel</button>
-    <p id="setupMessage" class="auth-message"></p>
+<h2>Pick your 3 subjects</h2>
+<p class="muted">Use of English is compulsory. Pick the other 3 subjects you are writing in JAMB. You can change them later.</p>
+<div class="subject-list" id="setupSubjects" style="margin-top:14px"></div>
+<button style="width:100%" onclick="saveSubjects()">Save my subjects</button>
+<button class="secondary" id="cancelSubjectsBtn" style="width:100%;margin-top:10px" onclick="cancelSubjectChange()" hidden>Cancel</button>
+<p id="setupMessage" class="auth-message"></p>
 </div>
+
 <div id="appContent" hidden>
 <header>
+<div class="topbar">
+<div>
 <h1>JAMB Study Hub</h1>
 <p>Learn by topic • Practise at your pace • Track your progress</p>
 <p class="small muted" id="userEmail"></p>
 <p class="small muted" id="userSubjects"></p>
+</div>
+<div class="top-actions">
+<button class="icon-btn themeBtn" type="button" onclick="toggleTheme()">🌙</button>
+<button class="icon-btn" id="menuBtn" type="button" onclick="toggleMenu()">☰</button>
+</div>
+</div>
+
 <div class="actions">
 <button class="secondary" onclick="openSubjectChange()">Change Subjects</button>
 <button class="secondary" onclick="signOut()">Log Out</button>
 </div>
+
+<div id="quickNav">
+<button class="active" data-page="home" onclick="showPage('home')">🏠 Home</button>
+<button data-page="practice" onclick="showPage('practice')">✍ Practice</button>
+<button data-page="cbt" onclick="showPage('cbt')">⏱ CBT</button>
+</div>
+
 <nav id="nav">
-<button class="active" data-page="home">Home</button>
-<button data-page="practice">Practice</button>
-<button data-page="cbt">CBT Mock</button>
-<button data-page="notes">Study Notes</button>
-<button data-page="planner">Planner</button>
-<button data-page="progress">Progress</button>
-<button data-page="analytics">Analytics</button>
-<button data-page="leaderboard">Leaderboard</button>
+<button class="active" data-page="home">🏠 Home</button>
+<button data-page="practice">✍ Practice</button>
+<button data-page="cbt">⏱ CBT Mock</button>
+<button data-page="notes">📚 Study Notes</button>
+<button data-page="planner">🗓 Planner</button>
+<button data-page="progress">📈 Progress</button>
+<button data-page="analytics">📊 Analytics</button>
+<button data-page="leaderboard">🏆 Leaderboard</button>
+<button data-page="wordlab">🔤 WordLab</button>
+<button data-page="novels">📖 Novels</button>
+<button data-page="national">🇳🇬 National Mock</button>
 </nav>
 </header>
+
 <main>
+
 <section class="page active" id="home">
 <h2>Welcome back!</h2>
 <p class="muted">Your JAMB preparation space. Pick a topic, practise, and keep improving.</p>
 <div class="grid">
-<div class="card"><div class="muted">Practice sessions</div><div class="stat" id="statSessions">0</div></div>
-<div class="card"><div class="muted">Questions answered</div><div class="stat" id="statAnswered">0</div></div>
-<div class="card"><div class="muted">Average score</div><div class="stat" id="statAverage">0%</div></div>
-<div class="card"><div class="muted">Topics completed</div><div class="stat" id="statTopics">0</div></div>
+<div class="card">
+<div class="muted">Practice sessions</div>
+<div class="stat" id="statSessions">0</div>
 </div>
-<div class="card"><h3>Continue studying</h3>
+<div class="card">
+<div class="muted">Questions answered</div>
+<div class="stat" id="statAnswered">0</div>
+</div>
+<div class="card">
+<div class="muted">Average score</div>
+<div class="stat" id="statAverage">0%</div>
+</div>
+<div class="card">
+<div class="muted">Topics completed</div>
+<div class="stat" id="statTopics">0</div>
+</div>
+</div>
+<div class="card">
+<h3>Continue studying</h3>
 <p class="muted">Choose a subject and topic to begin focused practice.</p>
-<div class="actions"><button onclick="showPage('practice')">Start practice</button>
-<button class="secondary" onclick="showPage('notes')">Read notes</button></div></div>
-<div class="card"><h3>Important note</h3>
-<p class="small muted">The practice bank contains original JAMB-style revision questions. Check the current official JAMB IBASS syllabus for the final examinable wording and your correct subject combination.</p></div>
+<div class="actions">
+<button onclick="showPage('practice')">Start practice</button>
+<button class="secondary" onclick="showPage('notes')">Read notes</button>
+</div>
+</div>
+<div class="card">
+<h3>Important note</h3>
+<p class="small muted">The practice bank contains original JAMB-style revision questions. Check the current official JAMB IBASS syllabus for the final examinable wording and your correct subject combination.</p>
+</div>
 </section>
+
 <section class="page" id="practice">
 <h2>Practice questions</h2>
 <p class="muted">Practise a whole subject or focus on one topic.</p>
-<div class="card"><div class="row">
-<div><label>Subject</label><select id="pSubject"></select></div>
-<div><label>Topic</label><select id="pTopic"></select><p id="topicQuestionCount" class="small muted"></p></div>
-<div><label>Number of questions</label><select id="pAmount">
-<option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="all">All available</option>
-</select></div>
-<div><label>Time (minutes)</label><input type="number" id="pTime" value="10" min="1" max="180">
-<p class="small muted">Set your own countdown time.</p></div>
+<div class="card">
+<div class="row">
+<div>
+<label>Subject</label>
+<select id="pSubject"></select>
 </div>
-<div class="actions"><button onclick="startPractice()">Start practice</button>
-<button class="secondary" onclick="startMixedPractice()">Mixed-subject practice</button></div></div>
+<div>
+<label>Topic</label>
+<select id="pTopic"></select>
+<p id="topicQuestionCount" class="small muted"></p>
+</div>
+<div>
+<label>Number of questions</label>
+<select id="pAmount">
+<option value="5">5</option>
+<option value="10" selected>10</option>
+<option value="20">20</option>
+<option value="30">30</option>
+<option value="40">40</option>
+<option value="60">60</option>
+<option value="all">All available</option>
+</select>
+</div>
+<div>
+<label>Time (minutes)</label>
+<input type="number" id="pTime" value="10" min="1" max="180">
+<div class="preset-row">
+<button type="button" class="secondary" onclick="setPracticeTime(5)">5 min</button>
+<button type="button" class="secondary" onclick="setPracticeTime(10)">10 min</button>
+<button type="button" class="secondary" onclick="setPracticeTime(20)">20 min</button>
+<button type="button" class="secondary" onclick="setPracticeTime(30)">30 min</button>
+</div>
+<p class="small muted">Or type your own time.</p>
+</div>
+</div>
+
+<div class="toggle-row">
+<div>
+<b>Include novel questions</b>
+<p class="small muted">Turn off if you don't want novel questions in this practice.</p>
+</div>
+<input type="checkbox" id="includeNovelToggle" checked onchange="updateTopicQuestionCount()">
+</div>
+
+<div class="toggle-row">
+<div>
+<b>Auto-next question</b>
+<p class="small muted">After you tap Check answer, it moves to the next question by itself.</p>
+</div>
+<input type="checkbox" id="autoNextToggle">
+</div>
+
+<h3>Subject breakdown</h3>
+<p class="small muted">How many questions are available for this selection:</p>
+<div class="breakdown" id="practiceBreakdown"></div>
+
+<div class="actions">
+<button onclick="startPractice()">Start practice</button>
+<button class="secondary" onclick="startMixedPractice()">Mixed-subject practice</button>
+</div>
+</div>
+
 <div id="quizArea" class="card" hidden>
-<div class="row"><div class="muted" id="qCounter"></div>
-<div style="text-align:right"><div class="muted small">TIME LEFT</div>
-<div id="practiceTimer" style="font-size:1.4rem;font-weight:800;color:var(--accent2)">--:--</div></div>
-<div class="muted" id="qSubject" style="text-align:right"></div></div>
+<div class="row">
+<div class="muted" id="qCounter"></div>
+<div style="text-align:right">
+<div class="muted small">TIME LEFT</div>
+<div id="practiceTimer" style="font-size:1.4rem;font-weight:800;color:var(--accent2)">--:--</div>
+</div>
+<div class="muted" id="qSubject" style="text-align:right"></div>
+</div>
 <div class="progress"><span id="quizProgress"></span></div>
-<h3 id="qTopic"></h3><p id="qText"></p><div id="qOptions"></div><div id="feedback"></div>
+<h3 id="qTopic"></h3>
+<button type="button" class="passage-btn" id="passageBtn" onclick="togglePassage('practice')" hidden>📖 Show Passage</button>
+<div class="passage-box" id="passageBox" hidden></div>
+<p id="qText"></p>
+<div id="qOptions"></div>
+<div id="feedback"></div>
 <div class="actions">
 <button class="secondary" id="prevBtn" onclick="moveQuestion(-1)">Previous</button>
 <button class="secondary" onclick="moveQuestion(1)">Next</button>
 <button onclick="checkCurrent()">Check answer</button>
 <button class="success" onclick="finishPractice()">Finish practice</button>
-</div></div>
+</div>
+</div>
+
 <div id="resultArea" class="card" hidden></div>
 </section>
+
 <section class="page" id="cbt">
 <h2>JAMB CBT Mock Examination</h2>
 <p class="muted">A timed exam-style session with question navigation and a final submission.</p>
+
 <div class="card" id="mockAccessCard">
 <h3 id="mockStatusTitle">Checking mock availability...</h3>
 <p id="mockStatusText" class="muted"></p>
 <p id="mockAttemptInfo" class="small muted"></p>
-<div class="actions"><button id="mockStartBtn" onclick="startScheduledMock()">Start CBT mock</button></div>
+<div class="actions">
+<button id="mockStartBtn" onclick="startScheduledMock()">Start CBT mock</button>
+</div>
 <hr>
 <p class="small muted"><b>Exam rules:</b> one attempt per day. The timer is fixed at 120 minutes and cannot be changed. English: 60 questions. Your other 3 subjects: 40 questions each. Total: 180 questions.</p>
 <p class="small muted"><b>Your subjects:</b> <span id="mockSubjects"></span></p>
 </div>
+
 <div id="cbtExamArea" class="card" hidden>
 <div class="row">
-<div><span class="pill">CBT EXAM</span><p class="muted" id="cbtCounter"></p></div>
-<div style="text-align:right"><div class="muted small">TIME LEFT</div><div id="mockTimer">02:00:00</div></div>
+<div>
+<span class="pill">CBT EXAM</span>
+<p class="muted" id="cbtCounter"></p>
+</div>
+<div style="text-align:right">
+<div class="muted small">TIME LEFT</div>
+<div id="mockTimer">02:00:00</div>
+</div>
 </div>
 <div class="progress"><span id="cbtProgress"></span></div>
 <div class="actions" id="cbtSubjectTabs" style="margin:10px 0"></div>
-<h3 id="cbtSubject"></h3><p id="cbtQuestion"></p><div id="cbtOptions"></div>
+<h3 id="cbtSubject"></h3>
+<button type="button" class="passage-btn" id="cbtPassageBtn" onclick="togglePassage('cbt')" hidden>📖 Show Passage</button>
+<div class="passage-box" id="cbtPassageBox" hidden></div>
+<p id="cbtQuestion"></p>
+<div id="cbtOptions"></div>
 <div class="actions">
 <button class="secondary" id="cbtPrev" onclick="moveCBTQuestion(-1)">Previous</button>
 <button class="secondary" id="cbtNext" onclick="moveCBTQuestion(1)">Next</button>
 <button class="success" onclick="finishCBTExam(false)">Submit exam</button>
 </div>
-<hr><h3>Question navigator</h3>
+<hr>
+<h3>Question navigator</h3>
 <p class="small muted">Green means answered. Use the subject buttons above to switch subjects.</p>
 <div class="mock-grid" id="cbtPalette"></div>
 </div>
+
 <div id="cbtResult" class="card" hidden></div>
 </section>
+
 <section class="page" id="notes">
 <h2>Study notes</h2>
 <p class="muted">Select a subject and syllabus topic.</p>
-<div class="card"><div class="row">
-<div><label>Subject</label><select id="nSubject"></select></div>
-<div><label>Topic</label><select id="nTopic"></select></div>
+<div class="card">
+<div class="row">
+<div>
+<label>Subject</label>
+<select id="nSubject"></select>
+</div>
+<div>
+<label>Topic</label>
+<select id="nTopic"></select>
+</div>
 </div>
 <div id="noteContent" class="card"></div>
 <div class="actions">
@@ -205,120 +401,399 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:.8rem}
 </div>
 </div>
 </section>
+
 <section class="page" id="planner">
 <h2>Study planner</h2>
-<div class="card"><h3>Add a study task</h3>
-<label>Task</label><input id="taskInput" placeholder="e.g. Revise chemical bonding">
+<div class="card">
+<h3>Add a study task</h3>
+<label>Task</label>
+<input id="taskInput" placeholder="e.g. Revise chemical bonding">
 <div class="row">
-<div><label>Subject</label><select id="taskSubject"></select></div>
-<div><label>Date</label><input type="date" id="taskDate"></div>
+<div>
+<label>Subject</label>
+<select id="taskSubject"></select>
 </div>
-<div class="actions"><button onclick="addTask()">Add task</button></div></div>
+<div>
+<label>Date</label>
+<input type="date" id="taskDate">
+</div>
+</div>
+<div class="actions">
+<button onclick="addTask()">Add task</button>
+</div>
+</div>
 <div id="taskList"></div>
 </section>
+
 <section class="page" id="progress">
 <h2>Topic progress</h2>
 <p class="muted">Mark topics as completed after studying them.</p>
 <div id="progressContent"></div>
 </section>
+
 <section class="page" id="analytics">
 <h2>Your performance</h2>
 <div id="analyticsContent"></div>
 </section>
+
 <section class="page" id="leaderboard">
 <h2>Leaderboard</h2>
 <p class="muted">Only CBT mock scores count here. Your score is over 400, like real JAMB.</p>
+
 <div class="card">
 <h3>Your nickname</h3>
 <p class="small muted">Pick a nickname to show on the board. If you do not pick one, we will show only the first 4 letters of your email, like alee****.</p>
 <div class="row">
-<div><input id="nicknameInput" placeholder="e.g. FutureDoctor" maxlength="20"></div>
-<div><button onclick="saveNickname()">Save nickname</button></div>
+<div>
+<input id="nicknameInput" placeholder="e.g. FutureDoctor" maxlength="20">
+</div>
+<div>
+<button onclick="saveNickname()">Save nickname</button>
+</div>
 </div>
 <p id="nicknameMessage" class="small muted"></p>
 </div>
+
 <div class="actions">
 <button id="dailyTabBtn" onclick="setLeaderboardTab('daily')">Daily</button>
 <button id="weeklyTabBtn" class="secondary" onclick="setLeaderboardTab('weekly')">Weekly</button>
+<button id="nationalTabBtn" class="secondary" onclick="setLeaderboardTab('national')">🇳🇬 National CBT Mock</button>
 <button class="secondary" onclick="renderLeaderboard()">Refresh</button>
 </div>
+
 <div class="card">
 <h3 id="leaderboardTitle">Today's best</h3>
 <p class="small muted" id="leaderboardInfo"></p>
 <div id="leaderboardList"></div>
 </div>
 </section>
-</main>
-<footer>JAMB Study Hub • Keep learning consistently.</footer>
+
+<section class="page" id="wordlab">
+<h2>WordLab</h2>
+<p class="muted">Build your English vocabulary. Read the word, guess the meaning, then reveal it.</p>
+<div class="card">
+<div class="row">
+<div><span class="pill" id="wordCount">Word 1</span></div>
+<div style="text-align:right"><span class="pill" id="wordScore">Known: 0</span></div>
 </div>
+<h2 id="wordTitle" style="font-size:2rem;margin:16px 0 4px;color:var(--accent2)">Word</h2>
+<p class="muted" id="wordType"></p>
+<div id="wordAnswer" hidden>
+<hr>
+<p><b>Meaning:</b> <span id="wordMeaning"></span></p>
+<p><b>Synonym:</b> <span id="wordSynonym"></span></p>
+<p><b>Antonym:</b> <span id="wordAntonym"></span></p>
+<div class="example"><b>Example:</b> <span id="wordExample"></span></div>
+</div>
+<div class="actions">
+<button onclick="revealWord()">Reveal meaning</button>
+<button class="success" onclick="markWord(true)">✅ I knew it</button>
+<button class="danger" onclick="markWord(false)">❌ I didn't know</button>
+<button class="secondary" onclick="nextWord()">Next word →</button>
+<button class="secondary" onclick="shuffleWords()">🔀 Shuffle</button>
+</div>
+</div>
+</section>
+
+<section class="page" id="novels">
+<h2>JAMB Novel</h2>
+<p class="muted">Study the recommended novel here: summary, characters and themes.</p>
+<div class="card">
+<h3>The Life Changer</h3>
+<p class="small muted">By Khadija Abubakar Jalli — always confirm the current novel on the official JAMB website, because JAMB can change it.</p>
+<hr>
+<h4>What the story is about</h4>
+<p>Ummi tells her children about her university days, using her own experiences to teach them lessons about friendship, peer pressure, choices and consequences. Through stories about people she met on campus, she warns them that one wrong decision can change a person's whole life.</p>
+<h4>Main characters</h4>
+<p><b>Ummi</b> — the narrator, a mother sharing her past experiences.</p>
+<p><b>Bint</b> — Ummi's daughter, curious and full of questions.</p>
+<p><b>Salma</b> — Ummi's friend whose story shows the danger of bad company and wrong choices.</p>
+<p><b>Tomiwa</b> — a character whose experience teaches lessons about relationships and trust.</p>
+<p><b>Lecturers and students</b> — show campus life, discipline and academic pressure.</p>
+<h4>Major themes</h4>
+<p>
+<span class="pill">Peer pressure</span>
+<span class="pill">Friendship</span>
+<span class="pill">Choices and consequences</span>
+<span class="pill">Campus life</span>
+<span class="pill">Parenting and guidance</span>
+<span class="pill">Morality</span>
+</p>
+<h4>How to study it</h4>
+<p>1. Read the novel fully once. 2. Learn who each character is. 3. Note what happened in each chapter. 4. Practise novel questions in Practice, with the novel toggle ON.</p>
+<div class="actions">
+<button onclick="showPage('practice')">Practise English questions</button>
+</div>
+</div>
+</section>
+
+<section class="page" id="national">
+<h2>🇳🇬 National Mock</h2>
+<p class="muted">One free mock exam every week for students everywhere. Every Saturday at 12:00 PM, everybody starts together. See how you rank nationally.</p>
+
+<div class="card" style="text-align:center">
+<p class="muted">Next National Mock starts in</p>
+<div class="stat" id="nationalCountdown" style="font-size:2.2rem">--</div>
+<p class="small muted" id="nationalDate"></p>
+</div>
+
+<div class="card">
+<h3>Are you eligible?</h3>
+<p class="muted">Study on at least <b>3 different days this week</b> before Saturday, so you come prepared. It resets every week.</p>
+<p>Your study days so far: <b id="studyDaysCount">0</b> / 3</p>
+<div class="progress"><span id="studyDaysBar"></span></div>
+<p class="small muted" id="nationalEligibility"></p>
+<div class="actions">
+<button id="nationalJoinBtn" onclick="joinNationalMock()">Join this Saturday — Free</button>
+<button class="secondary" onclick="showPage('practice')">Study now</button>
+<button class="secondary" onclick="showPage('leaderboard');setLeaderboardTab('national')">View National Leaderboard</button>
+</div>
+<p class="small muted" id="nationalMessage"></p>
+</div>
+
+<div class="card">
+<h3>How it will work</h3>
+<p>1. Every Saturday at 12:00 PM, everybody starts at the same time.</p>
+<p>2. English 60 questions + your 3 subjects, 40 each. 180 questions, 120 minutes.</p>
+<p>3. Your score is over 400, like real JAMB.</p>
+<p>4. After it ends, everybody sees everybody's score on the National CBT Mock leaderboard. Next week, a new one starts.</p>
+</div>
+</section>
+
+</main>
+<footer>
+<p><b>JAMB Study Hub</b></p>
+<p>Made for Students • Keep learning consistently.</p>
+
+<div class="actions" style="justify-content:center">
+<a class="whatsapp-btn"
+   href="https://whatsapp.com/channel/0029VbESp8q2kNFlbgtBkM0K"
+   target="_blank"
+   rel="noopener">
+💬 Join our WhatsApp Channel
+</a>
+</div>
+
+<p class="small">
+Get study tips, National Mock reminders and new updates.
+</p>
+</footer>
+</div>
+
 <script>
 "use strict";
-const firebaseConfig={apiKey:"AIzaSyDPn7lVrpYcfmryesVXLikRcm6mEksOyvc",authDomain:"jamb-study-hub-b2913.firebaseapp.com",projectId:"jamb-study-hub-b2913",storageBucket:"jamb-study-hub-b2913.firebasestorage.app",messagingSenderId:"369908296656",appId:"1:369908296656:web:8547b4afd8d2ea414a27d5",measurementId:"G-E8HZYWFYVG"};
+
+const firebaseConfig={
+ apiKey:"AIzaSyDPn7lVrpYcfmryesVXLikRcm6mEksOyvc",
+ authDomain:"jamb-study-hub-b2913.firebaseapp.com",
+ projectId:"jamb-study-hub-b2913",
+ storageBucket:"jamb-study-hub-b2913.firebasestorage.app",
+ messagingSenderId:"369908296656",
+ appId:"1:369908296656:web:8547b4afd8d2ea414a27d5",
+ measurementId:"G-E8HZYWFYVG"
+};
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth(),db=firebase.firestore();
-let currentUser=null,cloudReady=false,cloudSaveTimer=null,pendingSubjects=null;
+const auth=firebase.auth();
+const db=firebase.firestore();
+
+let currentUser=null;
+let cloudReady=false;
+let cloudSaveTimer=null;
+let pendingSubjects=null;
+
 const ALL_SUBJECTS=["English","Biology","Chemistry","Physics","Mathematics","Literature-in-English","Government","Economics","Christian Religious Studies","Islamic Studies","Commerce","Principles of Accounts","Geography","Agricultural Science","History","Computer Studies","French","Hausa","Igbo","Yoruba","Arabic","Music","Art","Home Economics","Physical and Health Education"];
 const PICKABLE=ALL_SUBJECTS.filter(s=>s!=="English");
-const SUBJECT_FILES={"English":"english","Biology":"biology","Chemistry":"chemistry","Physics":"physics","Mathematics":"mathematics","Literature-in-English":"literature-in-english","Government":"government","Economics":"economics","Christian Religious Studies":"crs","Islamic Studies":"islamic-studies","Commerce":"commerce","Principles of Accounts":"principles-of-accounts","Geography":"geography","Agricultural Science":"agricultural-science","History":"history","Computer Studies":"computer-studies","French":"french","Hausa":"hausa","Igbo":"igbo","Yoruba":"yoruba","Arabic":"arabic","Music":"music","Art":"art","Home Economics":"home-economics","Physical and Health Education":"physical-and-health-education"};
+
+const SUBJECT_FILES={
+ "English":"english",
+ "Biology":"biology",
+ "Chemistry":"chemistry",
+ "Physics":"physics",
+ "Mathematics":"mathematics",
+ "Literature-in-English":"literature-in-english",
+ "Government":"government",
+ "Economics":"economics",
+ "Christian Religious Studies":"crs",
+ "Islamic Studies":"islamic-studies",
+ "Commerce":"commerce",
+ "Principles of Accounts":"principles-of-accounts",
+ "Geography":"geography",
+ "Agricultural Science":"agricultural-science",
+ "History":"history",
+ "Computer Studies":"computer-studies",
+ "French":"french",
+ "Hausa":"hausa",
+ "Igbo":"igbo",
+ "Yoruba":"yoruba",
+ "Arabic":"arabic",
+ "Music":"music",
+ "Art":"art",
+ "Home Economics":"home-economics",
+ "Physical and Health Education":"physical-and-health-education"
+};
+
 const SUBJECT_DATA={};
 const loadedSubjects=new Set();
-function registerSubject(name,data){SUBJECT_DATA[name]=data;}
+
+function registerSubject(name,data){
+ SUBJECT_DATA[name]=data;
+}
+
 function loadSubjectFile(subject){
  return new Promise(resolve=>{
-  if(loadedSubjects.has(subject)){resolve();return;}
+  if(loadedSubjects.has(subject)){
+   resolve();
+   return;
+  }
   const script=document.createElement("script");
   script.src="./"+SUBJECT_FILES[subject]+".js?v="+Date.now();
-  script.onload=()=>{loadedSubjects.add(subject);resolve();};
-  script.onerror=()=>{console.log("Subject file not found yet:",subject);loadedSubjects.add(subject);if(!SUBJECT_DATA[subject])SUBJECT_DATA[subject]={topics:[],notes:{},questions:[]};resolve();};
+  script.onload=()=>{
+   loadedSubjects.add(subject);
+   resolve();
+  };
+  script.onerror=()=>{
+   loadedSubjects.add(subject);
+   if(!SUBJECT_DATA[subject])SUBJECT_DATA[subject]={topics:[],notes:{},questions:[]};
+   resolve();
+  };
   document.head.appendChild(script);
  });
 }
-async function loadMySubjectFiles(){await Promise.all(mySubjects().map(loadSubjectFile));}
+
+async function loadMySubjectFiles(){
+ await Promise.all(mySubjects().map(loadSubjectFile));
+}
+
 function mySubjects(){
  const chosen=(appData.subjects||[]).filter(s=>PICKABLE.includes(s));
  return ["English"].concat(chosen.length===3?chosen:["Biology","Chemistry","Physics"]);
 }
+
+const SUBJECT_GROUPS={
+ "Sciences":["Biology","Chemistry","Physics","Mathematics","Agricultural Science","Computer Studies","Physical and Health Education"],
+ "Social Sciences":["Government","Economics","Commerce","Principles of Accounts","Geography"],
+ "Arts and Humanities":["Literature-in-English","Christian Religious Studies","Islamic Studies","History","French","Hausa","Igbo","Yoruba","Arabic","Music","Art","Home Economics"]
+};
+
 function renderSubjectCheckboxes(containerId,selected){
- document.getElementById(containerId).innerHTML='<label><input type="checkbox" checked disabled> Use of English (compulsory)</label>'+PICKABLE.map(s=>'<label><input type="checkbox" class="'+containerId+'-box" value="'+s+'"'+(selected.includes(s)?" checked":"")+'> '+s+'</label>').join("");
+ let html='<input type="text" placeholder="🔍 Search subjects..." oninput="filterSubjectList(\''+containerId+'\',this.value)" style="margin-bottom:10px">';
+ html+='<label><input type="checkbox" checked disabled> Use of English (compulsory)</label>';
+ Object.keys(SUBJECT_GROUPS).forEach(group=>{
+  html+='<h4 class="subject-group-title">'+group+'</h4>';
+  SUBJECT_GROUPS[group].filter(s=>PICKABLE.includes(s)).forEach(s=>{
+   html+='<label class="subject-option"><input type="checkbox" class="'+containerId+'-box" value="'+s+'"'+(selected.includes(s)?" checked":"")+'> '+s+'</label>';
+  });
+ });
+ document.getElementById(containerId).innerHTML=html;
 }
-function getCheckedSubjects(containerId){return Array.from(document.querySelectorAll("."+containerId+"-box:checked")).map(b=>b.value);}
+
+function filterSubjectList(containerId,query){
+ const q=query.trim().toLowerCase();
+ document.querySelectorAll("#"+containerId+" .subject-option").forEach(label=>{
+  label.style.display=label.textContent.toLowerCase().includes(q)?"flex":"none";
+ });
+ document.querySelectorAll("#"+containerId+" .subject-group-title").forEach(title=>{
+  let el=title.nextElementSibling;
+  let any=false;
+  while(el&&el.classList.contains("subject-option")){
+   if(el.style.display!=="none")any=true;
+   el=el.nextElementSibling;
+  }
+  title.style.display=any?"block":"none";
+ });
+}
+
+function getCheckedSubjects(containerId){
+ return Array.from(document.querySelectorAll("."+containerId+"-box:checked")).map(b=>b.value);
+}
+
 function signUp(){
  const email=document.getElementById("authEmail").value.trim();
  const password=document.getElementById("authPassword").value;
  const message=document.getElementById("authMessage");
  const subjects=getCheckedSubjects("signupSubjects");
- if(!email||!password){message.textContent="Please enter your email and password.";return;}
- if(password.length<6){message.textContent="Password must contain at least 6 characters.";return;}
- if(subjects.length!==3){message.textContent="Please pick exactly 3 subjects. You picked "+subjects.length+".";return;}
+ if(!email||!password){
+  message.textContent="Please enter your email and password.";
+  return;
+ }
+ if(password.length<6){
+  message.textContent="Password must contain at least 6 characters.";
+  return;
+ }
+ if(subjects.length!==3){
+  message.textContent="Please pick exactly 3 subjects. You picked "+subjects.length+".";
+  return;
+ }
  pendingSubjects=subjects;
- auth.createUserWithEmailAndPassword(email,password).then(()=>{message.textContent="Account created successfully!";}).catch(error=>{pendingSubjects=null;message.textContent=error.message;});
+ auth.createUserWithEmailAndPassword(email,password)
+ .then(()=>{
+  message.textContent="Account created successfully!";
+ })
+ .catch(error=>{
+  pendingSubjects=null;
+  message.textContent=error.message;
+ });
 }
+
 function signIn(){
  const email=document.getElementById("authEmail").value.trim();
  const password=document.getElementById("authPassword").value;
  const message=document.getElementById("authMessage");
- if(!email||!password){message.textContent="Please enter your email and password.";return;}
- auth.signInWithEmailAndPassword(email,password).then(()=>{message.textContent="Login successful!";}).catch(error=>{message.textContent=error.message;});
+ if(!email||!password){
+  message.textContent="Please enter your email and password.";
+  return;
+ }
+ auth.signInWithEmailAndPassword(email,password)
+ .then(()=>{
+  message.textContent="Login successful!";
+ })
+ .catch(error=>{
+  message.textContent=error.message;
+ });
 }
+
 function forgotPassword(){
  const email=document.getElementById("authEmail").value.trim();
  const message=document.getElementById("authMessage");
- if(!email){message.textContent="Please enter your email address first, then tap Forgot password.";return;}
- auth.sendPasswordResetEmail(email).then(()=>{message.textContent="Password reset email sent to "+email+". Check your inbox and spam folder, then click the link to set a new password.";}).catch(error=>{message.textContent=error.message;});
+ if(!email){
+  message.textContent="Please enter your email address first, then tap Forgot password.";
+  return;
+ }
+ auth.sendPasswordResetEmail(email)
+ .then(()=>{
+  message.textContent="Password reset email sent to "+email+". Check your inbox and spam folder.";
+ })
+ .catch(error=>{
+  message.textContent=error.message;
+ });
 }
+
 function signOut(){
- auth.signOut().then(()=>{document.getElementById("authMessage").textContent="You have logged out.";}).catch(error=>{document.getElementById("authMessage").textContent=error.message;});
+ auth.signOut()
+ .then(()=>{
+  document.getElementById("authMessage").textContent="You have logged out.";
+ })
+ .catch(error=>{
+  document.getElementById("authMessage").textContent=error.message;
+ });
 }
+
 async function saveSubjects(){
  const subjects=getCheckedSubjects("setupSubjects");
  const message=document.getElementById("setupMessage");
- if(subjects.length!==3){message.textContent="Please pick exactly 3 subjects. You picked "+subjects.length+".";return;}
- appData.subjects=subjects;saveData();message.textContent="Loading your subjects...";
+ if(subjects.length!==3){
+  message.textContent="Please pick exactly 3 subjects. You picked "+subjects.length+".";
+  return;
+ }
+ appData.subjects=subjects;
+ saveData();
+ message.textContent="Loading your subjects...";
  await loadMySubjectFiles();
  document.getElementById("subjectSetup").hidden=true;
  document.getElementById("appContent").hidden=false;
  refreshAll();
 }
+
 function openSubjectChange(){
  renderSubjectCheckboxes("setupSubjects",appData.subjects||[]);
  document.getElementById("setupMessage").textContent="";
@@ -327,19 +802,29 @@ function openSubjectChange(){
  document.getElementById("subjectSetup").hidden=false;
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function cancelSubjectChange(){
  document.getElementById("subjectSetup").hidden=true;
  document.getElementById("appContent").hidden=false;
 }
+
 async function loadCloudData(user){
  cloudReady=false;
  try{
   const snap=await db.collection("users").doc(user.uid).get();
-  if(snap.exists&&snap.data().appData){appData=normalizeData(snap.data().appData);}
-  else{const owner=localStorage.getItem(STORAGE_KEY+"_owner");if(owner&&owner!==user.uid)appData=freshData();}
-  if(pendingSubjects){appData.subjects=pendingSubjects;pendingSubjects=null;}
+  if(snap.exists&&snap.data().appData){
+   appData=normalizeData(snap.data().appData);
+  }else{
+   const owner=localStorage.getItem(STORAGE_KEY+"_owner");
+   if(owner&&owner!==user.uid)appData=freshData();
+  }
+  if(pendingSubjects){
+   appData.subjects=pendingSubjects;
+   pendingSubjects=null;
+  }
   localStorage.setItem(STORAGE_KEY+"_owner",user.uid);
-  cloudReady=true;saveData();
+  cloudReady=true;
+  saveData();
   if(!appData.subjects||appData.subjects.length!==3){
    renderSubjectCheckboxes("setupSubjects",appData.subjects||[]);
    document.getElementById("cancelSubjectsBtn").hidden=true;
@@ -352,13 +837,13 @@ async function loadCloudData(user){
   }
   refreshAll();
  }catch(error){
-  console.log("Cloud load failed:",error);
   document.getElementById("userEmail").textContent="Logged in as "+user.email+" (cloud saving not working: "+error.message+")";
   await loadMySubjectFiles();
   document.getElementById("appContent").hidden=false;
   refreshAll();
  }
 }
+
 auth.onAuthStateChanged(user=>{
  const message=document.getElementById("authMessage");
  const authBox=document.getElementById("authContainer");
@@ -366,17 +851,24 @@ auth.onAuthStateChanged(user=>{
   currentUser=user;
   message.textContent="Logged in as "+user.email;
   document.getElementById("userEmail").textContent="Logged in as "+user.email;
-  authBox.hidden=true;loadCloudData(user);
+  authBox.hidden=true;
+  loadCloudData(user);
  }else{
-  currentUser=null;cloudReady=false;
+  currentUser=null;
+  cloudReady=false;
   message.textContent="You are not logged in.";
   authBox.hidden=false;
   document.getElementById("appContent").hidden=true;
   document.getElementById("subjectSetup").hidden=true;
  }
 });
+
 const STORAGE_KEY="jambHubData_v3";
-function freshData(){return{history:[],tasks:[],completed:[],completedTopics:[],mockAttempts:{},subjects:[]};}
+
+function freshData(){
+ return {history:[],tasks:[],completed:[],completedTopics:[],mockAttempts:{},subjects:[]};
+}
+
 function normalizeData(s){
  if(!s||typeof s!=="object")return freshData();
  const d=freshData();
@@ -386,11 +878,25 @@ function normalizeData(s){
  d.completedTopics=Array.isArray(s.completedTopics)?s.completedTopics:[];
  d.mockAttempts=s.mockAttempts&&typeof s.mockAttempts==="object"?s.mockAttempts:{};
  d.subjects=Array.isArray(s.subjects)?s.subjects.filter(x=>PICKABLE.includes(x)):[];
- if(!d.completedTopics.length&&d.completed.length){d.completedTopics=d.completed.map(k=>{const p=k.split("|");return{subject:p[0],topic:p.slice(1).join("|")};});}
+ if(!d.completedTopics.length&&d.completed.length){
+  d.completedTopics=d.completed.map(k=>{
+   const p=k.split("|");
+   return {subject:p[0],topic:p.slice(1).join("|")};
+  });
+ }
  return d;
 }
-function loadData(){try{return normalizeData(JSON.parse(localStorage.getItem(STORAGE_KEY)));}catch(e){return freshData();}}
+
+function loadData(){
+ try{
+  return normalizeData(JSON.parse(localStorage.getItem(STORAGE_KEY)));
+ }catch(e){
+  return freshData();
+ }
+}
+
 let appData=loadData();
+
 function saveData(){
  appData.completed=appData.completedTopics.map(x=>x.subject+"|"+x.topic);
  localStorage.setItem(STORAGE_KEY,JSON.stringify(appData));
@@ -398,38 +904,106 @@ function saveData(){
  if(!currentUser||!cloudReady)return;
  clearTimeout(cloudSaveTimer);
  cloudSaveTimer=setTimeout(()=>{
-  db.collection("users").doc(currentUser.uid).set({email:currentUser.email,appData:appData,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(error=>console.log("Cloud save failed:",error));
+  db.collection("users").doc(currentUser.uid).set({
+   email:currentUser.email,
+   appData:appData,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true}).catch(e=>console.log(e));
  },800);
 }
+
 function refreshAll(){
  fillSubjectSelectors();
  document.getElementById("userSubjects").textContent="Your subjects: "+mySubjects().join(", ");
- updateHome();renderTasks();renderProgress();renderAnalytics();updateMockAvailability();
+ updateHome();
+ renderTasks();
+ renderProgress();
+ renderAnalytics();
+ updateMockAvailability();
 }
-function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function shuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
-function subjectData(subject){return SUBJECT_DATA[subject]||{topics:[],notes:{},questions:[]};}
+
+function esc(v){
+ return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function shuffle(a){
+ const r=a.slice();
+ for(let i=r.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [r[i],r[j]]=[r[j],r[i]];
+ }
+ return r;
+}
+
+function subjectData(subject){
+ return SUBJECT_DATA[subject]||{topics:[],notes:{},questions:[]};
+}
+
 function allTopics(subject){
  const d=subjectData(subject);
- return[...new Set([...(d.topics||[]),...Object.keys(d.notes||{}),...(d.questions||[]).map(q=>q.topic)])];
+ return [...new Set([...(d.topics||[]),...Object.keys(d.notes||{}),...(d.questions||[]).map(q=>q.topic)])];
 }
+
 function getQuestionBank(subject){
- if(subject==="All Subjects")return mySubjects().flatMap(s=>getQuestionBank(s));
- return(subjectData(subject).questions||[]).map(q=>({subject,topic:q.topic||"General",q:q.q,o:q.o,a:q.a,e:q.e||"Review this topic in your study notes."}));
+ if(subject==="All Subjects"){
+  return mySubjects().flatMap(s=>getQuestionBank(s));
+ }
+ return (subjectData(subject).questions||[]).map(q=>({
+  subject:subject,
+  topic:q.topic||"General",
+  q:q.q,
+  o:q.o,
+  a:q.a,
+  e:q.e||"Review this topic in your study notes.",
+  passage:q.passage||q.passageText||q.comprehension||q.text||"",
+  novel:!!q.novel||/novel/i.test(q.topic||"")
+ }));
 }
-function countQuestions(subject,topic){return(subjectData(subject).questions||[]).filter(q=>!topic||topic==="All Topics"||q.topic===topic).length;}
+
+function isNovelQuestion(q){
+ return !!q.novel||/novel/i.test(q.topic||"");
+}
+
+function applyNovelFilter(qs){
+ const box=document.getElementById("includeNovelToggle");
+ if(box&&!box.checked)return qs.filter(q=>!isNovelQuestion(q));
+ return qs;
+}
+
+function setPracticeTime(mins){
+ document.getElementById("pTime").value=mins;
+}
+
+function togglePassage(where){
+ const btn=document.getElementById(where==="cbt"?"cbtPassageBtn":"passageBtn");
+ const box=document.getElementById(where==="cbt"?"cbtPassageBox":"passageBox");
+ box.hidden=!box.hidden;
+ btn.textContent=box.hidden?"📖 Show Passage":"📖 Hide Passage";
+}
+
+function countQuestions(subject,topic){
+ return (subjectData(subject).questions||[]).filter(q=>!topic||topic==="All Topics"||q.topic===topic).length;
+}
+
 function showPage(page){
  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active",s.id===page));
- document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ document.querySelectorAll("#nav button,#quickNav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ document.getElementById("nav").classList.remove("open");
  if(page==="home")updateHome();
  if(page==="planner")renderTasks();
  if(page==="progress")renderProgress();
  if(page==="analytics")renderAnalytics();
  if(page==="cbt")updateMockAvailability();
  if(page==="leaderboard"&&typeof renderLeaderboard==="function")renderLeaderboard();
+ if(page==="wordlab"&&typeof renderWord==="function")renderWord();
+ if(page==="national"&&typeof renderNational==="function")renderNational();
  window.scrollTo({top:0,behavior:"smooth"});
 }
-document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+document.querySelectorAll("#nav button").forEach(b=>{
+ b.addEventListener("click",()=>showPage(b.dataset.page));
+});
+
 function fillSubjectSelectors(){
  const subs=mySubjects();
  ["pSubject","nSubject","taskSubject"].forEach(id=>{
@@ -439,47 +1013,80 @@ function fillSubjectSelectors(){
  document.getElementById("pSubject").value="English";
  document.getElementById("nSubject").value="English";
  document.getElementById("taskSubject").value="English";
- updatePracticeTopics();updateNoteTopics();
+ updatePracticeTopics();
+ updateNoteTopics();
 }
+
 function updatePracticeTopics(){
  const subject=document.getElementById("pSubject").value;
  const topics=subject==="All Subjects"?[]:allTopics(subject);
  document.getElementById("pTopic").innerHTML='<option value="All Topics">All Topics</option>'+topics.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("");
  updateTopicQuestionCount();
 }
+
 function updateTopicQuestionCount(){
  const subject=document.getElementById("pSubject").value;
  const topic=document.getElementById("pTopic").value;
- const count=subject==="All Subjects"?mySubjects().reduce((n,s)=>n+countQuestions(s),0):countQuestions(subject,topic);
- document.getElementById("topicQuestionCount").textContent=count+" question"+(count===1?"":"s")+" currently available in this selection.";
+ let qs=getQuestionBank(subject);
+ if(topic!=="All Topics")qs=qs.filter(q=>q.topic===topic);
+ qs=applyNovelFilter(qs);
+ document.getElementById("topicQuestionCount").textContent=qs.length+" question"+(qs.length===1?"":"s")+" currently available in this selection.";
+ const box=document.getElementById("practiceBreakdown");
+ if(!box)return;
+ if(subject==="All Subjects"){
+  box.innerHTML=mySubjects().map(s=>"<span class='pill'>"+esc(s)+": "+applyNovelFilter(getQuestionBank(s)).length+"</span>").join("");
+ }else{
+  const byTopic={};
+  applyNovelFilter(getQuestionBank(subject)).forEach(q=>{
+   byTopic[q.topic]=(byTopic[q.topic]||0)+1;
+  });
+  box.innerHTML=Object.keys(byTopic).sort().map(t=>"<span class='pill'>"+esc(t)+": "+byTopic[t]+"</span>").join("")||"<span class='muted small'>No questions yet.</span>";
+ }
 }
+
 function updateNoteTopics(){
  const subject=document.getElementById("nSubject").value;
  document.getElementById("nTopic").innerHTML=allTopics(subject).map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("");
  renderNote();
 }
+
 document.getElementById("pSubject").addEventListener("change",updatePracticeTopics);
 document.getElementById("pTopic").addEventListener("change",updateTopicQuestionCount);
 document.getElementById("nSubject").addEventListener("change",updateNoteTopics);
 document.getElementById("nTopic").addEventListener("change",renderNote);
-function topicIsCompleted(subject,topic){return appData.completedTopics.some(x=>x.subject===subject&&x.topic===topic);}
+
+function topicIsCompleted(subject,topic){
+ return appData.completedTopics.some(x=>x.subject===subject&&x.topic===topic);
+}
+
 function renderNote(){
  const subject=document.getElementById("nSubject").value;
  const topic=document.getElementById("nTopic").value;
  const box=document.getElementById("noteContent");
- if(!topic){box.innerHTML="<h3>"+esc(subject)+"</h3><p class='muted'>Notes for this subject are coming soon.</p>";return;}
+ if(!topic){
+  box.innerHTML="<h3>"+esc(subject)+"</h3><p class='muted'>Notes for this subject are coming soon.</p>";
+  return;
+ }
  const content=(subjectData(subject).notes||{})[topic];
  box.innerHTML=content||("<h3>"+esc(topic)+"</h3><p class='muted'>Detailed notes for this topic are coming soon. You can still practise questions on it below.</p>");
  document.getElementById("completeBtn").textContent=topicIsCompleted(subject,topic)?"Mark as not completed":"Mark topic as completed";
 }
+
 function markTopicComplete(){
  const subject=document.getElementById("nSubject").value;
  const topic=document.getElementById("nTopic").value;
  if(!topic)return;
- if(topicIsCompleted(subject,topic)){appData.completedTopics=appData.completedTopics.filter(x=>!(x.subject===subject&&x.topic===topic));}
- else{appData.completedTopics.push({subject,topic});}
- saveData();renderNote();renderProgress();updateHome();
+ if(topicIsCompleted(subject,topic)){
+  appData.completedTopics=appData.completedTopics.filter(x=>!(x.subject===subject&&x.topic===topic));
+ }else{
+  appData.completedTopics.push({subject:subject,topic:topic});
+ }
+ saveData();
+ renderNote();
+ renderProgress();
+ updateHome();
 }
+
 function practiseThisTopic(){
  const subject=document.getElementById("nSubject").value;
  const topic=document.getElementById("nTopic").value;
@@ -487,52 +1094,80 @@ function practiseThisTopic(){
  document.getElementById("pSubject").value=subject;
  updatePracticeTopics();
  document.getElementById("pTopic").value=topic;
- updateTopicQuestionCount();startPractice();
+ updateTopicQuestionCount();
+ startPractice();
 }
-let practiceQuestions=[],practiceAnswers=[],practiceChecked=[],practiceIndex=0,practiceStarted=false;
-let practiceTimeLeft=0,practiceTimerInterval=null;
+
+let practiceQuestions=[];
+let practiceAnswers=[];
+let practiceChecked=[];
+let practiceIndex=0;
+let practiceStarted=false;
+let practiceTimeLeft=0;
+let practiceTimerInterval=null;
+
 function startPracticeTimer(){
  clearInterval(practiceTimerInterval);
- const mins=Number(document.getElementById("pTime").value)||10;
- practiceTimeLeft=Math.max(1,mins)*60;
+ practiceTimeLeft=Math.max(1,Number(document.getElementById("pTime").value)||10)*60;
  updatePracticeTimerDisplay();
  practiceTimerInterval=setInterval(()=>{
-  practiceTimeLeft--;updatePracticeTimerDisplay();
-  if(practiceTimeLeft<=0){clearInterval(practiceTimerInterval);alert("Time is up! Your practice will be submitted now.");finishPractice(true);}
+  practiceTimeLeft--;
+  updatePracticeTimerDisplay();
+  if(practiceTimeLeft<=0){
+   clearInterval(practiceTimerInterval);
+   alert("Time is up! Your practice will be submitted now.");
+   finishPractice(true);
+  }
  },1000);
 }
+
 function updatePracticeTimerDisplay(){
  const t=Math.max(0,practiceTimeLeft);
  const el=document.getElementById("practiceTimer");
  el.textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
  el.style.color=t<=60?"var(--bad)":"var(--accent2)";
 }
+
 function startPractice(){
  const subject=document.getElementById("pSubject").value;
  const topic=document.getElementById("pTopic").value;
  const amount=document.getElementById("pAmount").value;
  let qs=getQuestionBank(subject);
  if(topic!=="All Topics")qs=qs.filter(q=>q.topic===topic);
- if(!qs.length){alert("There are currently no questions in this selection. Choose another topic or subject.");return;}
+ qs=applyNovelFilter(qs);
+ if(!qs.length){
+  alert("There are currently no questions in this selection.");
+  return;
+ }
  qs=shuffle(qs);
  if(amount!=="all")qs=qs.slice(0,Number(amount));
  beginPractice(qs);
 }
+
 function startMixedPractice(){
- const qs=shuffle(getQuestionBank("All Subjects")).slice(0,20);
- if(!qs.length){alert("No questions are currently available.");return;}
+ const amount=document.getElementById("pAmount").value;
+ let qs=shuffle(applyNovelFilter(getQuestionBank("All Subjects")));
+ if(amount!=="all")qs=qs.slice(0,Number(amount));
+ if(!qs.length){
+  alert("No questions are currently available.");
+  return;
+ }
  beginPractice(qs);
 }
+
 function beginPractice(qs){
  practiceQuestions=qs;
  practiceAnswers=new Array(qs.length).fill(null);
  practiceChecked=new Array(qs.length).fill(false);
- practiceIndex=0;practiceStarted=true;
+ practiceIndex=0;
+ practiceStarted=true;
  document.getElementById("quizArea").hidden=false;
  document.getElementById("resultArea").hidden=true;
- renderPracticeQuestion();startPracticeTimer();
+ renderPracticeQuestion();
+ startPracticeTimer();
  document.getElementById("quizArea").scrollIntoView({behavior:"smooth"});
 }
+
 function renderPracticeQuestion(){
  if(!practiceQuestions.length)return;
  const q=practiceQuestions[practiceIndex];
@@ -542,51 +1177,124 @@ function renderPracticeQuestion(){
  document.getElementById("qText").textContent=q.q;
  document.getElementById("quizProgress").style.width=((practiceIndex+1)/practiceQuestions.length*100)+"%";
  document.getElementById("prevBtn").disabled=practiceIndex===0;
- document.getElementById("qOptions").innerHTML=q.o.map((opt,i)=>'<button class="option '+(practiceAnswers[practiceIndex]===i?"selected":"")+'" onclick="selectPracticeAnswer('+i+')">'+String.fromCharCode(65+i)+". "+esc(opt)+"</button>").join("");
+
+ const pBtn=document.getElementById("passageBtn");
+ const pBox=document.getElementById("passageBox");
+ if(q.passage&&!practiceChecked[practiceIndex]){
+  pBtn.hidden=false;
+  pBox.hidden=true;
+  pBox.textContent=q.passage;
+  pBtn.textContent="📖 Show Passage";
+ }else{
+  pBtn.hidden=true;
+  pBox.hidden=true;
+  pBox.textContent="";
+ }
+
+ document.getElementById("qOptions").innerHTML=q.o.map((opt,i)=>{
+  return '<button class="option '+(practiceAnswers[practiceIndex]===i?"selected":"")+'" onclick="selectPracticeAnswer('+i+')">'+String.fromCharCode(65+i)+". "+esc(opt)+"</button>";
+ }).join("");
+
  const fb=document.getElementById("feedback");
  if(practiceChecked[practiceIndex]){
   const ok=practiceAnswers[practiceIndex]===q.a;
   fb.className="feedback "+(ok?"correct":"incorrect");
   fb.innerHTML="<strong>"+(ok?"Correct!":"Not quite.")+"</strong><p>Correct answer: "+String.fromCharCode(65+q.a)+". "+esc(q.o[q.a])+"</p><p>"+esc(q.e)+"</p>";
- }else{fb.className="";fb.innerHTML="";}
+ }else{
+  fb.className="";
+  fb.innerHTML="";
+ }
 }
-function selectPracticeAnswer(i){practiceAnswers[practiceIndex]=i;renderPracticeQuestion();}
+
+function selectPracticeAnswer(i){
+ practiceAnswers[practiceIndex]=i;
+ renderPracticeQuestion();
+}
+
 function checkCurrent(){
- if(practiceAnswers[practiceIndex]===null){alert("Please select an answer first.");return;}
- practiceChecked[practiceIndex]=true;renderPracticeQuestion();
+ if(practiceAnswers[practiceIndex]===null){
+  alert("Please select an answer first.");
+  return;
+ }
+ practiceChecked[practiceIndex]=true;
+ renderPracticeQuestion();
+ const auto=document.getElementById("autoNextToggle");
+ if(auto&&auto.checked&&practiceIndex<practiceQuestions.length-1){
+  setTimeout(()=>{
+   if(practiceStarted)moveQuestion(1);
+  },1400);
+ }
 }
+
 function moveQuestion(dir){
  const next=practiceIndex+dir;
  if(next<0||next>=practiceQuestions.length)return;
- practiceIndex=next;renderPracticeQuestion();
+ practiceIndex=next;
+ renderPracticeQuestion();
 }
+
 function finishPractice(timeExpired){
  if(!practiceStarted||!practiceQuestions.length)return;
  const answered=practiceAnswers.filter(a=>a!==null).length;
- if(!answered&&!timeExpired){alert("You have not answered any questions yet.");return;}
+ if(!answered&&!timeExpired){
+  alert("You have not answered any questions yet.");
+  return;
+ }
  clearInterval(practiceTimerInterval);
  const correct=practiceQuestions.reduce((n,q,i)=>n+(practiceAnswers[i]===q.a?1:0),0);
  const score=Math.round(correct/practiceQuestions.length*100);
- appData.history.push({date:new Date().toISOString(),subject:"Practice",total:practiceQuestions.length,answered,correct,score});
+ appData.history.push({
+  date:new Date().toISOString(),
+  subject:"Practice",
+  total:practiceQuestions.length,
+  answered:answered,
+  correct:correct,
+  score:score
+ });
  saveData();
+
  const result=document.getElementById("resultArea");
  result.hidden=false;
- result.innerHTML="<h3>Practice completed</h3><div class='stat'>"+score+"%</div><p>You scored "+correct+" out of "+practiceQuestions.length+".</p><p class='muted'>Answered: "+answered+" | Unanswered: "+(practiceQuestions.length-answered)+"</p><hr><h3>Answer review</h3>"+
-  practiceQuestions.map((q,i)=>{
-   const ua=practiceAnswers[i],ok=ua===q.a;
-   return "<div class='card'><p class='pill'>"+esc(q.subject)+"</p><p class='pill'>"+esc(q.topic)+"</p><p><b>"+(i+1)+". "+esc(q.q)+"</b></p><p>Your answer: "+(ua===null?"Not answered":esc(q.o[ua]))+"</p><p>Correct answer: <b>"+esc(q.o[q.a])+"</b></p><p class='feedback "+(ok?"correct":"incorrect")+"'>"+(ok?"Correct":"Incorrect")+" — "+esc(q.e)+"</p></div>";
-  }).join("")+"<button onclick=\"showPage('home')\">Return home</button>";
+ result.innerHTML=
+ "<h3>Practice completed</h3>"+
+ "<div class='stat'>"+score+"%</div>"+
+ "<p>You scored "+correct+" out of "+practiceQuestions.length+".</p>"+
+ "<p class='muted'>Answered: "+answered+" | Unanswered: "+(practiceQuestions.length-answered)+"</p>"+
+ "<hr><h3>Answer review</h3>"+
+ practiceQuestions.map((q,i)=>{
+  const ua=practiceAnswers[i];
+  const ok=ua===q.a;
+  return "<div class='card'>"+
+  "<p class='pill'>"+esc(q.subject)+"</p>"+
+  "<p class='pill'>"+esc(q.topic)+"</p>"+
+  "<p><b>"+(i+1)+". "+esc(q.q)+"</b></p>"+
+  "<p>Your answer: "+(ua===null?"Not answered":esc(q.o[ua]))+"</p>"+
+  "<p>Correct answer: <b>"+esc(q.o[q.a])+"</b></p>"+
+  "<p class='feedback "+(ok?"correct":"incorrect")+"'>"+(ok?"Correct":"Incorrect")+" — "+esc(q.e)+"</p>"+
+  "</div>";
+ }).join("")+
+ "<button onclick=\"showPage('home')\">Return home</button>";
+
  document.getElementById("quizArea").hidden=true;
  practiceStarted=false;
- updateHome();renderAnalytics();
+ updateHome();
+ renderAnalytics();
  result.scrollIntoView({behavior:"smooth"});
 }
-let cbtQuestions=[],cbtCurrentIndex=0,cbtAnswers={},cbtTimeLeft=0,cbtTimerInterval=null,cbtStarted=false;
+
+let cbtQuestions=[];
+let cbtCurrentIndex=0;
+let cbtAnswers={};
+let cbtTimeLeft=0;
+let cbtTimerInterval=null;
+let cbtStarted=false;
 const CBT_DURATION=120*60;
+
 function dateKey(){
  const n=new Date();
  return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");
 }
+
 function updateMockAvailability(){
  const attempted=!!appData.mockAttempts[dateKey()];
  document.getElementById("mockStatusTitle").textContent=attempted?"Today's attempt completed":"Your mock exam is available!";
@@ -597,8 +1305,12 @@ function updateMockAvailability(){
  document.getElementById("mockAttemptInfo").textContent="Completed mock attempts: "+Object.keys(appData.mockAttempts).length;
  document.getElementById("mockSubjects").textContent=mySubjects().join(", ");
 }
+
 async function startScheduledMock(){
- if(appData.mockAttempts[dateKey()]){alert("You have already completed today's mock exam.");return;}
+ if(appData.mockAttempts[dateKey()]){
+  alert("You have already completed today's mock exam.");
+  return;
+ }
  if(mySubjects().some(s=>countQuestions(s)===0)){
   mySubjects().forEach(s=>{
    if(countQuestions(s)===0){
@@ -615,33 +1327,43 @@ async function startScheduledMock(){
   cbtQuestions=cbtQuestions.concat(shuffle(getQuestionBank(subject)).slice(0,quota));
  });
  if(cbtQuestions.length<180){
-  alert("CBT needs 180 questions but only "+cbtQuestions.length+" are available for your subjects right now. This subject combination is not ready for CBT yet.");
+  alert("CBT needs 180 questions but only "+cbtQuestions.length+" are available for your subjects right now.");
   return;
  }
- cbtAnswers={};cbtCurrentIndex=0;cbtTimeLeft=CBT_DURATION;cbtStarted=true;
+ cbtAnswers={};
+ cbtCurrentIndex=0;
+ cbtTimeLeft=CBT_DURATION;
+ cbtStarted=true;
  document.getElementById("mockAccessCard").hidden=true;
  document.getElementById("cbtExamArea").hidden=false;
  document.getElementById("cbtResult").hidden=true;
  document.getElementById("cbtResult").innerHTML="";
- renderCBTQuestion();renderCBTPalette();startCBTTimer();
+ renderCBTQuestion();
+ renderCBTPalette();
+ startCBTTimer();
 }
+
 function cbtSubjectRanges(){
  const ranges={};
  cbtQuestions.forEach((q,i)=>{
   if(!ranges[q.subject])ranges[q.subject]={start:i,end:i,total:0,answered:0};
-  ranges[q.subject].end=i;ranges[q.subject].total++;
+  ranges[q.subject].end=i;
+  ranges[q.subject].total++;
   if(cbtAnswers[i]!==undefined)ranges[q.subject].answered++;
  });
  return ranges;
 }
+
 function renderCBTSubjectTabs(){
  const ranges=cbtSubjectRanges();
  const current=cbtQuestions[cbtCurrentIndex].subject;
  document.getElementById("cbtSubjectTabs").innerHTML=mySubjects().filter(s=>ranges[s]).map(s=>{
-  const r=ranges[s],done=r.answered===r.total;
+  const r=ranges[s];
+  const done=r.answered===r.total;
   return '<button class="'+(s===current?"":done?"success":"secondary")+'" onclick="jumpCBT('+r.start+')">'+esc(s)+" ("+r.answered+"/"+r.total+")</button>";
  }).join("");
 }
+
 function renderCBTQuestion(){
  if(!cbtQuestions.length)return;
  const q=cbtQuestions[cbtCurrentIndex];
@@ -649,61 +1371,146 @@ function renderCBTQuestion(){
  document.getElementById("cbtSubject").textContent=q.subject+" • "+q.topic;
  document.getElementById("cbtQuestion").textContent=q.q;
  document.getElementById("cbtProgress").style.width=((cbtCurrentIndex+1)/cbtQuestions.length*100)+"%";
- document.getElementById("cbtOptions").innerHTML=q.o.map((opt,i)=>'<button class="option '+(cbtAnswers[cbtCurrentIndex]===i?"selected":"")+'" onclick="selectCBTAnswer('+i+')">'+String.fromCharCode(65+i)+". "+esc(opt)+"</button>").join("");
+
+ const pBtn=document.getElementById("cbtPassageBtn");
+ const pBox=document.getElementById("cbtPassageBox");
+ if(q.passage){
+  pBtn.hidden=false;
+  pBox.hidden=true;
+  pBox.textContent=q.passage;
+  pBtn.textContent="📖 Show Passage";
+ }else{
+  pBtn.hidden=true;
+  pBox.hidden=true;
+  pBox.textContent="";
+ }
+
+ document.getElementById("cbtOptions").innerHTML=q.o.map((opt,i)=>{
+  return '<button class="option '+(cbtAnswers[cbtCurrentIndex]===i?"selected":"")+'" onclick="selectCBTAnswer('+i+')">'+String.fromCharCode(65+i)+". "+esc(opt)+"</button>";
+ }).join("");
+
  document.getElementById("cbtPrev").disabled=cbtCurrentIndex===0;
  document.getElementById("cbtNext").textContent=cbtCurrentIndex===cbtQuestions.length-1?"Submit exam":"Next";
  renderCBTSubjectTabs();
 }
-function selectCBTAnswer(i){cbtAnswers[cbtCurrentIndex]=i;renderCBTQuestion();renderCBTPalette();}
-function renderCBTPalette(){
- document.getElementById("cbtPalette").innerHTML=cbtQuestions.map((q,i)=>'<button class="'+(cbtAnswers[i]!==undefined?"done":"")+" "+(i===cbtCurrentIndex?"current":"")+'" onclick="jumpCBT('+i+')">'+(i+1)+"</button>").join("");
+
+function selectCBTAnswer(i){
+ cbtAnswers[cbtCurrentIndex]=i;
+ renderCBTQuestion();
+ renderCBTPalette();
 }
-function jumpCBT(i){cbtCurrentIndex=i;renderCBTQuestion();renderCBTPalette();}
+
+function renderCBTPalette(){
+ document.getElementById("cbtPalette").innerHTML=cbtQuestions.map((q,i)=>{
+  return '<button class="'+(cbtAnswers[i]!==undefined?"done":"")+" "+(i===cbtCurrentIndex?"current":"")+'" onclick="jumpCBT('+i+')">'+(i+1)+"</button>";
+ }).join("");
+}
+
+function jumpCBT(i){
+ cbtCurrentIndex=i;
+ renderCBTQuestion();
+ renderCBTPalette();
+}
+
 function moveCBTQuestion(dir){
  if(!cbtStarted)return;
- if(dir===1&&cbtCurrentIndex===cbtQuestions.length-1){finishCBTExam(false);return;}
+ if(dir===1&&cbtCurrentIndex===cbtQuestions.length-1){
+  finishCBTExam(false);
+  return;
+ }
  const next=cbtCurrentIndex+dir;
  if(next<0||next>=cbtQuestions.length)return;
- cbtCurrentIndex=next;renderCBTQuestion();renderCBTPalette();
+ cbtCurrentIndex=next;
+ renderCBTQuestion();
+ renderCBTPalette();
 }
+
 function startCBTTimer(){
- clearInterval(cbtTimerInterval);updateCBTTimerDisplay();
+ clearInterval(cbtTimerInterval);
+ updateCBTTimerDisplay();
  cbtTimerInterval=setInterval(()=>{
-  cbtTimeLeft--;updateCBTTimerDisplay();
-  if(cbtTimeLeft<=0){clearInterval(cbtTimerInterval);finishCBTExam(true);}
+  cbtTimeLeft--;
+  updateCBTTimerDisplay();
+  if(cbtTimeLeft<=0){
+   clearInterval(cbtTimerInterval);
+   finishCBTExam(true);
+  }
  },1000);
 }
+
 function updateCBTTimerDisplay(){
  const t=Math.max(0,cbtTimeLeft);
- document.getElementById("mockTimer").textContent=[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(x=>String(x).padStart(2,"0")).join(":");
+ document.getElementById("mockTimer").textContent=
+ [Math.floor(t/3600),Math.floor(t%3600/60),t%60]
+ .map(x=>String(x).padStart(2,"0")).join(":");
 }
+
 function finishCBTExam(timeExpired){
  if(!cbtStarted)return;
  const answered=Object.keys(cbtAnswers).length;
  if(!timeExpired&&!confirm("You have "+(cbtQuestions.length-answered)+" unanswered question(s).\n\nSubmit your exam now?"))return;
- clearInterval(cbtTimerInterval);cbtStarted=false;
+ clearInterval(cbtTimerInterval);
+ cbtStarted=false;
  const correct=cbtQuestions.reduce((n,q,i)=>n+(cbtAnswers[i]===q.a?1:0),0);
  const total=cbtQuestions.length;
  const score=Math.round(correct/total*100);
  const score400=typeof calculateCBTScore400==="function"?calculateCBTScore400():Math.round(score*4);
- appData.history.push({subject:"CBT Mock",date:new Date().toISOString(),total,answered,correct,score,score400});
+
+ appData.history.push({
+  subject:"CBT Mock",
+  date:new Date().toISOString(),
+  total:total,
+  answered:answered,
+  correct:correct,
+  score:score,
+  score400:score400
+ });
  appData.mockAttempts[dateKey()]=true;
  saveData();
  if(typeof saveLeaderboardScore==="function")saveLeaderboardScore();
+
  document.getElementById("cbtExamArea").hidden=true;
  const result=document.getElementById("cbtResult");
  result.hidden=false;
- result.innerHTML="<h2>Mock Exam Completed!</h2><div class='stat'>"+score400+" / 400</div><p class='muted'>"+score+"% • Like real JAMB score</p><p>You answered "+answered+" out of "+total+" questions.</p><p>Correct answers: "+correct+"</p><p>Incorrect or unanswered: "+(total-correct)+"</p>"+(timeExpired?"<p>Time is up. Your exam was submitted automatically.</p>":"")+"<div class='actions'><button onclick='reviewCBTAnswers()'>Review Answers</button><button class='secondary' onclick=\"showPage('leaderboard')\">View Leaderboard</button><button class='secondary' onclick='closeCBTResult()'>Close Result</button></div>";
- updateHome();renderProgress();renderAnalytics();updateMockAvailability();
+ result.innerHTML=
+ "<h2>Mock Exam Completed!</h2>"+
+ "<div class='stat'>"+score400+" / 400</div>"+
+ "<p class='muted'>"+score+"% • Like real JAMB score</p>"+
+ "<p>You answered "+answered+" out of "+total+" questions.</p>"+
+ "<p>Correct answers: "+correct+"</p>"+
+ "<p>Incorrect or unanswered: "+(total-correct)+"</p>"+
+ (timeExpired?"<p>Time is up. Your exam was submitted automatically.</p>":"")+
+ "<div class='actions'>"+
+ "<button onclick='reviewCBTAnswers()'>Review Answers</button>"+
+ "<button class='secondary' onclick=\"showPage('leaderboard')\">View Leaderboard</button>"+
+ "<button class='secondary' onclick='closeCBTResult()'>Close Result</button>"+
+ "</div>";
+
+ updateHome();
+ renderProgress();
+ renderAnalytics();
+ updateMockAvailability();
 }
+
 function reviewCBTAnswers(){
  const result=document.getElementById("cbtResult");
- result.innerHTML="<h2>Mock Exam Review</h2>"+cbtQuestions.map((q,i)=>{
+ result.innerHTML="<h2>Mock Exam Review</h2>"+
+ cbtQuestions.map((q,i)=>{
   const ua=cbtAnswers[i];
-  return "<div class='card'><h3>Question "+(i+1)+"</h3><p class='pill'>"+esc(q.subject)+"</p><p class='pill'>"+esc(q.topic)+"</p><p>"+esc(q.q)+"</p><p>Your answer: <strong>"+(ua===undefined?"Not answered":esc(q.o[ua]))+"</strong></p><p>Correct answer: <strong>"+esc(q.o[q.a])+"</strong></p><p>"+esc(q.e)+"</p></div>";
- }).join("")+"<button onclick='closeCBTResult()'>Close Review</button>";
+  return "<div class='card'>"+
+  "<h3>Question "+(i+1)+"</h3>"+
+  "<p class='pill'>"+esc(q.subject)+"</p>"+
+  "<p class='pill'>"+esc(q.topic)+"</p>"+
+  "<p>"+esc(q.q)+"</p>"+
+  "<p>Your answer: <strong>"+(ua===undefined?"Not answered":esc(q.o[ua]))+"</strong></p>"+
+  "<p>Correct answer: <strong>"+esc(q.o[q.a])+"</strong></p>"+
+  "<p>"+esc(q.e)+"</p>"+
+  "</div>";
+ }).join("")+
+ "<button onclick='closeCBTResult()'>Close Review</button>";
  result.scrollIntoView({behavior:"smooth"});
 }
+
 function closeCBTResult(){
  document.getElementById("cbtResult").hidden=true;
  document.getElementById("cbtResult").innerHTML="";
@@ -711,43 +1518,110 @@ function closeCBTResult(){
  document.getElementById("cbtExamArea").hidden=true;
  updateMockAvailability();
 }
+
 function renderTasks(){
  const list=document.getElementById("taskList");
- if(!appData.tasks.length){list.innerHTML="<div class='card'><p class='muted'>You have no study tasks yet. Add one above.</p></div>";return;}
- list.innerHTML=appData.tasks.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||"")).map(t=>
-  "<div class='card'><h3>"+(t.completed?"<s>":"")+esc(t.title)+(t.completed?"</s>":"")+"</h3><p class='muted'>"+esc(t.subject||"General")+"</p><p class='small muted'>"+esc(t.date||"No date selected")+"</p><div class='actions'><button class='secondary' onclick=\"toggleTask('"+t.id+"')\">"+(t.completed?"Undo":"Complete")+"</button><button class='danger' onclick=\"deleteTask('"+t.id+"')\">Delete</button></div></div>"
- ).join("");
+ if(!appData.tasks.length){
+  list.innerHTML="<div class='card'><p class='muted'>You have no study tasks yet. Add one above.</p></div>";
+  return;
+ }
+ list.innerHTML=appData.tasks.slice()
+ .sort((a,b)=>(a.date||"").localeCompare(b.date||""))
+ .map(t=>{
+  return "<div class='card'>"+
+  "<h3>"+(t.completed?"<s>":"")+esc(t.title)+(t.completed?"</s>":"")+"</h3>"+
+  "<p class='muted'>"+esc(t.subject||"General")+"</p>"+
+  "<p class='small muted'>"+esc(t.date||"No date selected")+"</p>"+
+  "<div class='actions'>"+
+  "<button class='secondary' onclick=\"toggleTask('"+t.id+"')\">"+(t.completed?"Undo":"Complete")+"</button>"+
+  "<button class='danger' onclick=\"deleteTask('"+t.id+"')\">Delete</button>"+
+  "</div></div>";
+ }).join("");
 }
+
 function addTask(){
  const input=document.getElementById("taskInput");
  const title=input.value.trim();
- if(!title){alert("Please enter a study task.");return;}
- appData.tasks.push({id:Date.now().toString(),title,subject:document.getElementById("taskSubject").value,date:document.getElementById("taskDate").value,completed:false});
- saveData();input.value="";document.getElementById("taskDate").value="";
- renderTasks();updateHome();
+ if(!title){
+  alert("Please enter a study task.");
+  return;
+ }
+ appData.tasks.push({
+  id:Date.now().toString(),
+  title:title,
+  subject:document.getElementById("taskSubject").value,
+  date:document.getElementById("taskDate").value,
+  completed:false
+ });
+ saveData();
+ input.value="";
+ document.getElementById("taskDate").value="";
+ renderTasks();
+ updateHome();
 }
-function toggleTask(id){const t=appData.tasks.find(x=>x.id===id);if(!t)return;t.completed=!t.completed;saveData();renderTasks();updateHome();}
-function deleteTask(id){if(!confirm("Delete this study task?"))return;appData.tasks=appData.tasks.filter(x=>x.id!==id);saveData();renderTasks();updateHome();}
-document.getElementById("taskInput").addEventListener("keydown",e=>{if(e.key==="Enter")addTask();});
+
+function toggleTask(id){
+ const t=appData.tasks.find(x=>x.id===id);
+ if(!t)return;
+ t.completed=!t.completed;
+ saveData();
+ renderTasks();
+ updateHome();
+}
+
+function deleteTask(id){
+ if(!confirm("Delete this study task?"))return;
+ appData.tasks=appData.tasks.filter(x=>x.id!==id);
+ saveData();
+ renderTasks();
+ updateHome();
+}
+
+document.getElementById("taskInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")addTask();
+});
+
 function renderProgress(){
  document.getElementById("progressContent").innerHTML=mySubjects().map(subject=>{
   const topics=allTopics(subject);
   const done=topics.filter(t=>topicIsCompleted(subject,t)).length;
   const pct=topics.length?Math.round(done/topics.length*100):0;
-  return "<div class='card'><h3>"+esc(subject)+"</h3><p class='muted'>"+done+" / "+topics.length+" topics • "+pct+"% completed</p><div class='progress'><span style='width:"+pct+"%'></span></div>"+
-   (topics.length?topics.map(t=>"<div class='topic-item'><span>"+esc(t)+"</span><span class='pill'>"+(topicIsCompleted(subject,t)?"Completed":"Not completed")+"</span></div>").join(""):"<p class='muted small'>Topics coming soon.</p>")+"</div>";
+  return "<div class='card'>"+
+  "<h3>"+esc(subject)+"</h3>"+
+  "<p class='muted'>"+done+" / "+topics.length+" topics • "+pct+"% completed</p>"+
+  "<div class='progress'><span style='width:"+pct+"%'></span></div>"+
+  (topics.length
+   ? topics.map(t=>"<div class='topic-item'><span>"+esc(t)+"</span><span class='pill'>"+(topicIsCompleted(subject,t)?"Completed":"Not completed")+"</span></div>").join("")
+   : "<p class='muted small'>Topics coming soon.</p>")+
+  "</div>";
  }).join("");
 }
+
 function renderAnalytics(){
  const box=document.getElementById("analyticsContent");
  const h=appData.history;
- if(!h.length){box.innerHTML="<div class='card'><p class='muted'>Your analytics will appear here after you complete practice sessions or mock exams.</p></div>";return;}
+ if(!h.length){
+  box.innerHTML="<div class='card'><p class='muted'>Your analytics will appear here after you complete practice sessions or mock exams.</p></div>";
+  return;
+ }
  const totalQ=h.reduce((n,x)=>n+(Number(x.total)||0),0);
  const totalC=h.reduce((n,x)=>n+(Number(x.correct)||0),0);
  const avg=Math.round(h.reduce((n,x)=>n+(Number(x.score)||0),0)/h.length);
- box.innerHTML="<div class='grid'><div class='card'><div class='stat'>"+h.length+"</div><p class='muted'>Sessions completed</p></div><div class='card'><div class='stat'>"+totalQ+"</div><p class='muted'>Questions attempted</p></div><div class='card'><div class='stat'>"+totalC+"</div><p class='muted'>Correct answers</p></div><div class='card'><div class='stat'>"+avg+"%</div><p class='muted'>Average score</p></div></div><h3>Recent Activity</h3>"+
-  h.slice().reverse().map(x=>"<div class='card'><h3>"+esc(x.subject||"Practice")+" — "+(x.score400?x.score400+" / 400":(Number(x.score)||0)+"%")+"</h3><p class='small muted'>"+(x.date?new Date(x.date).toLocaleDateString():"Date unavailable")+" • "+(Number(x.correct)||0)+" correct / "+(Number(x.total)||0)+" questions</p></div>").join("");
+ box.innerHTML=
+ "<div class='grid'>"+
+ "<div class='card'><div class='stat'>"+h.length+"</div><p class='muted'>Sessions completed</p></div>"+
+ "<div class='card'><div class='stat'>"+totalQ+"</div><p class='muted'>Questions attempted</p></div>"+
+ "<div class='card'><div class='stat'>"+totalC+"</div><p class='muted'>Correct answers</p></div>"+
+ "<div class='card'><div class='stat'>"+avg+"%</div><p class='muted'>Average score</p></div>"+
+ "</div><h3>Recent Activity</h3>"+
+ h.slice().reverse().map(x=>{
+  return "<div class='card'>"+
+  "<h3>"+esc(x.subject||"Practice")+" — "+(x.score400?x.score400+" / 400":(Number(x.score)||0)+"%")+"</h3>"+
+  "<p class='small muted'>"+(x.date?new Date(x.date).toLocaleDateString():"Date unavailable")+" • "+(Number(x.correct)||0)+" correct / "+(Number(x.total)||0)+" questions</p>"+
+  "</div>";
+ }).join("");
 }
+
 function updateHome(){
  const h=appData.history;
  document.getElementById("statSessions").textContent=h.length;
@@ -755,169 +1629,369 @@ function updateHome(){
  document.getElementById("statAverage").textContent=(h.length?Math.round(h.reduce((n,x)=>n+(Number(x.score)||0),0)/h.length):0)+"%";
  document.getElementById("statTopics").textContent=appData.completedTopics.length;
 }
+
+document.querySelectorAll(".themeBtn").forEach(b=>{
+ b.textContent=document.body.classList.contains("dark")?"☀":"🌙";
+});
+
 renderSubjectCheckboxes("signupSubjects",[]);
 fillSubjectSelectors();
-updateHome();renderTasks();renderProgress();renderAnalytics();updateMockAvailability();
+updateHome();
+renderTasks();
+renderProgress();
+renderAnalytics();
+updateMockAvailability();
 setInterval(updateMockAvailability,60000);
+
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./service-worker.js").catch(err=>console.log("Service worker registration failed:",err));
+  navigator.serviceWorker.register("./service-worker.js").catch(e=>console.log(e));
  });
 }
 </script>
 
+<!-- STAGE 3 START -->
+<script>
+const WORDS=[
+ {w:"Abundant",t:"adjective",m:"Existing in large quantities; plentiful.",s:"plentiful",a:"scarce",e:"The farm produced an abundant harvest this year."},
+ {w:"Candid",t:"adjective",m:"Truthful and straightforward; frank.",s:"frank",a:"deceptive",e:"She gave a candid answer during the interview."},
+ {w:"Diligent",t:"adjective",m:"Hard-working and careful in doing something.",s:"industrious",a:"lazy",e:"A diligent student revises every day."},
+ {w:"Eloquent",t:"adjective",m:"Fluent and persuasive in speaking or writing.",s:"articulate",a:"inarticulate",e:"The eloquent speaker held the audience's attention."},
+ {w:"Fragile",t:"adjective",m:"Easily broken or damaged.",s:"delicate",a:"sturdy",e:"Handle the fragile glass with care."},
+ {w:"Genuine",t:"adjective",m:"Real and sincere; not fake.",s:"authentic",a:"fake",e:"He showed genuine concern for his friend."},
+ {w:"Hostile",t:"adjective",m:"Unfriendly and opposed to someone or something.",s:"antagonistic",a:"friendly",e:"The crowd became hostile after the decision."},
+ {w:"Inevitable",t:"adjective",m:"Certain to happen; unavoidable.",s:"unavoidable",a:"avoidable",e:"Change is inevitable in life."},
+ {w:"Jubilant",t:"adjective",m:"Feeling or expressing great happiness.",s:"elated",a:"dejected",e:"The jubilant fans celebrated the victory."},
+ {w:"Keen",t:"adjective",m:"Eager and enthusiastic; sharp.",s:"eager",a:"reluctant",e:"She is keen to learn new skills."},
+ {w:"Lucid",t:"adjective",m:"Clear and easy to understand.",s:"clear",a:"confusing",e:"He gave a lucid explanation of the topic."},
+ {w:"Meticulous",t:"adjective",m:"Very careful and precise about details.",s:"thorough",a:"careless",e:"The meticulous teacher checked every script."},
+ {w:"Notorious",t:"adjective",m:"Famous for something bad.",s:"infamous",a:"respected",e:"The area is notorious for traffic jams."},
+ {w:"Obsolete",t:"adjective",m:"No longer used because something newer exists.",s:"outdated",a:"modern",e:"Typewriters are now obsolete."},
+ {w:"Prudent",t:"adjective",m:"Careful and wise in making decisions.",s:"wise",a:"reckless",e:"It is prudent to save money for emergencies."},
+ {w:"Reluctant",t:"adjective",m:"Unwilling and hesitant.",s:"hesitant",a:"willing",e:"He was reluctant to speak in public."},
+ {w:"Scarce",t:"adjective",m:"Not enough; in short supply.",s:"rare",a:"abundant",e:"Water became scarce during the dry season."},
+ {w:"Transparent",t:"adjective",m:"Easy to see through; open and honest.",s:"clear",a:"opaque",e:"The glass is transparent."},
+ {w:"Vivid",t:"adjective",m:"Bright, clear and full of life.",s:"bright",a:"dull",e:"She gave a vivid description of the festival."},
+ {w:"Wary",t:"adjective",m:"Careful because of possible danger.",s:"cautious",a:"careless",e:"Be wary of strangers offering free gifts."}
+];
+
+let wordIndex=0;
+let wordsKnown=0;
+let wordOrder=WORDS.map((_,i)=>i);
+
+function renderWord(){
+ const item=WORDS[wordOrder[wordIndex]];
+ document.getElementById("wordCount").textContent="Word "+(wordIndex+1)+" of "+WORDS.length;
+ document.getElementById("wordScore").textContent="Known: "+wordsKnown;
+ document.getElementById("wordTitle").textContent=item.w;
+ document.getElementById("wordType").textContent=item.t;
+ document.getElementById("wordMeaning").textContent=item.m;
+ document.getElementById("wordSynonym").textContent=item.s;
+ document.getElementById("wordAntonym").textContent=item.a;
+ document.getElementById("wordExample").textContent=item.e;
+ document.getElementById("wordAnswer").hidden=true;
+}
+
+function revealWord(){
+ document.getElementById("wordAnswer").hidden=false;
+}
+
+function nextWord(){
+ wordIndex=(wordIndex+1)%WORDS.length;
+ renderWord();
+}
+
+function markWord(knew){
+ if(knew)wordsKnown++;
+ nextWord();
+}
+
+function shuffleWords(){
+ wordOrder=shuffle(wordOrder);
+ wordIndex=0;
+ renderWord();
+}
+
+function nextNationalMockDate(){
+ const now=new Date();
+ const d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12,0,0);
+ let add=(6-d.getDay()+7)%7;
+ if(add===0&&now>d)add=7;
+ d.setDate(d.getDate()+add);
+ return d;
+}
+
+function nationalMockKey(){
+ const d=nextNationalMockDate();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function studyDays(){
+ const now=new Date();
+ const day=now.getDay();
+ const diff=day===0?-6:1-day;
+ const monday=new Date(now.getFullYear(),now.getMonth(),now.getDate()+diff);
+ const mondayKey=monday.getFullYear()+"-"+String(monday.getMonth()+1).padStart(2,"0")+"-"+String(monday.getDate()).padStart(2,"0");
+ const days=new Set();
+ (appData.history||[]).forEach(h=>{
+  if(h.date&&h.date.slice(0,10)>=mondayKey)days.add(h.date.slice(0,10));
+ });
+ return days.size;
+}
+
+function renderNational(){
+ const target=nextNationalMockDate();
+ document.getElementById("nationalDate").textContent=
+ "Every Saturday • Next one: "+
+ target.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"})+
+ " at 12:00 PM";
+
+ const days=studyDays();
+ document.getElementById("studyDaysCount").textContent=days;
+ document.getElementById("studyDaysBar").style.width=Math.min(100,days/3*100)+"%";
+
+ const joined=localStorage.getItem("nationalMockJoined")===nationalMockKey();
+ document.getElementById("nationalEligibility").textContent=
+ days>=3
+ ? "✅ You are eligible for this Saturday. Well done!"
+ : "Study on "+(3-days)+" more day(s) this week to become eligible. Practice or CBT counts.";
+
+ document.getElementById("nationalJoinBtn").textContent=joined?"✅ You have joined this week":"Join this Saturday — Free";
+ document.getElementById("nationalJoinBtn").disabled=joined;
+ updateNationalCountdown();
+}
+
+function updateNationalCountdown(){
+ const el=document.getElementById("nationalCountdown");
+ if(!el)return;
+ let diff=nextNationalMockDate()-new Date();
+ if(diff<0)diff=0;
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor(diff%86400000/3600000);
+ const m=Math.floor(diff%3600000/60000);
+ const s=Math.floor(diff%60000/1000);
+ el.textContent=d+"d "+h+"h "+m+"m "+s+"s";
+}
+
+setInterval(updateNationalCountdown,1000);
+
+function joinNationalMock(){
+ localStorage.setItem("nationalMockJoined",nationalMockKey());
+ document.getElementById("nationalMessage").textContent=
+ "You are in for this Saturday! Keep studying, and come back Saturday at 12:00 PM. Next week, you join again.";
+ renderNational();
+}
+
+renderWord();
+</script>
+<!-- STAGE 3 END -->
+
+<!-- CALCULATOR START -->
 <style>
-#calcBtn{position:fixed;right:16px;bottom:16px;z-index:9999;width:56px;height:56px;border:none;border-radius:50%;background:#6c3df4;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none}
-#calcBox{position:fixed;right:16px;bottom:84px;z-index:9999;width:280px;max-width:calc(100vw - 32px);background:#1e1e2f;color:#fff;border-radius:16px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,.45);display:none;font-family:Arial,sans-serif}
+#calcBtn{position:fixed;right:16px;bottom:16px;z-index:9999;width:56px;height:56px;border:none;border-radius:50%;background:#7856e8;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none}
+#calcBox{position:fixed;right:16px;bottom:84px;z-index:9999;width:280px;max-width:calc(100vw - 32px);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 8px 28px rgba(0,0,0,.25);display:none;font-family:Arial,sans-serif}
 #calcTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-#calcTop b{font-size:16px}
-#calcClose{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;padding:0}
-#calcDisplay{width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:none;border-radius:10px;background:#11111c;color:#fff;font-size:22px;text-align:right;outline:none}
+#calcClose{background:none;border:none;color:var(--text);font-size:20px;cursor:pointer;padding:0}
+#calcDisplay{width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px;background:var(--input);color:var(--text);font-size:22px;text-align:right;outline:none}
 .calcGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.calcGrid button{padding:13px 0;border:none;border-radius:10px;cursor:pointer;background:#33334d;color:#fff;font-size:17px}
-.calcGrid button:active{transform:scale(.96)}
-.calcGrid .op{background:#6c3df4}
-.calcGrid .equal{background:#16a34a;grid-column:span 2}
-.calcGrid .clear{background:#dc2626}
+.calcGrid button{padding:13px 0;border:none;border-radius:10px;cursor:pointer;background:var(--panel2);color:var(--text);font-size:17px}
+.calcGrid .op{background:#7856e8;color:#fff}
+.calcGrid .equal{background:#16a34a;color:#fff;grid-column:span 2}
+.calcGrid .clear{background:#dc2626;color:#fff}
 </style>
-<button id="calcBtn" type="button" title="Calculator">🧮</button>
+
+<button id="calcBtn" type="button">🧮</button>
+
 <div id="calcBox">
-  <div id="calcTop"><b>Calculator</b><button id="calcClose" type="button">✕</button></div>
-  <input id="calcDisplay" type="text" placeholder="0" autocomplete="off">
-  <div class="calcGrid">
-    <button type="button" class="clear" onclick="calcClear()">C</button>
-    <button type="button" onclick="calcBack()">⌫</button>
-    <button type="button" class="op" onclick="calcAdd('(')">(</button>
-    <button type="button" class="op" onclick="calcAdd(')')">)</button>
-    <button type="button" onclick="calcAdd('7')">7</button>
-    <button type="button" onclick="calcAdd('8')">8</button>
-    <button type="button" onclick="calcAdd('9')">9</button>
-    <button type="button" class="op" onclick="calcAdd('/')">÷</button>
-    <button type="button" onclick="calcAdd('4')">4</button>
-    <button type="button" onclick="calcAdd('5')">5</button>
-    <button type="button" onclick="calcAdd('6')">6</button>
-    <button type="button" class="op" onclick="calcAdd('*')">×</button>
-    <button type="button" onclick="calcAdd('1')">1</button>
-    <button type="button" onclick="calcAdd('2')">2</button>
-    <button type="button" onclick="calcAdd('3')">3</button>
-    <button type="button" class="op" onclick="calcAdd('-')">−</button>
-    <button type="button" onclick="calcAdd('0')">0</button>
-    <button type="button" onclick="calcAdd('.')">.</button>
-    <button type="button" onclick="calcAdd('^')">xʸ</button>
-    <button type="button" class="op" onclick="calcAdd('+')">+</button>
-    <button type="button" onclick="calcAdd('sqrt(')">√</button>
-    <button type="button" onclick="calcAdd('^2')">x²</button>
-    <button type="button" onclick="calcAdd('pi')">π</button>
-    <button type="button" onclick="calcAdd('%')">%</button>
-    <button type="button" onclick="calcAdd('sin(')">sin</button>
-    <button type="button" onclick="calcAdd('cos(')">cos</button>
-    <button type="button" onclick="calcAdd('tan(')">tan</button>
-    <button type="button" onclick="calcAdd('log(')">log</button>
-    <button type="button" class="equal" onclick="calcEquals()">=</button>
-    <button type="button" onclick="calcAns()">ANS</button>
-    <button type="button" onclick="calcAdd('e')">e</button>
-  </div>
+<div id="calcTop">
+<b>Calculator</b>
+<button id="calcClose" type="button">✕</button>
 </div>
+<input id="calcDisplay" type="text" placeholder="0" autocomplete="off">
+<div class="calcGrid">
+<button type="button" class="clear" onclick="calcClear()">C</button>
+<button type="button" onclick="calcBack()">⌫</button>
+<button type="button" class="op" onclick="calcAdd('(')">(</button>
+<button type="button" class="op" onclick="calcAdd(')')">)</button>
+
+<button type="button" onclick="calcAdd('7')">7</button>
+<button type="button" onclick="calcAdd('8')">8</button>
+<button type="button" onclick="calcAdd('9')">9</button>
+<button type="button" class="op" onclick="calcAdd('/')">÷</button>
+
+<button type="button" onclick="calcAdd('4')">4</button>
+<button type="button" onclick="calcAdd('5')">5</button>
+<button type="button" onclick="calcAdd('6')">6</button>
+<button type="button" class="op" onclick="calcAdd('*')">×</button>
+
+<button type="button" onclick="calcAdd('1')">1</button>
+<button type="button" onclick="calcAdd('2')">2</button>
+<button type="button" onclick="calcAdd('3')">3</button>
+<button type="button" class="op" onclick="calcAdd('-')">−</button>
+
+<button type="button" onclick="calcAdd('0')">0</button>
+<button type="button" onclick="calcAdd('.')">.</button>
+<button type="button" onclick="calcAdd('^')">xʸ</button>
+<button type="button" class="op" onclick="calcAdd('+')">+</button>
+
+<button type="button" onclick="calcAdd('sqrt(')">√</button>
+<button type="button" onclick="calcAdd('^2')">x²</button>
+<button type="button" onclick="calcAdd('pi')">π</button>
+<button type="button" onclick="calcAdd('%')">%</button>
+
+<button type="button" onclick="calcAdd('sin(')">sin</button>
+<button type="button" onclick="calcAdd('cos(')">cos</button>
+<button type="button" onclick="calcAdd('tan(')">tan</button>
+<button type="button" onclick="calcAdd('log(')">log</button>
+
+<button type="button" class="equal" onclick="calcEquals()">=</button>
+<button type="button" onclick="calcAns()">ANS</button>
+<button type="button" onclick="calcAdd('e')">e</button>
+</div>
+</div>
+
 <script>
 let calcAnswer="";
+
 setInterval(function(){
-  const app=document.getElementById("appContent");
-  const btn=document.getElementById("calcBtn");
-  const box=document.getElementById("calcBox");
-  const loggedIn=app&&!app.hidden;
-  btn.style.display=loggedIn?"block":"none";
-  if(!loggedIn)box.style.display="none";
+ const app=document.getElementById("appContent");
+ const btn=document.getElementById("calcBtn");
+ const box=document.getElementById("calcBox");
+ const loggedIn=app&&!app.hidden;
+ btn.style.display=loggedIn?"block":"none";
+ if(!loggedIn)box.style.display="none";
 },500);
+
 document.getElementById("calcBtn").onclick=function(){
-  const box=document.getElementById("calcBox");
-  box.style.display=box.style.display==="block"?"none":"block";
-  if(box.style.display==="block")document.getElementById("calcDisplay").focus();
+ const box=document.getElementById("calcBox");
+ box.style.display=box.style.display==="block"?"none":"block";
+ if(box.style.display==="block")document.getElementById("calcDisplay").focus();
 };
-document.getElementById("calcClose").onclick=function(){document.getElementById("calcBox").style.display="none";};
-function calcAdd(value){
-  const display=document.getElementById("calcDisplay");
-  if(display.value==="Error")display.value="";
-  display.value+=value;display.focus();
+
+document.getElementById("calcClose").onclick=function(){
+ document.getElementById("calcBox").style.display="none";
+};
+
+function calcAdd(v){
+ const d=document.getElementById("calcDisplay");
+ if(d.value==="Error")d.value="";
+ d.value+=v;
+ d.focus();
 }
-function calcClear(){document.getElementById("calcDisplay").value="";}
+
+function calcClear(){
+ document.getElementById("calcDisplay").value="";
+}
+
 function calcBack(){
-  const display=document.getElementById("calcDisplay");
-  display.value=display.value.slice(0,-1);
+ const d=document.getElementById("calcDisplay");
+ d.value=d.value.slice(0,-1);
 }
-function calcAns(){calcAdd(calcAnswer);}
+
+function calcAns(){
+ calcAdd(calcAnswer);
+}
+
 function calcEquals(){
-  const display=document.getElementById("calcDisplay");
-  let expr=display.value.trim();
-  if(!expr)return;
-  try{
-    expr=expr.replace(/÷/g,"/").replace(/×/g,"*").replace(/\^/g,"**")
-      .replace(/pi/g,"Math.PI").replace(/\be\b/g,"Math.E")
-      .replace(/sqrt\(/g,"Math.sqrt(")
-      .replace(/sin\(/g,"Math.sin(Math.PI/180*(")
-      .replace(/cos\(/g,"Math.cos(Math.PI/180*(")
-      .replace(/tan\(/g,"Math.tan(Math.PI/180*(")
-      .replace(/log\(/g,"Math.log10(");
-    const open=(expr.match(/\(/g)||[]).length;
-    const close=(expr.match(/\)/g)||[]).length;
-    if(open>close)expr+=")".repeat(open-close);
-    if(!/^[0-9+\-*/.()% MathPIEsqrtincostanlog10]+$/.test(expr))throw new Error("Invalid");
-    let result=Function('"use strict"; return ('+expr+')')();
-    if(!isFinite(result))throw new Error("Invalid");
-    result=Math.round(result*10000000000)/10000000000;
-    calcAnswer=String(result);display.value=calcAnswer;
-  }catch(err){display.value="Error";}
+ const display=document.getElementById("calcDisplay");
+ let expr=display.value.trim();
+ if(!expr)return;
+ try{
+  expr=expr
+  .replace(/÷/g,"/")
+  .replace(/×/g,"*")
+  .replace(/\^/g,"**")
+  .replace(/pi/g,"Math.PI")
+  .replace(/\be\b/g,"Math.E")
+  .replace(/sqrt\(/g,"Math.sqrt(")
+  .replace(/sin\(/g,"Math.sin(Math.PI/180*(")
+  .replace(/cos\(/g,"Math.cos(Math.PI/180*(")
+  .replace(/tan\(/g,"Math.tan(Math.PI/180*(")
+  .replace(/log\(/g,"Math.log10(");
+
+  const open=(expr.match(/\(/g)||[]).length;
+  const close=(expr.match(/\)/g)||[]).length;
+  if(open>close)expr+=")".repeat(open-close);
+
+  if(!/^[0-9+\-*/.()% MathPIEsqrtincostanlog10]+$/.test(expr))throw new Error("Invalid");
+
+  let result=Function('"use strict"; return ('+expr+')')();
+  if(!isFinite(result))throw new Error("Invalid");
+
+  result=Math.round(result*10000000000)/10000000000;
+  calcAnswer=String(result);
+  display.value=calcAnswer;
+ }catch(e){
+  display.value="Error";
+ }
 }
-document.getElementById("calcDisplay").addEventListener("keydown",function(event){
-  if(event.key==="Enter"){event.preventDefault();calcEquals();}
+
+document.getElementById("calcDisplay").addEventListener("keydown",function(e){
+ if(e.key==="Enter"){
+  e.preventDefault();
+  calcEquals();
+ }
 });
 </script>
+<!-- CALCULATOR END -->
 
-    
+<!-- INSTALL APP START -->
 <style>
-#installBtn{position:fixed;left:16px;bottom:16px;z-index:9999;border:none;border-radius:999px;background:#16a34a;color:#fff;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none}
-#installBtn:active{transform:scale(.97)}
+#installBtn{position:fixed;left:16px;bottom:16px;z-index:9999;border:none;border-radius:999px;background:#16a34a;color:#fff;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none}
 </style>
+
 <button id="installBtn" type="button">⬇ Install App</button>
+
 <script>
 let deferredInstallPrompt=null;
+
 function isAppInstalled(){
-  return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+ return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
 }
+
 function updateInstallButton(){
-  const app=document.getElementById("appContent");
-  const btn=document.getElementById("installBtn");
-  const loggedIn=app&&!app.hidden;
-  btn.style.display=(loggedIn&&!isAppInstalled())?"block":"none";
+ const app=document.getElementById("appContent");
+ const btn=document.getElementById("installBtn");
+ btn.style.display=(app&&!app.hidden&&!isAppInstalled())?"block":"none";
 }
-window.addEventListener("beforeinstallprompt",function(event){
-  event.preventDefault();deferredInstallPrompt=event;updateInstallButton();
+
+window.addEventListener("beforeinstallprompt",function(e){
+ e.preventDefault();
+ deferredInstallPrompt=e;
+ updateInstallButton();
 });
+
 window.addEventListener("appinstalled",function(){
-  deferredInstallPrompt=null;updateInstallButton();
-  alert("JAMB Study Hub has been installed successfully.");
+ deferredInstallPrompt=null;
+ updateInstallButton();
+ alert("JAMB Study Hub has been installed successfully.");
 });
+
 document.getElementById("installBtn").onclick=async function(){
-  if(deferredInstallPrompt){
-    deferredInstallPrompt.prompt();
-    const choice=await deferredInstallPrompt.userChoice;
-    if(choice.outcome==="accepted")deferredInstallPrompt=null;
-    updateInstallButton();return;
-  }
-  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  if(isIOS){
-    alert("To install on iPhone:\n\n1. Tap the Share button in Safari\n2. Tap Add to Home Screen\n3. Tap Add");
-  }else{
-    alert("To install:\n\n1. Tap the ⋮ menu in Chrome\n2. Tap Install app or Add to Home screen\n3. Tap Install");
-  }
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  const choice=await deferredInstallPrompt.userChoice;
+  if(choice.outcome==="accepted")deferredInstallPrompt=null;
+  updateInstallButton();
+  return;
+ }
+ if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
+  alert("To install on iPhone:\n\n1. Tap the Share button in Safari\n2. Tap Add to Home Screen\n3. Tap Add");
+ }else{
+  alert("To install:\n\n1. Tap the ⋮ menu in Chrome\n2. Tap Install app or Add to Home screen\n3. Tap Install");
+ }
 };
+
 setInterval(updateInstallButton,500);
 updateInstallButton();
 </script>
+<!-- INSTALL APP END -->
 
-
+<!-- LEADERBOARD START -->
 <script>
 let leaderboardTab="daily";
 let realLeaderboardUsers=[];
+
 const GENERATED_PROFILES=[
  {name:"Jude",base:342},
  {name:"FutureDoctor",base:318},
@@ -932,6 +2006,15 @@ const GENERATED_PROFILES=[
  {name:"Shadow",base:112},
  {name:"Chiamaka",base:86}
 ];
+
+const NATIONAL_FAKE=[
+ {name:"Emeka",base:331},
+ {name:"Fatima",base:302},
+ {name:"tolu***",base:267},
+ {name:"Blessing",base:219},
+ {name:"Ibrahim",base:174}
+];
+
 function weekKey(){
  const now=new Date();
  const day=now.getDay();
@@ -939,36 +2022,56 @@ function weekKey(){
  const monday=new Date(now.getFullYear(),now.getMonth(),now.getDate()+diff);
  return monday.getFullYear()+"-"+String(monday.getMonth()+1).padStart(2,"0")+"-"+String(monday.getDate()).padStart(2,"0");
 }
+
+function nationalKey(){
+ const now=new Date();
+ const day=now.getDay();
+ const diff=day===0?-6:1-day;
+ const monday=new Date(now.getFullYear(),now.getMonth(),now.getDate()+diff);
+ const saturday=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+5);
+ return saturday.getFullYear()+"-"+String(saturday.getMonth()+1).padStart(2,"0")+"-"+String(saturday.getDate()).padStart(2,"0");
+}
+
 function seededNumber(seed){
  let x=0;
- for(let i=0;i<seed.length;i++)x=(x*31+seed.charCodeAt(i))%100000;
+ for(let i=0;i<seed.length;i++){
+  x=(x*31+seed.charCodeAt(i))%100000;
+ }
  return x;
 }
+
 function generatedScore(profile,tab){
  const seed=profile.name+(tab==="daily"?dateKey():weekKey());
  const change=(seededNumber(seed)%41)-20;
- if(tab==="daily")return Math.max(40,Math.min(385,profile.base+change));
+ if(tab==="daily"){
+  return Math.max(40,Math.min(385,profile.base+change));
+ }
  const daysPlayed=3+(seededNumber(seed+"days")%5);
  return Math.max(120,Math.min(2600,(profile.base+change)*daysPlayed));
 }
+
 function myDisplayName(){
  const nick=localStorage.getItem("jambNickname");
  if(nick)return nick;
  if(currentUser&&currentUser.email){
-  const prefix=currentUser.email.split("@")[0];
-  return prefix.slice(0,4)+"****";
+  return currentUser.email.split("@")[0].slice(0,4)+"****";
  }
  return "You";
 }
+
 function saveNickname(){
- const input=document.getElementById("nicknameInput");
- const name=input.value.trim().replace(/\s+/g,"");
+ const name=document.getElementById("nicknameInput").value.trim().replace(/\s+/g,"");
  const msg=document.getElementById("nicknameMessage");
- if(name.length<3){msg.textContent="Nickname must be at least 3 letters.";return;}
+ if(name.length<3){
+  msg.textContent="Nickname must be at least 3 letters.";
+  return;
+ }
  localStorage.setItem("jambNickname",name);
  msg.textContent="Saved. You will show as "+name+" on the leaderboard.";
- updateMyLeaderboardName();renderLeaderboard();
+ updateMyLeaderboardName();
+ renderLeaderboard();
 }
+
 async function updateMyLeaderboardName(){
  if(!currentUser)return;
  try{
@@ -976,8 +2079,11 @@ async function updateMyLeaderboardName(){
    name:myDisplayName(),
    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   },{merge:true});
- }catch(e){console.log("Nickname save failed:",e);}
+ }catch(e){
+  console.log(e);
+ }
 }
+
 function calculateCBTScore400(){
  const bySubject={};
  cbtQuestions.forEach((q,i)=>{
@@ -991,11 +2097,13 @@ function calculateCBTScore400(){
  });
  return total;
 }
+
 async function saveLeaderboardScore(){
  if(!currentUser)return;
  const score=calculateCBTScore400();
  const today=dateKey();
  const week=weekKey();
+ const national=nationalKey();
  localStorage.setItem("myDailyScore_"+today,score);
  try{
   const ref=db.collection("leaderboard").doc(currentUser.uid);
@@ -1003,24 +2111,37 @@ async function saveLeaderboardScore(){
   const old=snap.exists?snap.data():{};
   const daily=old.daily||{};
   const weekly=old.weekly||{};
+  const nationalScores=old.national||{};
+
   if(daily[today]===undefined){
    daily[today]=score;
    weekly[week]=(weekly[week]||0)+score;
   }
+
+  if(new Date().getDay()===6&&nationalScores[national]===undefined){
+   nationalScores[national]=score;
+  }
+
   await ref.set({
    name:myDisplayName(),
    daily:daily,
    weekly:weekly,
+   national:nationalScores,
    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
   },{merge:true});
- }catch(e){console.log("Leaderboard save failed:",e);}
+ }catch(e){
+  console.log(e);
+ }
 }
+
 function setLeaderboardTab(tab){
  leaderboardTab=tab;
  document.getElementById("dailyTabBtn").className=tab==="daily"?"":"secondary";
  document.getElementById("weeklyTabBtn").className=tab==="weekly"?"":"secondary";
+ document.getElementById("nationalTabBtn").className=tab==="national"?"":"secondary";
  renderLeaderboard();
 }
+
 async function loadRealLeaderboard(){
  realLeaderboardUsers=[];
  try{
@@ -1032,145 +2153,322 @@ async function loadRealLeaderboard(){
     name:d.name||"Student",
     daily:d.daily||{},
     weekly:d.weekly||{},
+    national:d.national||{},
     isMe:currentUser&&doc.id===currentUser.uid
    });
   });
- }catch(e){console.log("Leaderboard load failed:",e);}
+ }catch(e){
+  console.log(e);
+ }
+
  if(currentUser&&!realLeaderboardUsers.some(u=>u.isMe)){
-  const today=dateKey(),week=weekKey();
+  const today=dateKey();
+  const week=weekKey();
   const myScore=Number(localStorage.getItem("myDailyScore_"+today)||0);
   realLeaderboardUsers.push({
    uid:currentUser.uid,
    name:myDisplayName(),
    daily:myScore?{[today]:myScore}:{},
    weekly:myScore?{[week]:myScore}:{},
+   national:{},
    isMe:true
   });
  }
 }
+
 async function renderLeaderboard(){
  const list=document.getElementById("leaderboardList");
  if(!list)return;
+
  const nickInput=document.getElementById("nicknameInput");
- if(nickInput&&!nickInput.value)nickInput.value=localStorage.getItem("jambNickname")||"";
+ if(nickInput&&!nickInput.value){
+  nickInput.value=localStorage.getItem("jambNickname")||"";
+ }
+
  list.innerHTML="<p class='muted'>Loading leaderboard...</p>";
  await loadRealLeaderboard();
- const key=leaderboardTab==="daily"?dateKey():weekKey();
- const maxScore=leaderboardTab==="daily"?400:2800;
- document.getElementById("leaderboardTitle").textContent=leaderboardTab==="daily"?"Today's best":"This week's best";
+
+ const isNational=leaderboardTab==="national";
+ const key=leaderboardTab==="daily" ? dateKey() : isNational ? nationalKey() : weekKey();
+ const maxScore=leaderboardTab==="weekly"?2800:400;
+
+ document.getElementById("leaderboardTitle").textContent=
+ leaderboardTab==="daily" ? "Today's best" :
+ isNational ? "🇳🇬 National CBT Mock — this Saturday" :
+ "This week's best";
+
  document.getElementById("leaderboardInfo").textContent=
-  leaderboardTab==="daily"
-  ?"Daily board resets tomorrow. Maximum score is 400."
-  :"Weekly board adds Monday to Sunday scores. Maximum is 2800. It renews next week.";
- const generated=GENERATED_PROFILES.map(p=>({
-  name:p.name,
-  score:generatedScore(p,leaderboardTab),
-  isMe:false
- }));
- const real=realLeaderboardUsers.map(u=>({
-  name:u.name,
-  score:Number((leaderboardTab==="daily"?u.daily:u.weekly)[key]||0),
-  isMe:u.isMe
- })).filter(u=>u.score>0||u.isMe);
+ leaderboardTab==="daily"
+ ? "Daily board resets tomorrow. Maximum score is 400."
+ : isNational
+ ? "Everybody who participated in this Saturday's National Mock. Maximum score is 400. A new one starts next Saturday at 12:00 PM."
+ : "Weekly board adds Monday to Sunday scores. Maximum is 2800. It renews next week.";
+
+ let generated;
+ if(isNational){
+  generated=NATIONAL_FAKE.map(p=>({
+   name:p.name,
+   score:Math.max(50,Math.min(385,p.base+(seededNumber(p.name+key)%31)-15)),
+   isMe:false
+  }));
+ }else{
+  generated=GENERATED_PROFILES.map(p=>({
+   name:p.name,
+   score:generatedScore(p,leaderboardTab),
+   isMe:false
+  }));
+ }
+
+ const real=realLeaderboardUsers
+ .map(u=>{
+  const scores=leaderboardTab==="daily" ? u.daily : isNational ? (u.national||{}) : u.weekly;
+  return {
+   name:u.name,
+   score:Number(scores[key]||0),
+   isMe:u.isMe
+  };
+ })
+ .filter(u=>u.score>0||u.isMe);
+
  const rows=generated.concat(real).sort((a,b)=>b.score-a.score);
+
  list.innerHTML=rows.map((u,i)=>{
   const medal=i===0?"🥇":i===1?"🥈":i===2?"🥉":(i+1)+".";
-  return "<div class='topic-item' style='"+(u.isMe?"border:2px solid var(--accent2)":"")+"'>"+
-   "<span><b>"+medal+" "+esc(u.name)+"</b>"+(u.isMe?" <span class='pill'>You</span>":"")+"</span>"+
-   "<span class='pill'>"+u.score+" / "+maxScore+"</span></div>";
+  return "<div class='topic-item' style='"+(u.isMe?"border:2px solid var(--accent)":"")+"'>"+
+  "<span><b>"+medal+" "+esc(u.name)+"</b>"+(u.isMe?" <span class='pill'>You</span>":"")+"</span>"+
+  "<span class='pill'>"+u.score+" / "+maxScore+"</span>"+
+  "</div>";
  }).join("");
 }
 </script>
+<!-- LEADERBOARD END -->
 
+<!-- RATE US START -->
 <style>
-#rateBtn{position:fixed;right:16px;bottom:150px;z-index:9998;border:none;border-radius:999px;background:#ffd166;color:#241d3d;padding:12px 16px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:none}
-#rateBox{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px}
-#rateCard{width:100%;max-width:420px;background:#1b1630;color:#f5f2ff;border:1px solid #393052;border-radius:16px;padding:20px}
-#rateCard h3{margin-bottom:6px}
+#rateBtn{position:fixed;right:16px;bottom:150px;z-index:9998;border:none;border-radius:999px;background:#ffd166;color:#241d3d;padding:12px 16px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none}
+#rateBox{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px}
+#rateCard{width:100%;max-width:420px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:20px}
 #rateStars{font-size:38px;letter-spacing:5px;cursor:pointer;text-align:center;margin:12px 0}
-#rateCard select,#rateCard textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #393052;background:#130f24;color:#f5f2ff;margin:8px 0 12px}
+#rateCard select,#rateCard textarea{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:var(--input);color:var(--text);margin:8px 0 12px}
 .rateActions{display:flex;gap:9px}
 .rateActions button{flex:1}
 </style>
+
 <button id="rateBtn" type="button">⭐ Rate us</button>
+
 <div id="rateBox">
-  <div id="rateCard">
-    <h3>Rate JAMB Study Hub</h3>
-    <p class="small muted">How is the app helping you?</p>
-    <div id="rateStars"></div>
-    <label>I want to send:</label>
-    <select id="rateType">
-      <option value="Feedback">Feedback</option>
-      <option value="Suggestion">Suggestion</option>
-      <option value="Problem / bug">Problem / bug</option>
-      <option value="Something I like">Something I like</option>
-      <option value="Wrong question / answer">Wrong question / answer</option>
-    </select>
-    <label>Write it here</label>
-    <textarea id="rateText" rows="4" maxlength="500" placeholder="e.g. I like the CBT mock. Please add more Chemistry questions."></textarea>
-    <div class="rateActions">
-      <button type="button" onclick="sendRating()">Send</button>
-      <button type="button" class="secondary" onclick="closeRateBox()">Cancel</button>
-    </div>
-    <p id="rateMessage" class="small muted"></p>
-  </div>
+<div id="rateCard">
+<h3>Rate JAMB Study Hub</h3>
+<p class="small muted">How is the app helping you?</p>
+<div id="rateStars"></div>
+
+<label>I want to send:</label>
+<select id="rateType">
+<option value="Feedback">Feedback</option>
+<option value="Suggestion">Suggestion</option>
+<option value="Problem / bug">Problem / bug</option>
+<option value="Something I like">Something I like</option>
+<option value="Wrong question / answer">Wrong question / answer</option>
+</select>
+
+<label>Write it here</label>
+<textarea id="rateText" rows="4" maxlength="500" placeholder="e.g. I like the CBT mock. Please add more Chemistry questions."></textarea>
+
+<div class="rateActions">
+<button type="button" onclick="sendRating()">Send</button>
+<button type="button" class="secondary" onclick="closeRateBox()">Cancel</button>
 </div>
+
+<p id="rateMessage" class="small muted"></p>
+</div>
+</div>
+
 <script>
 let myRating=5;
+
 function drawRateStars(){
-  document.getElementById("rateStars").innerHTML=[1,2,3,4,5].map(n=>
-    `<span onclick="myRating=${n};drawRateStars()" style="color:${n<=myRating?"#ffd166":"#555"}">★</span>`
-  ).join("");
+ document.getElementById("rateStars").innerHTML=[1,2,3,4,5].map(n=>{
+  return `<span onclick="myRating=${n};drawRateStars()" style="color:${n<=myRating?"#f5b301":"#bbb"}">★</span>`;
+ }).join("");
 }
+
 function closeRateBox(){
-  document.getElementById("rateBox").style.display="none";
+ document.getElementById("rateBox").style.display="none";
 }
+
 document.getElementById("rateBtn").onclick=function(){
-  document.getElementById("rateMessage").textContent="";
-  document.getElementById("rateBox").style.display="flex";
-  drawRateStars();
+ document.getElementById("rateMessage").textContent="";
+ document.getElementById("rateBox").style.display="flex";
+ drawRateStars();
 };
+
 document.getElementById("rateBox").onclick=function(e){
-  if(e.target===this)closeRateBox();
+ if(e.target===this)closeRateBox();
 };
+
 setInterval(function(){
-  const app=document.getElementById("appContent");
-  document.getElementById("rateBtn").style.display=
-    app&&!app.hidden ? "block" : "none";
+ const app=document.getElementById("appContent");
+ document.getElementById("rateBtn").style.display=app&&!app.hidden?"block":"none";
 },500);
+
 async function sendRating(){
-  const msg=document.getElementById("rateMessage");
-  const text=document.getElementById("rateText").value.trim();
-  const type=document.getElementById("rateType").value;
-  if(!currentUser){
-    msg.textContent="Please log in first.";
-    return;
-  }
-  if(text.length<3){
-    msg.textContent="Please write your feedback or suggestion first.";
-    return;
-  }
-  msg.textContent="Sending...";
-  try{
-    await db.collection("reviews").add({
-      uid:currentUser.uid,
-      name:typeof myDisplayName==="function"
-        ? myDisplayName()
-        : currentUser.email.split("@")[0].slice(0,4)+"****",
-      stars:myRating,
-      type:type,
-      text:text,
-      createdAt:firebase.firestore.FieldValue.serverTimestamp()
-    });
-    document.getElementById("rateText").value="";
-    msg.textContent="Thank you! Sent successfully.";
-    setTimeout(closeRateBox,1200);
-  }catch(e){
-    console.log("Rating failed:",e);
-    msg.textContent="It did not send. The reviews rule may not be added in Firebase yet.";
-  }
+ const msg=document.getElementById("rateMessage");
+ const text=document.getElementById("rateText").value.trim();
+ const type=document.getElementById("rateType").value;
+
+ if(!currentUser){
+  msg.textContent="Please log in first.";
+  return;
+ }
+ if(text.length<3){
+  msg.textContent="Please write your feedback or suggestion first.";
+  return;
+ }
+
+ msg.textContent="Sending...";
+ try{
+  await db.collection("reviews").add({
+   uid:currentUser.uid,
+   name:typeof myDisplayName==="function"?myDisplayName():currentUser.email.split("@")[0].slice(0,4)+"****",
+   stars:myRating,
+   type:type,
+   text:text,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  document.getElementById("rateText").value="";
+  msg.textContent="Thank you! Sent successfully.";
+  setTimeout(closeRateBox,1200);
+ }catch(e){
+  msg.textContent="It did not send. The reviews rule may not be added in Firebase yet.";
+ }
 }
+
 drawRateStars();
+</script>
+
+<!-- GREETING POPUP START -->
+<style>
+#greetingBox{
+ position:fixed;
+ inset:0;
+ z-index:11000;
+ background:rgba(0,0,0,.55);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:16px;
+}
+#greetingCard{
+ width:100%;
+ max-width:380px;
+ background:var(--panel);
+ color:var(--text);
+ border:1px solid var(--line);
+ border-radius:20px;
+ padding:26px 20px;
+ text-align:center;
+ box-shadow:0 12px 35px rgba(0,0,0,.30);
+ animation:greetingPop .45s ease;
+}
+@keyframes greetingPop{
+ 0%{
+  transform:scale(.7);
+  opacity:0;
+ }
+ 70%{
+  transform:scale(1.05);
+  opacity:1;
+ }
+ 100%{
+  transform:scale(1);
+  opacity:1;
+ }
+}
+#greetingEmoji{
+ font-size:58px;
+ animation:greetingBounce 1s ease infinite alternate;
+}
+@keyframes greetingBounce{
+ from{
+  transform:translateY(0);
+ }
+ to{
+  transform:translateY(-8px);
+ }
+}
+#greetingTitle{
+ color:var(--accent2);
+ margin:10px 0 8px;
+}
+#greetingText{
+ color:var(--muted);
+ margin-bottom:18px;
+}
+#greetingClose{
+ width:100%;
+}
+</style>
+
+<div id="greetingBox">
+<div id="greetingCard">
+<div id="greetingEmoji">🎄</div>
+<h2 id="greetingTitle">Merry Christmas!</h2>
+<p id="greetingText">
+Wishing you joy, peace and success in your JAMB preparation.
+</p>
+<button id="greetingClose" onclick="closeGreeting()">
+Thank you ✨
+</button>
+</div>
+</div>
+
+<script>
+let greetingKey="";
+
+function checkGreeting(){
+ const today=new Date();
+ const month=today.getMonth()+1;
+ const day=today.getDate();
+ const year=today.getFullYear();
+
+ let emoji="";
+ let title="";
+ let text="";
+
+ if(month===12&&day===25){
+  greetingKey="jambGreeting_christmas_"+year;
+  emoji="🎄";
+  title="Merry Christmas!";
+  text="Wishing you joy, peace and success in your JAMB preparation. Enjoy your day!";
+ }
+ else if(month===1&&day===1){
+  greetingKey="jambGreeting_newyear_"+year;
+  emoji="🎉";
+  title="Happy New Year!";
+  text="Welcome to a new year of learning and success. This is your year — keep studying!";
+ }
+ else{
+  return;
+ }
+
+ if(localStorage.getItem(greetingKey)==="seen"){
+  return;
+ }
+
+ document.getElementById("greetingEmoji").textContent=emoji;
+ document.getElementById("greetingTitle").textContent=title;
+ document.getElementById("greetingText").textContent=text;
+ document.getElementById("greetingBox").style.display="flex";
+}
+
+function closeGreeting(){
+ if(greetingKey){
+  localStorage.setItem(greetingKey,"seen");
+ }
+ document.getElementById("greetingBox").style.display="none";
+}
+
+setTimeout(checkGreeting,800);
 </script>
 
 </body>
